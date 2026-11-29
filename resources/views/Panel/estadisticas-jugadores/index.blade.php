@@ -11,9 +11,33 @@ Ordenados por partidos jugados (mayor a menor).
 @extends('Panel.admin')
 
 @section('contenido')
-    <x-ui.page-header title="Estadísticas de jugadores"
-        subtitle="Vista completa de todos los jugadores ordenados por partidos jugados. Solo cuentan los jugadores activos en la lista de buena fe." />
+    @php
+        $vistaJugadores = request()->query('vista') === 'jugadores';
+        $alcanceEdicion = array_filter(['idEdicion' => $EdicionSeleccionada?->id]);
+    @endphp
+    <x-ui.page-header title="Estadísticas de jugadores" />
 
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Secciones de la página">
+        <x-ui.filter-chip href="{{ route('estadisticas-jugadores', $alcanceEdicion) }}" :active="! $vistaJugadores">Asistencia</x-ui.filter-chip>
+        <x-ui.filter-chip href="{{ route('estadisticas-jugadores', $alcanceEdicion + ['vista' => 'jugadores']) }}" :active="$vistaJugadores">Jugadores</x-ui.filter-chip>
+    </nav>
+
+    {{-- Conteo por Edición (histórico), como chips navegables --}}
+    @if ($conteoPorEdicion->isNotEmpty())
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+            <span class="text-sm font-medium text-pa-tinta-cuerpo">Por edición:</span>
+            @foreach ($conteoPorEdicion as $conteo)
+                <x-ui.filter-chip
+                    href="{{ route('estadisticas-jugadores', ['idEdicion' => $conteo->idEdicion] + ($vistaJugadores ? ['vista' => 'jugadores'] : [])) }}"
+                    :active="isset($EdicionSeleccionada) && $EdicionSeleccionada->id == $conteo->idEdicion">
+                    {{ $conteo->nombre_edicion }} · {{ $conteo->total_jugadores }}
+                </x-ui.filter-chip>
+            @endforeach
+        </div>
+    @endif
+
+    @if ($vistaJugadores)
+    <div id="jugadores">
     {{-- Contadores de Jugadores por Partidos (solo activos) --}}
     @if (isset($contadores))
         <div class="mt-6 flex flex-wrap justify-center gap-4">
@@ -29,20 +53,6 @@ Ordenados por partidos jugados (mayor a menor).
                 <span class="text-2xl font-bold text-pa-exito">{{ $contadores['umbral_o_mas'] }}</span>
                 <p class="text-xs font-medium text-pa-tinta-suave">{{ $contadores['umbral'] }} o más</p>
             </div>
-        </div>
-    @endif
-
-    {{-- Conteo por Edición (histórico), como chips navegables --}}
-    @if ($conteoPorEdicion->isNotEmpty())
-        <div class="mt-6 flex flex-wrap items-center gap-2">
-            <span class="text-sm font-medium text-pa-tinta-cuerpo">Por edición:</span>
-            @foreach ($conteoPorEdicion as $conteo)
-                <x-ui.filter-chip
-                    href="{{ route('estadisticas-jugadores', ['idEdicion' => $conteo->idEdicion]) }}"
-                    :active="isset($EdicionSeleccionada) && $EdicionSeleccionada->id == $conteo->idEdicion">
-                    {{ $conteo->nombre_edicion }} · {{ $conteo->total_jugadores }}
-                </x-ui.filter-chip>
-            @endforeach
         </div>
     @endif
 
@@ -67,6 +77,7 @@ Ordenados por partidos jugados (mayor a menor).
     <x-ui.data-table class="mt-6" :empty="$jugadoresData->isEmpty()">
         <x-slot name="filters">
             <form action="{{ route('estadisticas-jugadores') }}" method="GET" class="flex flex-wrap items-end gap-3">
+                <input type="hidden" name="vista" value="jugadores">
                 <div class="w-full md:w-56">
                     <x-ui.select label="Edición" name="idEdicion" id="idEdicion">
                         <option value="">Todas las ediciones</option>
@@ -106,7 +117,7 @@ Ordenados por partidos jugados (mayor a menor).
                 </div>
 
                 <x-ui.button type="submit" variant="primary">Buscar</x-ui.button>
-                <x-ui.button href="{{ route('estadisticas-jugadores', array_filter(['idEdicion' => $EdicionSeleccionada?->id])) }}" variant="secondary">Limpiar</x-ui.button>
+                <x-ui.button href="{{ route('estadisticas-jugadores', $alcanceEdicion + ['vista' => 'jugadores']) }}" variant="secondary">Limpiar</x-ui.button>
             </form>
         </x-slot>
 
@@ -255,9 +266,106 @@ Ordenados por partidos jugados (mayor a menor).
             @endunless
         </x-slot>
     </x-ui.data-table>
+    </div>
+
+    @else
+    <section id="asistencia" class="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)]">
+        <div class="min-w-0 rounded-lg border border-pa-linea bg-pa-superficie px-6 py-4">
+            <h2 id="titulo-asistencia-reciente" class="font-semibold text-pa-tinta">Asistencia</h2>
+            @if ($asistenciaReciente === null)
+                <p class="mt-1 text-sm text-pa-tinta-suave">Elegí una edición.</p>
+            @elseif ($asistenciaReciente['jornadas'] === 0)
+                <x-ui.empty-state class="mt-4" message="Todavía no hay jornadas jugadas en esta edición." />
+            @else
+                <p class="mt-3 flex items-baseline gap-2">
+                    <strong class="rounded bg-brand-gold/70 px-1.5 text-4xl font-extrabold leading-none text-brand-navy-deep">{{ $asistenciaReciente['jugadores'] }}</strong>
+                    <span class="text-sm text-pa-tinta-cuerpo">
+                        {{ $asistenciaReciente['jugadores'] === 1 ? 'jugador asistió' : 'jugadores asistieron' }}
+                    </span>
+                </p>
+                <p class="mt-2 text-sm text-pa-tinta-cuerpo">{{ $asistenciaReciente['jornadas'] === 1 ? 'la última jornada jugada' : 'las últimas '.$asistenciaReciente['jornadas'].' jornadas jugadas' }}
+                    @if ($asistenciaReciente['jornadas'] > 1)
+                        · del {{ \Carbon\Carbon::parse($fechasAsistencia[count($fechasAsistencia) - 1])->locale('es')->isoFormat('D [de] MMMM') }}
+                        al {{ \Carbon\Carbon::parse($fechasAsistencia[0])->locale('es')->isoFormat('D [de] MMMM') }}
+                    @endif
+                </p>
+                <p class="mt-1 text-sm text-pa-tinta-suave">Toda la edición</p>
+
+                <form action="{{ route('estadisticas-jugadores') }}" method="GET" class="mt-3 flex flex-wrap items-end gap-3">
+                    <input type="hidden" name="idEdicion" value="{{ $EdicionSeleccionada->id }}">
+                    @isset($idCategoria)<input type="hidden" name="idCategoria" value="{{ $idCategoria }}">@endisset
+                    @isset($desde)<input type="hidden" name="desde" value="{{ $desde }}">@endisset
+                    @if (filled($busqueda))<input type="hidden" name="busqueda" value="{{ $busqueda }}">@endif
+                    <div class="w-40 min-w-0">
+                        <label for="jornadas" class="mb-1 block text-sm font-medium text-pa-tinta-media">Últimas jornadas</label>
+                        <input type="number" name="jornadas" id="jornadas" value="{{ $jornadasSolicitadas }}"
+                            min="1" max="{{ $maximoJornadas }}" step="1" inputmode="numeric"
+                            class="block w-full rounded-lg border-pa-campo-borde bg-pa-superficie px-4 py-2 text-sm text-pa-tinta-media shadow-sm focus:border-pa-resaltado focus:outline-none focus:ring-2 focus:ring-pa-resaltado/30" />
+                    </div>
+                    <x-ui.button type="submit" variant="primary">Actualizar</x-ui.button>
+                </form>
+
+                <details class="mt-3 border-t border-pa-linea pt-2">
+                    <summary class="cursor-pointer text-sm font-semibold text-pa-resaltado">Ver jornadas</summary>
+                    <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-pa-tinta-cuerpo">
+                        @foreach ($fechasAsistencia as $fecha)
+                            <li>{{ \Carbon\Carbon::parse($fecha)->locale('es')->isoFormat('D [de] MMMM') }}</li>
+                        @endforeach
+                    </ol>
+                </details>
+            @endif
+        </div>
+
+        <div class="min-w-0 rounded-lg border border-pa-linea bg-pa-superficie px-6 py-4">
+            <h2 class="font-semibold text-pa-tinta">Quiénes asistieron</h2>
+            @if ($asistenciaReciente === null)
+                <p class="mt-3 text-sm text-pa-tinta-suave">Elegí una edición.</p>
+            @elseif ($asistenciaReciente['jugadores'] === 0)
+                <x-ui.empty-state class="mt-4" message="No hay asistencias registradas en esta edición." />
+            @else
+                <form action="{{ route('estadisticas-jugadores') }}" method="GET" class="mt-3 flex flex-wrap items-end gap-3">
+                    <input type="hidden" name="idEdicion" value="{{ $EdicionSeleccionada->id }}">
+                    <input type="hidden" name="jornadas" value="{{ $jornadasSolicitadas }}">
+                    @isset($idCategoria)<input type="hidden" name="idCategoria" value="{{ $idCategoria }}">@endisset
+                    @isset($desde)<input type="hidden" name="desde" value="{{ $desde }}">@endisset
+                    @if (filled($busqueda))<input type="hidden" name="busqueda" value="{{ $busqueda }}">@endif
+                    <x-ui.search label="Buscar jugador" name="busquedaAsistencia" :value="$busquedaAsistencia ?? ''"
+                        placeholder="Nombre, apellido o DNI" class="w-full md:w-64" />
+                    <x-ui.button type="submit" variant="primary">Buscar</x-ui.button>
+                </form>
+
+                @if ($rosterAsistencia->isEmpty())
+                    <x-ui.empty-state class="mt-4" message="No hay coincidencias en la asistencia."
+                        description="La cifra de arriba no cambia." />
+                @else
+                    <ul class="mt-2 divide-y divide-pa-linea">
+                        @foreach ($rosterAsistencia as $persona)
+                            <li class="flex min-w-0 items-center justify-between gap-3 py-3">
+                                <div class="min-w-0">
+                                    <p class="font-medium text-pa-tinta">{{ $persona->apellido }}, {{ $persona->nombre }}</p>
+                                </div>
+                                <span class="shrink-0 rounded-full bg-pa-fila-bg px-2.5 py-1 text-xs font-medium text-pa-tinta-cuerpo">
+                                    {{ $persona->asistencias === 1 ? '1 jornada' : $persona->asistencias.' jornadas' }}
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <p class="mt-3 text-sm text-pa-tinta-cuerpo">
+                        Mostrando <span class="font-semibold">{{ $rosterAsistencia->firstItem() }}</span> -
+                        <span class="font-semibold">{{ $rosterAsistencia->lastItem() }}</span> de
+                        <span class="font-semibold">{{ $rosterAsistencia->total() }}</span> asistentes
+                    </p>
+                    {{ $rosterAsistencia->links() }}
+                @endif
+            @endif
+        </div>
+    </section>
+    @endif
+
 @endsection
 
 @section('scripts')
+    @if (request()->query('vista') === 'jugadores')
     <script>
         /**
          * Toggle para mostrar/ocultar la fila de detalles de un jugador.
@@ -282,4 +390,5 @@ Ordenados por partidos jugados (mayor a menor).
             }
         }
     </script>
+    @endif
 @endsection
