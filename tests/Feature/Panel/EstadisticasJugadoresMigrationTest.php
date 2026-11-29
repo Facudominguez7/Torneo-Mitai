@@ -17,6 +17,7 @@ use App\Models\ListaBuenaFe;
 use App\Models\Partido;
 use App\Models\PlanillaJugador;
 use App\Models\User;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 function crearAdminEstadisticasJugadoresMigration(): User
 {
@@ -95,7 +96,7 @@ function crearJugadorActivoEstadisticasMigration(array $contexto, string $dni, s
 // Crea un partido efectivamente disputado (#202) y la línea de planilla del
 // jugador en ese partido: la asistencia solo cuenta si el partido se jugó de
 // verdad y no fue adjudicado por «No vino».
-function crearPartidoJugadoEstadisticasMigration(array $contexto, string $dni, int $goles = 0, int $tarjetasRojas = 0): void
+function crearPartidoJugadoEstadisticasMigration(array $contexto, string $dni, int $goles = 0, int $tarjetasRojas = 0, string $horario = '2026-06-01 09:00:00'): void
 {
     $partido = Partido::create([
         'idCategoria' => $contexto['categoria']->id,
@@ -108,7 +109,7 @@ function crearPartidoJugadoEstadisticasMigration(array $contexto, string $dni, i
         'golesEquipoVisitante' => 0,
         'cancha' => 1,
         'jugado' => 1,
-        'horario_datetime' => '2026-06-01 09:00:00',
+        'horario_datetime' => $horario,
     ]);
 
     PlanillaJugador::create([
@@ -135,6 +136,37 @@ function crearVariosPartidosJugadosEstadisticasMigration(array $contexto, string
     }
 }
 
+it('cuenta chicos distintos de toda la edición en las últimas jornadas jugadas', function () {
+    $this->travelTo(now()->setDate(2026, 6, 10));
+    $admin = crearAdminEstadisticasJugadoresMigration();
+    $primera = crearContextoEstadisticasJugadoresMigration();
+    $segunda = crearContextoEstadisticasJugadoresMigration(['nombreEdicion' => 'Otra edición']);
+    $otraCategoria = $primera;
+    $otraCategoria['categoria'] = Categoria::create([
+        'idEdicion' => $primera['edicion']->id,
+        'nombreCategoria' => 'Otra categoría',
+    ]);
+
+    foreach (['41000401', '41000402', '41000403', '41000404', '41000405'] as $dni) {
+        Jugador::create(['dni' => $dni, 'nombre' => 'Jugador', 'apellido' => 'Prueba']);
+    }
+
+    crearPartidoJugadoEstadisticasMigration($primera, '41000401', horario: '2026-06-06 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($otraCategoria, '41000401', horario: '2026-06-05 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($otraCategoria, '41000402', horario: '2026-06-06 10:00:00');
+    crearPartidoJugadoEstadisticasMigration($primera, '41000403', horario: '2026-06-04 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($primera, '41000404', horario: '2026-06-06 11:00:00');
+    PlanillaJugador::where('dni_jugador', '41000404')->update(['asistio' => false]);
+    crearPartidoJugadoEstadisticasMigration($segunda, '41000405', horario: '2026-06-06 09:00:00');
+
+    $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $primera['edicion']->id,
+        'idCategoria' => $primera['categoria']->id,
+        'jornadas' => 2,
+    ]))->assertOk()
+        ->assertViewHas('asistenciaReciente', ['jornadas' => 2, 'jugadores' => 2]);
+});
+
 it('muestra las tarjetas kpi que ya calcula el controlador con los valores reales', function () {
     $admin = crearAdminEstadisticasJugadoresMigration();
     $contexto = crearContextoEstadisticasJugadoresMigration();
@@ -155,6 +187,7 @@ it('muestra las tarjetas kpi que ya calcula el controlador con los valores reale
     crearVariosPartidosJugadosEstadisticasMigration($contexto, '41000003', 7);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -176,6 +209,7 @@ it('conserva el filtro de edicion y la busqueda por nombre apellido o dni', func
     crearPartidoJugadoEstadisticasMigration($contexto, '41000010', 1);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'busqueda' => 'sosa',
     ]));
@@ -195,6 +229,7 @@ it('conserva el detalle por edicion con sus ids y el hook de js', function () {
     crearPartidoJugadoEstadisticasMigration($contexto, '41000020', 2);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -213,10 +248,11 @@ it('conserva el conteo por edicion como chip navegable', function () {
     crearPartidoJugadoEstadisticasMigration($contexto, '41000030', 0);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
-    $hrefEdicionActiva = e(route('estadisticas-jugadores', ['idEdicion' => $contexto['edicion']->id]));
+    $hrefEdicionActiva = e(route('estadisticas-jugadores', ['idEdicion' => $contexto['edicion']->id, 'vista' => 'jugadores']));
 
     $response->assertOk()
         ->assertSee($hrefEdicionActiva, false)
@@ -233,6 +269,7 @@ it('renderiza el estado vacio especifico de busqueda sin resultados', function (
     $contexto = crearContextoEstadisticasJugadoresMigration();
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'busqueda' => 'Inexistente',
     ]));
@@ -259,6 +296,7 @@ it('conserva la paginacion existente con el link a la pagina dos y el filtro en 
     }
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'busqueda' => 'Comun',
     ]));
@@ -273,4 +311,224 @@ it('conserva la paginacion existente con el link a la pagina dos y el filtro en 
         ->and(html_entity_decode($coincidencias[1] ?? ''))
         ->toContain('idEdicion='.$contexto['edicion']->id)
         ->toContain('busqueda=Comun');
+});
+
+it('consulta separada lista las jornadas reales incluidas desduplicadas y en orden descendente', function () {
+    $this->travelTo(now()->setDate(2026, 6, 10));
+    $admin = crearAdminEstadisticasJugadoresMigration();
+    $contexto = crearContextoEstadisticasJugadoresMigration();
+    $otraCategoria = $contexto;
+    $otraCategoria['categoria'] = Categoria::create([
+        'idEdicion' => $contexto['edicion']->id,
+        'nombreCategoria' => 'Otra categoría',
+    ]);
+
+    Jugador::create(['dni' => '41000441', 'nombre' => 'Ángel', 'apellido' => 'Domínguez']);
+    Jugador::create(['dni' => '41000442', 'nombre' => 'Bruno', 'apellido' => 'López']);
+
+    // Dos partidos el mismo día en categorías distintas: es una sola jornada.
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000441', horario: '2026-06-06 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($otraCategoria, '41000441', horario: '2026-06-06 16:00:00');
+    // Un día dentro del alcance de las últimas 2 jornadas y otro fuera.
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000442', horario: '2026-06-05 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000442', horario: '2026-06-04 09:00:00');
+
+    $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'jornadas' => 2,
+    ]));
+
+    $response->assertOk()
+        ->assertViewHas('asistenciaReciente', ['jornadas' => 2, 'jugadores' => 2])
+        ->assertViewHas('fechasAsistencia', ['2026-06-06', '2026-06-05'])
+        ->assertSee('6 de junio')
+        ->assertSee('5 de junio')
+        ->assertDontSee('4 de junio');
+});
+
+it('consulta separada arma el roster desduplicado con jornadas por persona e incluye jugadores historicos', function () {
+    $this->travelTo(now()->setDate(2026, 6, 10));
+    $admin = crearAdminEstadisticasJugadoresMigration();
+    $contexto = crearContextoEstadisticasJugadoresMigration();
+    $otraCategoria = $contexto;
+    $otraCategoria['categoria'] = Categoria::create([
+        'idEdicion' => $contexto['edicion']->id,
+        'nombreCategoria' => 'Otra categoría',
+    ]);
+
+    // Activo con dos jornadas distintas.
+    Jugador::create(['dni' => '41000451', 'nombre' => 'Mateo', 'apellido' => 'Duarte']);
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000451', horario: '2026-06-05 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($otraCategoria, '41000451', horario: '2026-06-06 10:00:00');
+
+    // Dos asistencias el mismo día en categorías distintas: una sola fila,
+    // y el conteo por persona es de días calendario distintos.
+    Jugador::create(['dni' => '41000452', 'nombre' => 'Thiago', 'apellido' => 'Benítez']);
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000452', horario: '2026-06-06 09:00:00');
+    crearPartidoJugadoEstadisticasMigration($otraCategoria, '41000452', horario: '2026-06-06 11:00:00');
+
+    // Histórico: tiene líneas de planilla pero no está en la lista de buena
+    // fe activa, así que no sale en el listado de deportes y sí en la asistencia.
+    Jugador::create(['dni' => '41000453', 'nombre' => 'Lucas', 'apellido' => 'Cabrera']);
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000453', horario: '2026-06-06 12:00:00');
+
+    $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'jornadas' => 2,
+    ]));
+
+    $contenido = $response->assertOk()->getContent();
+
+    expect($contenido)
+        ->toMatch('/Duarte, Mateo[\s\S]{0,400}?2 jornadas/')
+        ->toMatch('/Benítez, Thiago[\s\S]{0,400}?1 jornada/');
+
+    expect(substr_count($contenido, 'Cabrera, Lucas'))->toBe(1);
+});
+
+it('consulta separada filtra el roster sin cambiar el total de asistencia ni el listado de deportes', function () {
+    $this->travelTo(now()->setDate(2026, 6, 10));
+    $admin = crearAdminEstadisticasJugadoresMigration();
+    $contexto = crearContextoEstadisticasJugadoresMigration();
+    $otraCategoria = $contexto;
+    $otraCategoria['categoria'] = Categoria::create([
+        'idEdicion' => $contexto['edicion']->id,
+        'nombreCategoria' => 'Otra categoría',
+    ]);
+
+    foreach ([
+        '41000471' => 'Duarte',
+        '41000472' => 'Sosa',
+        '41000473' => 'Álvarez',
+    ] as $dni => $apellido) {
+        crearJugadorActivoEstadisticasMigration($contexto, $dni, 'Prueba', $apellido);
+        crearPartidoJugadoEstadisticasMigration($otraCategoria, $dni, horario: '2026-06-05 09:00:00');
+        crearPartidoJugadoEstadisticasMigration($contexto, $dni, horario: '2026-06-06 09:00:00');
+    }
+
+    $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'busquedaAsistencia' => 'sosa',
+    ]));
+
+    // El total de asistencia es de toda la cohorte: la búsqueda solo filtra
+    // el roster, no el número grande.
+    $response->assertOk()
+        ->assertViewHas('asistenciaReciente', ['jornadas' => 2, 'jugadores' => 3]);
+
+    expect($response->viewData('rosterAsistencia'))->toBeInstanceOf(LengthAwarePaginator::class)
+        ->and($response->viewData('rosterAsistencia')->total())->toBe(1)
+        ->and($response->viewData('rosterAsistencia')->first()->apellido)->toBe('Sosa')
+        // El listado de deportes no se filtra con la búsqueda de asistencia.
+        ->and($response->viewData('jugadoresData')->total())->toBe(3);
+});
+
+it('consulta separada pagina el roster con su propio parámetro sin tocar la página del listado', function () {
+    $this->travelTo(now()->setDate(2026, 6, 10));
+    $admin = crearAdminEstadisticasJugadoresMigration();
+    $contexto = crearContextoEstadisticasJugadoresMigration();
+
+    foreach (range(1, 25) as $i) {
+        $dni = (string) (41200000 + $i);
+        crearJugadorActivoEstadisticasMigration($contexto, $dni, 'Jugador'.$i, 'Asistente');
+        crearPartidoJugadoEstadisticasMigration($contexto, $dni, horario: '2026-06-06 09:00:00');
+    }
+
+    // El parámetro de página propio pagina el roster y deja el listado en la 1.
+    $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'paginaAsistencia' => 2,
+    ]));
+
+    $response->assertOk();
+
+    expect($response->viewData('rosterAsistencia')->currentPage())->toBe(2)
+        ->and($response->viewData('rosterAsistencia')->count())->toBe(5)
+        ->and($response->viewData('jugadoresData')->currentPage())->toBe(1)
+        // Con page=2 es el listado el que se pagina y el roster queda en la 1.
+        ->and($this->actingAs($admin)->get(route('estadisticas-jugadores', [
+            'idEdicion' => $contexto['edicion']->id,
+            'page' => 2,
+        ]))->viewData('rosterAsistencia')->currentPage())->toBe(1);
+
+    // El link de la página 2 del roster conserva la edición y la búsqueda.
+    $respuestaConBusqueda = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'busquedaAsistencia' => 'Asistente',
+    ]));
+
+    $contenido = $respuestaConBusqueda->assertOk()->getContent();
+
+    preg_match('/<a[^>]*href="([^"]*paginaAsistencia=2[^"]*)"/', $contenido, $coincidencias);
+
+    expect($coincidencias[1] ?? null)->not->toBeNull()
+        ->and(html_entity_decode($coincidencias[1] ?? ''))
+        ->toContain('idEdicion='.$contexto['edicion']->id)
+        ->toContain('busquedaAsistencia=Asistente');
+});
+
+it('consulta separada no muestra la tabla deportiva al abrir asistencia', function () {
+    $this->actingAs(crearAdminEstadisticasJugadoresMigration())
+        ->get(route('estadisticas-jugadores'))
+        ->assertOk()
+        ->assertSeeText('Quiénes asistieron')
+        ->assertDontSee('id="jugadores"', false)
+        ->assertDontSeeText('Participaciones mínimas');
+});
+
+it('consulta separada conserva la edición elegida y escapa los textos del roster', function () {
+    $this->travelTo(now()->setDate(2026, 6, 10));
+    $admin = crearAdminEstadisticasJugadoresMigration();
+    $contexto = crearContextoEstadisticasJugadoresMigration();
+
+    crearJugadorActivoEstadisticasMigration($contexto, '41000461', '"Zolea"', 'Rojo');
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000461', horario: '2026-06-06 09:00:00');
+
+    $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'busquedaAsistencia' => '"><script>alert(1)</script>',
+    ]));
+
+    $response->assertOk();
+
+    $this->actingAs($admin)->get(route('estadisticas-jugadores', ['idEdicion' => $contexto['edicion']->id]))
+        ->assertOk()->assertSee('&quot;Zolea&quot;', false);
+
+    $contenido = $response->getContent();
+
+    expect($contenido)
+        ->toContain('name="idEdicion" value="'.$contexto['edicion']->id.'"')
+        ->toContain('vista=jugadores')
+        ->toContain('id="asistencia"')
+        ->not->toContain('id="jugadores"')
+        ->toContain('&quot;&gt;&lt;script&gt;')
+        ->not->toContain('<script>alert');
+});
+
+it('consulta separada muestra los estados vacios de la asistencia', function () {
+    $admin = crearAdminEstadisticasJugadoresMigration();
+
+    // Sin edición elegida.
+    $this->actingAs($admin)->get(route('estadisticas-jugadores'))
+        ->assertOk()
+        ->assertSee('Elegí una edición.');
+
+    // Con edición pero sin jornadas jugadas.
+    $contexto = crearContextoEstadisticasJugadoresMigration();
+    $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+    ]))->assertOk()
+        ->assertViewHas('asistenciaReciente', ['jornadas' => 0, 'jugadores' => 0])
+        ->assertSee('Todavía no hay jornadas jugadas en esta edición.')
+        ->assertSee('No hay asistencias registradas en esta edición.');
+
+    // Con jornadas jugadas pero sin coincidencias en la búsqueda del roster.
+    Jugador::create(['dni' => '41000481', 'nombre' => 'Mateo', 'apellido' => 'Duarte']);
+    crearPartidoJugadoEstadisticasMigration($contexto, '41000481', horario: '2026-06-06 09:00:00');
+
+    $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'busquedaAsistencia' => 'Inexistente',
+    ]))->assertOk()
+        ->assertSee('No hay coincidencias en la asistencia.');
 });

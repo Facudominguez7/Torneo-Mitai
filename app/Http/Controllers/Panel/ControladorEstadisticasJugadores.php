@@ -8,6 +8,7 @@ use App\Models\Edicion;
 use App\Models\Jugador;
 use App\Models\ListaBuenaFe;
 use App\Models\PlanillaJugador;
+use App\Services\Panel\AsistenciaRecienteEdicionService;
 use App\Services\Panel\ParticipacionesJugadoresService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -35,7 +36,7 @@ class ControladorEstadisticasJugadores extends Controller
      * (descendente), con contadores de totales y de ambos lados del umbral de
      * 5 partidos. La cifra y el listado salen del mismo servicio (#202).
      */
-    public function index(Request $request): View
+    public function index(Request $request, AsistenciaRecienteEdicionService $asistencia): View
     {
         // Obtener todas las ediciones para filtros y selector
         $ediciones = Edicion::orderBy('id', 'desc')->get();
@@ -43,6 +44,28 @@ class ControladorEstadisticasJugadores extends Controller
         // Edición seleccionada (opcional)
         $idEdicion = $request->filled('idEdicion') ? (int) $request->input('idEdicion') : null;
         $EdicionSeleccionada = $idEdicion !== null ? Edicion::find($idEdicion) : null;
+
+        $jornadasSolicitadas = filter_var($request->query('jornadas'), FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => AsistenciaRecienteEdicionService::JORNADAS_MAXIMAS],
+        ]) ?: AsistenciaRecienteEdicionService::JORNADAS_PREDETERMINADAS;
+        $maximoJornadas = AsistenciaRecienteEdicionService::JORNADAS_MAXIMAS;
+
+        // Consulta separada (#202): la asistencia es una consulta propia con
+        // su búsqueda y su paginación, independientes del listado de
+        // deportes. El total y el roster salen de la misma cohorte del
+        // servicio; la búsqueda solo achica lo mostrado, nunca el total.
+        $busquedaAsistencia = trim((string) $request->input('busquedaAsistencia'));
+        $busquedaAsistencia = $busquedaAsistencia === '' ? null : $busquedaAsistencia;
+        $fechasAsistencia = null;
+        $rosterAsistencia = null;
+        $asistenciaReciente = null;
+
+        if ($EdicionSeleccionada !== null) {
+            $resumenAsistencia = $asistencia->consultar($EdicionSeleccionada->id, $jornadasSolicitadas, $busquedaAsistencia);
+            $asistenciaReciente = ['jornadas' => $resumenAsistencia['jornadas'], 'jugadores' => $resumenAsistencia['jugadores']];
+            $fechasAsistencia = $resumenAsistencia['fechas'];
+            $rosterAsistencia = $this->paginarRosterAsistencia($resumenAsistencia['roster']);
+        }
 
         // Valor de búsqueda
         $busqueda = $request->input('busqueda');
@@ -82,8 +105,36 @@ class ControladorEstadisticasJugadores extends Controller
             'categorias',
             'idCategoria',
             'desde',
-            'umbral'
+            'umbral',
+            'jornadasSolicitadas',
+            'maximoJornadas',
+            'asistenciaReciente',
+            'fechasAsistencia',
+            'rosterAsistencia',
+            'busquedaAsistencia'
         ));
+    }
+
+    /**
+     * Pagina el roster de asistencia con SU PROPIO parámetro de página
+     * (paginaAsistencia) para que no interfiera con la paginación del
+     * listado de deportes (page). Conserva el resto de la query string.
+     *
+     * @param  Collection<int, object>  $asistentes
+     */
+    private function paginarRosterAsistencia(Collection $asistentes): LengthAwarePaginator
+    {
+        $porPagina = 20;
+        $pagina = LengthAwarePaginator::resolveCurrentPage('paginaAsistencia');
+        $paginado = new LengthAwarePaginator(
+            $asistentes->forPage($pagina, $porPagina)->values(),
+            $asistentes->count(),
+            $porPagina,
+            $pagina,
+            ['pageName' => 'paginaAsistencia', 'path' => LengthAwarePaginator::resolveCurrentPath()],
+        );
+
+        return $paginado->appends(request()->except('paginaAsistencia'));
     }
 
     /**

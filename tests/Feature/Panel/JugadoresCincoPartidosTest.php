@@ -210,6 +210,7 @@ it('no cuenta al jugador que solo tiene cuatro participaciones reales', function
     crearParticipacionesCincoPartidos($contexto, '41200001', 4);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -222,6 +223,7 @@ it('no cuenta al jugador que solo tiene cuatro participaciones reales', function
         ->and(partidosMostradosCincoPartidos($contenido, '41200001'))->toBe(4);
 
     $responseFiltrada = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'desde' => 5,
     ]));
@@ -238,6 +240,7 @@ it('cuenta al jugador con exactamente cinco participaciones y reemplaza las etiq
     crearParticipacionesCincoPartidos($contexto, '41200010', 5);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -248,12 +251,13 @@ it('cuenta al jugador con exactamente cinco participaciones y reemplaza las etiq
         ->and($contenido)->toMatch('/<span class="text-2xl font-bold text-pa-exito">1<\/span>\s*<p[^>]*>5 o más<\/p>/')
         ->and(partidosMostradosCincoPartidos($contenido, '41200010'))->toBe(5);
 
-    $this->actingAs($admin)->get(route('estadisticas-jugadores', ['idEdicion' => $contexto['edicion']->id]))
+    $this->actingAs($admin)->get(route('estadisticas-jugadores', ['vista' => 'jugadores', 'idEdicion' => $contexto['edicion']->id]))
         ->assertOk()
         ->assertDontSee('Con 5 partidos o menos')
         ->assertDontSee('Con más de 5 partidos');
 
     $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'desde' => 5,
     ]))->assertOk()
@@ -268,6 +272,7 @@ it('cuenta al jugador con seis participaciones reales', function () {
     crearParticipacionesCincoPartidos($contexto, '41200020', 6);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -294,6 +299,7 @@ it('no cuenta participaciones de un partido adjudicado por no vino', function ()
     registrarParticipacionCincoPartidos($contexto, '41200030', $adjudicado);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -304,6 +310,7 @@ it('no cuenta participaciones de un partido adjudicado por no vino', function ()
         ->and($contenido)->toMatch('/<span class="text-2xl font-bold text-pa-exito">0<\/span>\s*<p[^>]*>5 o más<\/p>/');
 
     $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'desde' => 5,
     ]))->assertOk()->assertDontSee('DNI: 41200030');
@@ -323,6 +330,7 @@ it('no cuenta participaciones de un partido que todavia no se jugo', function ()
     registrarParticipacionCincoPartidos($contexto, '41200040', $sinJugar);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -332,6 +340,7 @@ it('no cuenta participaciones de un partido que todavia no se jugo', function ()
 });
 
 it('cuenta una instancia final solo cuando tiene los dos resultados cargados', function () {
+    $this->travelTo(now()->setDate(2026, 6, 11));
     $admin = crearAdminCincoPartidos();
     $contexto = crearContextoCincoPartidos();
 
@@ -352,10 +361,21 @@ it('cuenta una instancia final solo cuando tiene los dos resultados cargados', f
     );
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
-    $response->assertOk();
+    $response->assertOk()
+        ->assertViewHas('asistenciaReciente', ['jornadas' => 2, 'jugadores' => 2]);
+
+    $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'idEdicion' => $contexto['edicion']->id,
+        'jornadas' => 1,
+    ]))->assertOk()
+        ->assertViewHas('asistenciaReciente', ['jornadas' => 1, 'jugadores' => 1])
+        ->assertSeeText('jugador asistió')
+        ->assertSeeText('la última jornada jugada');
+
     $contenido = $response->getContent();
 
     expect(partidosMostradosCincoPartidos($contenido, '41200050'))->toBe(5)
@@ -412,6 +432,7 @@ it('no mezcla planillas de partidos e instancias finales que comparten id', func
     registrarParticipacionCincoPartidos($contexto, '41200060', InstanciaFinal::findOrFail($idCompartido));
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -441,6 +462,7 @@ it('aisla el conteo de participaciones por edicion', function () {
     crearParticipacionesCincoPartidos($otraEdicion, '41200070', 2);
 
     $responseActual = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -448,6 +470,7 @@ it('aisla el conteo de participaciones por edicion', function () {
     expect(partidosMostradosCincoPartidos($responseActual->getContent(), '41200070'))->toBe(5);
 
     $responseAnterior = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $otraEdicion['edicion']->id,
     ]));
 
@@ -481,6 +504,7 @@ it('aplica el filtro de categoria en los contadores y en el listado', function (
     crearParticipacionesCincoPartidos($contexto, '41200081', 3, $otraCategoria);
 
     $responseSinFiltro = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
@@ -488,6 +512,7 @@ it('aplica el filtro de categoria en los contadores y en el listado', function (
     expect($responseSinFiltro->getContent())->toMatch('/<span class="text-2xl font-bold text-pa-exito">2<\/span>\s*<p[^>]*>5 o más<\/p>/');
 
     $responseFiltrada = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'idCategoria' => $contexto['categoria']->id,
     ]));
@@ -520,6 +545,7 @@ it('conserva los filtros de edicion busqueda categoria y participaciones minimas
     crearParticipacionesCincoPartidos($contexto, '41210099', 4);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'busqueda' => 'Comun',
         'idCategoria' => $contexto['categoria']->id,
@@ -556,6 +582,7 @@ it('filtra y cuenta con un umbral distinto al configurado', function () {
     crearParticipacionesCincoPartidos($contexto, '41200201', 6);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'desde' => 10,
     ]));
@@ -586,6 +613,7 @@ it('muestra a todos los jugadores con su cantidad cuando no hay umbral pedido', 
     crearParticipacionesCincoPartidos($contexto, '41200211', 2);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'desde' => '',
     ]));
@@ -615,6 +643,7 @@ it('ignora un umbral invalido sin romper el listado', function (string $desdeInv
     crearParticipacionesCincoPartidos($contexto, '41200220', 2);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
         'desde' => $desdeInvalido,
     ]));
@@ -647,6 +676,7 @@ it('toma el umbral de configuracion para las etiquetas y los contadores', functi
     crearParticipacionesCincoPartidos($contexto, '41200231', 2);
 
     $response = $this->actingAs($admin)->get(route('estadisticas-jugadores', [
+        'vista' => 'jugadores',
         'idEdicion' => $contexto['edicion']->id,
     ]));
 
