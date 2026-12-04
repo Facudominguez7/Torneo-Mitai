@@ -1,19 +1,21 @@
-Torneo Mitai — Sistema de Gestión de Torneos de Fútbol Infantil
+MIT License
 
 Copyright (c) 2025-2026 Ing. Facundo Diaz Dominguez
 
-Este software y su código fuente son propiedad exclusiva de su autor.
-Todos los derechos reservados.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Queda prohibido, sin la autorización previa, expresa y por escrito del
-propietario: copiar, modificar, distribuir, sublicenciar, vender o crear
-obras derivadas a partir de este software, así como utilizarlo con fines
-comerciales.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Este repositorio se publica únicamente con fines de visualización y
-transparencia. Su publicación NO constituye una licencia de uso,
-reproducción ni redistribución.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
