@@ -81,7 +81,9 @@ Despliegue automático a Hostinger vía GitHub Actions (push a `main` → build 
 
 ## 📜 Licencia
 
-Proyecto **privado y propietario**: todos los derechos reservados. La publicación del código no otorga licencia de uso. Ver [LICENSE](LICENSE).
+El código fuente original de Torneo Mitaí se distribuye bajo la [licencia MIT](LICENSE).
+
+La marca Torneo Mitaí, sus logos, imágenes y demás recursos gráficos se reservan a sus respectivos titulares. Los datos del torneo quedan fuera del alcance de la licencia. Los componentes y materiales de terceros conservan sus propias licencias y avisos.
 
 ## 👨‍💻 Autor
 
