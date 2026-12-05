@@ -11,11 +11,11 @@
   <a href="#licencia">📜 Licencia</a>
 </p>
 
-Sistema web en **Laravel 11** para la gestión integral de torneos de fútbol infantil: portal público de consulta (fixture, posiciones, goleadores, vallas, instancias finales, campeones e historial) y panel de administración completo (ediciones, equipos, partidos, planillas, listas de buena fe, cobros de planillas y notificaciones por email).
+Sistema web en **Laravel 12** para la gestión integral de torneos de fútbol infantil: portal público de consulta (fixture, posiciones, goleadores, vallas, instancias finales, campeones e historial) y panel de administración completo (ediciones, equipos, partidos, planillas, listas de buena fe, cobros de planillas y notificaciones por email).
 
 ## 🛠️ Stack
 
-PHP 8.3 · Laravel 11 · Blade · TailwindCSS · Alpine.js · MySQL · DomPDF · Vite · Pest · Docker (opcional)
+PHP 8.3 · Laravel 12 · Blade · TailwindCSS · Alpine.js · MySQL · DomPDF · Vite · Pest · Docker (opcional)
 
 ## ⚙️ Funcionalidades
 
@@ -32,7 +32,7 @@ Requisitos: PHP >= 8.3, Composer, Node.js >= 18, MySQL >= 8.0.
 
 ```bash
 git clone https://github.com/Facudominguez7/Torneo-Mitai.git
-cd Torneo-Mitai-Laravel
+cd Torneo-Mitai
 composer install && npm install
 cp .env.example .env
 php artisan key:generate
