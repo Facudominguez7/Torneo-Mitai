@@ -81,9 +81,9 @@ Despliegue automático a Hostinger vía GitHub Actions (push a `main` → build 
 
 ## 📜 Licencia
 
-El código fuente original de Torneo Mitaí se distribuye bajo la [licencia MIT](LICENSE).
+El código fuente original de la versión actual de Torneo Mitaí es de titularidad exclusiva de **Ing. Facundo Díaz Domínguez** y se publica con **todos los derechos reservados**. Consultá el [aviso de derechos de autor](LICENSE). Las licencias ya otorgadas para versiones anteriores no cambian.
 
-La marca Torneo Mitaí, sus logos, imágenes y demás recursos gráficos se reservan a sus respectivos titulares. Los datos del torneo quedan fuera del alcance de la licencia. Los componentes y materiales de terceros conservan sus propias licencias y avisos.
+La marca Torneo Mitaí, sus logos, imágenes y demás recursos gráficos se reservan a sus respectivos titulares. Este aviso no otorga derechos sobre los datos del torneo. Los componentes y materiales de terceros conservan sus propias licencias y avisos. Consultá los [avisos de terceros](THIRD_PARTY_NOTICES.md).
 
 ## 👨‍💻 Autor
 
