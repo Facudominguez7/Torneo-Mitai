@@ -83,6 +83,16 @@
         } else {
             $assetsVite[] = 'resources/js/welcome.js';
         }
+
+        // Entrada CSS del tema de la edición, cuando el tema tiene archivo.
+        // El panel nunca se tematiza (ver AplicarTemaEdicion).
+        $cssTema = $esRutaPanel
+            ? null
+            : app(App\Services\TemaEdicionService::class)->cssDe($temaActual ?? null);
+
+        if ($cssTema !== null) {
+            array_splice($assetsVite, 1, 0, [$cssTema]);
+        }
     @endphp
 
     @vite($assetsVite)

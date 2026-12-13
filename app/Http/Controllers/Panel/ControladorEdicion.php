@@ -7,10 +7,18 @@ use App\Http\Requests\Edicion\StoreRequest;
 use App\Models\Categoria;
 use App\Models\Edicion;
 use App\Models\Equipo;
+use App\Services\TemaEdicionService;
 use Illuminate\Http\Request;
 
 class ControladorEdicion extends Controller
 {
+    private TemaEdicionService $temas;
+
+    public function __construct(TemaEdicionService $temas)
+    {
+        $this->temas = $temas;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -59,8 +67,9 @@ class ControladorEdicion extends Controller
     public function create()
     {
         $edicion = new Edicion;
+        $temasDisponibles = $this->temas->temasDisponibles();
 
-        return view('Panel.edicion.create', compact('edicion'));
+        return view('Panel.edicion.create', compact('edicion', 'temasDisponibles'));
     }
 
     /**
@@ -80,6 +89,7 @@ class ControladorEdicion extends Controller
         Edicion::create([
             'nombre' => $data['nombre'],
             'jugadores_por_planilla' => $data['jugadores_por_planilla'],
+            'tema' => $data['tema'] ?? null,
         ]);
 
         return to_route('edicion.index')->with('status', 'Edición creada con éxito.');
@@ -105,8 +115,9 @@ class ControladorEdicion extends Controller
     public function edit(Edicion $edicion)
     {
         $ediciones = Edicion::all();
+        $temasDisponibles = $this->temas->temasDisponibles();
 
-        return view('Panel.edicion.edit', compact('ediciones', 'edicion'));
+        return view('Panel.edicion.edit', compact('ediciones', 'edicion', 'temasDisponibles'));
     }
 
     /**

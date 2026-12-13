@@ -1,5 +1,18 @@
+import fs from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import laravel from "laravel-vite-plugin";
+
+// Un tema por edición agrega su propia entrada CSS en resources/css/temas.
+// Se enumeran al vuelo para que sumar un tema nuevo no requiera tocar este
+// archivo (ver config/temas.php y resources/views/head.blade.php).
+const rutaCssTemas = "resources/css/temas";
+const entradasTemas = fs.existsSync(rutaCssTemas)
+    ? fs
+        .readdirSync(rutaCssTemas)
+        .filter((archivo) => archivo.endsWith(".css"))
+        .sort()
+        .map((archivo) => `${rutaCssTemas}/${archivo}`)
+    : [];
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), "");
@@ -23,6 +36,7 @@ export default defineConfig(({ mode }) => {
             laravel({
                 input: [
                     "resources/css/app.css",
+                    ...entradasTemas,
                     "resources/js/app.js",
                     "resources/js/welcome.js",
                     "resources/js/admin/admin.js",
