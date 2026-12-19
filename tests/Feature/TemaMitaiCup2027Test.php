@@ -402,3 +402,16 @@ it('sin tema, las pantallas de acceso y los legales siguen con el diseño actual
     'términos' => ['/terminos-y-condiciones', 'Términos y condiciones'],
     'privacidad' => ['/politica-de-privacidad', 'Política de privacidad'],
 ]);
+
+it('muestra el buscador de equipo del tema aunque la edición todavía no tenga equipos', function () {
+    $edicion = Edicion::create(['nombre' => 'Edición Cup sin equipos', 'tema' => 'mitai-cup-2027']);
+    temaCup2027EspiaVite();
+
+    $html = $this->get(route('home', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
+
+    expect($html)->toContain('class="swash"')
+        ->and($html)->toContain('id="seguir-equipo-bloque"')
+        ->and($html)->toContain('id="seguir-equipo-buscador"')
+        ->and($html)->toContain('Todavía no hay equipos cargados en esta edición.')
+        ->and($html)->not->toContain('No encontramos equipos con ese nombre.');
+});

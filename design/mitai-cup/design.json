@@ -1,0 +1,28 @@
+{
+  "title": "Sitio público · Mita'í Cup — prototipo navegable",
+  "brief": "Prototipo navegable del sitio público completo del tema Mita'í Cup (fútbol infantil, Posadas, Misiones) con el escudo nuevo. Un único archivo HTML autocontenido con ruteo por hash: inicio, partidos, posiciones, goleadores, finales, vallas, campeones, subcampeones, goleadores premiados, vallas premiadas, equipo seguido, planilla pública, login, registro, recuperar, restablecer, verificar correo, perfil, suscripción, preferencias, baja de correos, términos, privacidad y 404. Tema claro y oscuro persistente, selector de edición con dos juegos de datos, filtros y buscadores funcionales, y assets locales en ./assets/.",
+  "feature": "odd/tasks/mitai-cup-diseno.md",
+  "artboards": [
+    {
+      "file": "prototipo-mitai-cup.html",
+      "title": "Escritorio",
+      "tradeoff": "",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "prototipo-tablet.html",
+      "title": "Tablet",
+      "tradeoff": "",
+      "width": 834,
+      "height": 1112
+    },
+    {
+      "file": "prototipo-movil.html",
+      "title": "Móvil",
+      "tradeoff": "",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

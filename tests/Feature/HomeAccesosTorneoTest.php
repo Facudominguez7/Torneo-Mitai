@@ -77,3 +77,13 @@ it('mantiene una sola invitación a explorar el torneo con equipos disponibles',
         ->and(substr_count($html, 'O explorá todo el torneo'))->toBe(1)
         ->and($html)->not->toContain('También podés explorar todo el torneo abajo.');
 });
+
+it('muestra el buscador de equipo aunque la edición todavía no tenga equipos', function () {
+    $edicion = Edicion::create(['nombre' => 'Edición sin equipos']);
+    $html = $this->get(route('home', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
+
+    expect($html)->toContain('id="seguir-equipo-bloque"')
+        ->and($html)->toContain('id="seguir-equipo-buscador"')
+        ->and($html)->toContain('Todavía no hay equipos cargados en esta edición.')
+        ->and($html)->not->toContain('No encontramos equipos con ese nombre.');
+});

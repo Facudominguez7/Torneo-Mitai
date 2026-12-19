@@ -160,7 +160,7 @@
                 </div>
             </div>
 
-        @if (isset($equiposDeLaEdicion) && $edicionActual && $equiposDeLaEdicion->isNotEmpty())
+        @if (isset($equiposDeLaEdicion) && $edicionActual)
             {{-- Buscador del equipo seguido: mismos IDs que consume resources/js/welcome.js --}}
             <section id="seguir-equipo-bloque" data-id-edicion="{{ $edicionActual->id }}" class="buscador-envoltorio">
                 <div id="seguir-equipo-selector" class="selector-buscador">
@@ -180,7 +180,7 @@
                         class="sugerencias hidden">
                     </ul>
                     <p id="seguir-equipo-sin-resultados" data-vidrio="aviso" class="sin-resultados hidden">
-                        No encontramos equipos con ese nombre.
+                        {{ $equiposDeLaEdicion->isEmpty() ? 'Todavía no hay equipos cargados en esta edición.' : 'No encontramos equipos con ese nombre.' }}
                     </p>
                 </div>
                 {{-- Panel del equipo seguido: lo arma resources/js/welcome.js con /equipo-seguido --}}
