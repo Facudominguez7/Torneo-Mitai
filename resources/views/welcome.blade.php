@@ -147,7 +147,7 @@
             </p>
         </section>
 
-        @if (isset($equiposDeLaEdicion) && $edicionActual && $equiposDeLaEdicion->isNotEmpty())
+        @if (isset($equiposDeLaEdicion) && $edicionActual)
             {{-- Buscador del equipo seguido: mismos IDs que consume resources/js/welcome.js --}}
             <section id="seguir-equipo-bloque" data-id-edicion="{{ $edicionActual->id }}" class="relative mx-auto max-w-3xl px-4 pb-16 sm:px-6">
                 <div id="seguir-equipo-selector" class="tm-anim-in tm-d2 relative z-50 mx-auto mt-8 max-w-2xl text-left">
@@ -173,7 +173,7 @@
                         class="absolute inset-x-0 top-full z-50 mt-2 hidden overflow-hidden rounded-2xl border border-black/10 bg-white text-slate-900 shadow-2xl">
                     </ul>
                     <p id="seguir-equipo-sin-resultados" class="mt-3 hidden text-sm text-tema-dim/70">
-                        No encontramos equipos con ese nombre.
+                        {{ $equiposDeLaEdicion->isEmpty() ? 'Todavía no hay equipos cargados en esta edición.' : 'No encontramos equipos con ese nombre.' }}
                     </p>
                 </div>
                 {{-- Panel del equipo seguido: lo arma resources/js/welcome.js con /equipo-seguido --}}
