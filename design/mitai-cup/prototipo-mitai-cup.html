@@ -419,10 +419,6 @@
   .chico{position:absolute;right:34px;bottom:-8px;height:352px;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(-14px 20px 30px rgba(0,0,0,.45))}
   .brillo-chico{position:absolute;right:30px;bottom:-140px;width:420px;height:400px;border-radius:50%;z-index:0;background:radial-gradient(circle at 50% 50%, rgba(0,180,216,.3), rgba(0,180,216,.07) 50%, transparent 72%)}
   /* Copa del Mundo como protagonista del cartel (S1, S6): SVG inline propio, oro de la paleta y dos franjas verdes en la base. */
-  .copa-hero{position:absolute;left:40px;bottom:-6px;height:430px;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(-10px 20px 28px rgba(0,0,0,.55))}
-  .copa-hero svg,.copa-banda svg{display:block;width:auto;height:100%;overflow:visible}
-  .copa-banda{position:absolute;right:170px;bottom:-4px;height:190px;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(-8px 14px 22px rgba(0,0,0,.5))}
-  .copa-hero,.copa-banda{animation:brotar .85s var(--resorte-suave) both;animation-delay:.3s}
   .copa-destello{animation:copa-destello 3.6s ease-in-out infinite;transform-origin:center}
   .copa-destello--b{animation-delay:1.2s}
   @keyframes copa-destello{0%,100%{opacity:.15}50%{opacity:.95}}
@@ -1007,7 +1003,6 @@
     .chico{right:18px;height:300px}
     .banda{padding-right:280px}
     .banda .chico{right:28px;height:160px}
-    .banda .copa-banda{right:160px;height:176px}
   }
   @media (max-width:1023px){
     .fixture{grid-template-columns:minmax(0,1fr);gap:0}
@@ -1047,10 +1042,6 @@
     .cartel .chico{right:-4px;height:214px;bottom:-6px}
     .cartel .brillo-chico{right:-60px;bottom:-110px;width:280px;height:270px}
     .cartel{padding-bottom:208px}
-    .copa-hero{left:28px;bottom:8px;height:196px;width:auto;transform:none;z-index:3;filter:drop-shadow(-6px 12px 18px rgba(0,0,0,.55))}
-    .copa-hero svg{height:100%;width:auto}
-    .copa-banda{right:88px;height:150px}
-    .banda .copa-banda{right:88px;height:150px}
     .pill-sol{font-size:11px;padding:7px 12px 7px 14px}
     .opciones{min-width:238px;left:50%}
 
@@ -1247,7 +1238,6 @@
     html.dispositivo-movil .chico{right:18px;height:300px}
     html.dispositivo-movil .banda{padding-right:280px}
     html.dispositivo-movil .banda .chico{right:28px;height:160px}
-    html.dispositivo-movil .banda .copa-banda{right:160px;height:176px}
     /* @media (max-width:1023px) */
     html.dispositivo-movil .fixture{grid-template-columns:minmax(0,1fr);gap:0}
     html.dispositivo-movil .fechas{position:static;margin-bottom:18px}
@@ -1285,9 +1275,6 @@
     html.dispositivo-movil .cartel .chico{right:-4px;height:214px;bottom:-6px}
     html.dispositivo-movil .cartel .brillo-chico{right:-60px;bottom:-110px;width:280px;height:270px}
     html.dispositivo-movil .cartel{padding-bottom:208px}
-    html.dispositivo-movil .copa-hero{left:28px;bottom:8px;height:196px;width:auto;transform:none;z-index:3;filter:drop-shadow(-6px 12px 18px rgba(0,0,0,.55))}
-    html.dispositivo-movil .copa-hero svg{height:100%;width:auto}
-    html.dispositivo-movil .copa-banda{right:88px;height:150px}
     html.dispositivo-movil .pill-sol{font-size:11px;padding:7px 12px 7px 14px}
     html.dispositivo-movil .opciones{min-width:238px;left:50%}
     html.dispositivo-movil .buscador-envoltorio{margin:14px auto 0;padding:0 16px;max-width:420px}
@@ -1421,7 +1408,6 @@
     html.dispositivo-tablet .chico{right:18px;height:300px}
     html.dispositivo-tablet .banda{padding-right:280px}
     html.dispositivo-tablet .banda .chico{right:28px;height:160px}
-    html.dispositivo-tablet .banda .copa-banda{right:160px;height:176px}
     /* @media (max-width:1023px) */
     html.dispositivo-tablet .fixture{grid-template-columns:minmax(0,1fr);gap:0}
     html.dispositivo-tablet .fechas{position:static;margin-bottom:18px}
@@ -1523,55 +1509,6 @@
       <stop offset="0" stop-color="#34C56F" stop-opacity=".55"/><stop offset=".35" stop-color="#0E7A38" stop-opacity="0"/><stop offset="1" stop-color="#03281A" stop-opacity=".5"/>
     </linearGradient>
   </defs>
-  <symbol id="copa-mundo" viewBox="0 0 320 840">
-    <!-- Cuerpos: dos figuras en espiral, cintas anchas y esculpidas -->
-    <path d="M46 306C16 386 26 478 76 548C112 598 118 636 88 664L158 664C150 624 168 592 150 548C134 508 114 470 116 412C118 366 132 330 154 302Z" fill="url(#copa-oro-lat)" stroke="#6B3D00" stroke-opacity=".38" stroke-width="3"/>
-    <path d="M274 306C304 386 294 478 244 548C208 598 202 636 232 664L162 664C170 624 152 592 170 548C186 508 206 470 204 412C202 366 188 330 166 302Z" fill="url(#copa-oro-lat)" stroke="#6B3D00" stroke-opacity=".38" stroke-width="3"/>
-    <path d="M66 338C48 402 56 470 94 526C122 568 136 610 122 648" stroke="#FFF7C2" stroke-width="9" stroke-linecap="round" fill="none" opacity=".38"/>
-    <path d="M64 350C50 406 58 466 92 518" stroke="#FFFDE8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
-    <path d="M254 338C272 402 264 470 226 526C198 568 184 610 198 648" stroke="#7A4700" stroke-width="8" stroke-linecap="round" fill="none" opacity=".3"/>
-    <path d="M252 356C266 410 258 464 230 508" stroke="#FFE680" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/>
-
-    <!-- Globos y figuras: brazos abiertos que rodean y sostienen el globo -->
-    <circle cx="160" cy="170" r="92" fill="url(#copa-globo)" stroke="#6B3D00" stroke-opacity=".6" stroke-width="3"/>
-    <path d="M136 112c18-10 40-8 52 4 8 8 4 20-2 28-8 10-6 22-14 34-8 12-20 16-30 10-12-8-16-26-14-42 2-14 2-24 8-34z" fill="#A86A00" opacity=".34"/>
-    <path d="M102 140c10-12 24-12 34-4 4 8 0 18-8 24-10 6-22 2-28-6-4-4-2-10 2-14z" fill="#A86A00" opacity=".3"/>
-    <path d="M182 102c10-8 24-4 30 6-4 10-14 14-24 10-8-2-10-10-6-16z" fill="#A86A00" opacity=".28"/>
-    <path d="M116 204c8-6 18-4 24 4-4 8-14 12-22 8-6-2-6-8-2-12z" fill="#A86A00" opacity=".26"/>
-    <path d="M160 78c-46 26-46 158 0 184M160 78c46 26 46 158 0 184M68 170h184M160 78v184" stroke="#8A5200" stroke-opacity=".22" stroke-width="2" fill="none"/>
-    <path d="M108 132c14-26 42-40 74-34" stroke="#FFFDE8" stroke-width="11" stroke-linecap="round" fill="none" opacity=".75"/>
-    <ellipse cx="122" cy="122" rx="17" ry="10" transform="rotate(-35 122 122)" fill="#FFFDE8" opacity=".55"/>
-
-    <!-- Brazos: cintas anchas que suben desde los hombros y abrazan el globo -->
-    <path d="M74 322C24 284 8 206 40 142C64 96 110 74 142 84C122 100 106 122 98 150C84 192 94 232 118 270C130 290 126 314 110 326Z" fill="url(#copa-oro)" stroke="#6B3D00" stroke-opacity=".38" stroke-width="3"/>
-    <path d="M246 322C296 284 312 206 280 142C256 96 210 74 178 84C198 100 214 122 222 150C236 192 226 232 202 270C190 290 194 314 210 326Z" fill="url(#copa-oro)" stroke="#6B3D00" stroke-opacity=".38" stroke-width="3"/>
-    <path d="M62 286C36 246 34 184 58 136C74 106 100 88 124 84" stroke="#FFFDE8" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/>
-    <path d="M58 274C40 236 40 184 60 142" stroke="#FFF7C2" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/>
-    <path d="M258 286C284 246 286 184 262 136C246 106 220 88 196 84" stroke="#7A4700" stroke-width="7" stroke-linecap="round" fill="none" opacity=".3"/>
-    <path d="M262 270C280 232 280 184 260 144" stroke="#FFE066" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
-
-    <!-- Cabezas de las figuras, a los lados bajo el globo -->
-    <ellipse cx="72" cy="286" rx="25" ry="34" transform="rotate(-22 72 286)" fill="url(#copa-oro-vert)" stroke="#6B3D00" stroke-opacity=".4" stroke-width="3"/>
-    <ellipse cx="248" cy="286" rx="25" ry="34" transform="rotate(22 248 286)" fill="url(#copa-oro-vert)" stroke="#6B3D00" stroke-opacity=".4" stroke-width="3"/>
-    <path d="M58 272c6-12 18-18 30-16" stroke="#FFFDE8" stroke-width="5" stroke-linecap="round" fill="none" opacity=".65"/>
-    <path d="M262 272c-6-12-18-18-30-16" stroke="#7A4700" stroke-width="4" stroke-linecap="round" fill="none" opacity=".35"/>
-
-    <!-- Base sólida: dos anillos verde malachita separados por oro -->
-    <rect x="24" y="678" width="272" height="57" rx="6" fill="url(#copa-verde)"/>
-    <rect x="24" y="678" width="272" height="57" rx="6" fill="url(#copa-verde-vert)"/>
-    <rect x="20" y="735" width="280" height="17" rx="4" fill="url(#copa-oro-vert)"/>
-    <rect x="16" y="752" width="288" height="60" rx="6" fill="url(#copa-verde)"/>
-    <rect x="16" y="752" width="288" height="60" rx="6" fill="url(#copa-verde-vert)"/>
-    <rect x="8" y="812" width="304" height="28" rx="8" fill="url(#copa-oro)"/>
-    <rect x="36" y="650" width="248" height="28" rx="7" fill="url(#copa-oro-vert)"/>
-    <rect x="52" y="688" width="216" height="9" rx="4" fill="#9BE7B5" opacity=".35"/>
-    <rect x="46" y="762" width="228" height="9" rx="4" fill="#9BE7B5" opacity=".35"/>
-    <rect x="22" y="741" width="276" height="5" rx="2" fill="#FFF7C2" opacity=".7"/>
-    <rect x="14" y="818" width="292" height="5" rx="2" fill="#FFF7C2" opacity=".65"/>
-    <rect x="42" y="656" width="236" height="5" rx="2" fill="#FFF7C2" opacity=".6"/>
-    <rect x="26" y="724" width="268" height="8" fill="#03281A" opacity=".35"/>
-    <rect x="18" y="800" width="284" height="10" fill="#03281A" opacity=".35"/>
-  </symbol>
 </svg>
 
 <a class="salto-contenido" href="#vista">Saltar al contenido</a>
@@ -2133,9 +2070,6 @@ const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 /* Copa del Mundo (S1, S6): una sola definición reutilizable en <symbol> + <use>.
    Solo para el prototipo: publicarla tiene riesgo legal de marca. */
-function copaSVG() {
-  return `<svg class="copa-svg" viewBox="0 0 320 840" aria-hidden="true" focusable="false"><use href="#copa-mundo"/></svg>`;
-}
 
 const IC = {
   chev: '<svg class="chev" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2210,7 +2144,6 @@ function banda({ micro, titulo, bajada, lado = null, copa = false }) {
   return `<header class="intro">
     <div class="banda">
       <span class="brillo-chico" aria-hidden="true"></span>
-      ${copa ? `<div class="copa-banda" aria-hidden="true">${copaSVG()}</div>` : ''}
       <img class="chico" src="./assets/chico-remate.webp" alt="Jugador infantil de Mita'í Cup pateando la pelota" width="412" height="708">
       <div class="banda-fila">
         <div>
@@ -2344,10 +2277,9 @@ function vistaInicio() {
   return `<header class="intro">
     <div class="cartel">
       <span class="brillo-chico" aria-hidden="true"></span>
-      <div class="copa-hero" aria-hidden="true">${copaSVG()}</div>
       <img class="chico" src="./assets/chico-remate.webp" alt="Jugador infantil de Mita'í Cup pateando la pelota" width="412" height="708">
       <div class="cartel-contenido">
-        <span class="logo-cartel"><img src="./assets/logo-mitai-cup-crest.webp" alt="Mita'í Cup" width="1600" height="1600"></span>
+        <span class="logo-cartel"><img src="./assets/logo-mitai-cup.webp" alt="Mita'í Cup" width="866" height="392"></span>
         ${selectorEdicion()}
         <h1 class="titulo-vista" id="titulo-pagina" tabindex="-1">¿De qué <span class="subrayado">equipo<svg class="swash" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C42 4.5 90 2.5 126 8c28 4.3 66 8.6 110 2.4" fill="none" stroke="#FF7A1A" stroke-width="7.5" stroke-linecap="round"/></svg></span> sos?</h1>
         <p class="bajada">Elegí tu equipo y mirá sus partidos, resultados y posición.</p>
