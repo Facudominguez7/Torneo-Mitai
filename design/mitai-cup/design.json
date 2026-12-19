@@ -1,0 +1,14 @@
+{
+  "title": "Sitio público · Mita'í Cup — prototipo navegable",
+  "brief": "Prototipo navegable del sitio público completo del tema Mita'í Cup (fútbol infantil, Posadas, Misiones) con el escudo nuevo y la Copa del Mundo como elemento visual. Un único archivo HTML autocontenido con ruteo por hash: inicio, partidos, posiciones, goleadores, finales, vallas, campeones, subcampeones, goleadores premiados, vallas premiadas, equipo seguido, planilla pública, login, registro, recuperar, restablecer, verificar correo, perfil, suscripción, preferencias, baja de correos, términos, privacidad y 404. Tema claro y oscuro persistente, selector de edición con dos juegos de datos, filtros y buscadores funcionales, y assets locales en ./assets/.",
+  "feature": "odd/tasks/mitai-cup-diseno.md",
+  "artboards": [
+    {
+      "file": "prototipo-mitai-cup.html",
+      "title": "Escritorio",
+      "tradeoff": "La copa del Mundo se dibuja como SVG inline muy cercano a la silueta oficial de la FIFA (dos figuras en espiral sosteniendo el globo, oro con luces y dos franjas verdes): es solo para este prototipo, publicarla conlleva riesgo legal de marca.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
