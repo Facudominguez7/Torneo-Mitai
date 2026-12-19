@@ -72,24 +72,17 @@ class AplicarTemaEdicion
             return;
         }
 
+        // El finder es un singleton del proceso: se reconstruye el orden
+        // completo para que el tema de una request anterior no se filtre al
+        // panel ni a la siguiente request (tests del mismo proceso, Octane).
+        $rutas = array_values(config('view.paths', [resource_path('views')]));
+
         if ($tema !== null) {
-            $rutaTema = rtrim((string) config('temas.ruta_vistas'), '/').'/'.$tema;
-
-            if (! in_array($rutaTema, $finder->getPaths(), true)) {
-                $finder->prependLocation($rutaTema);
-                $finder->flush();
-            }
-
-            return;
+            array_unshift($rutas, rtrim((string) config('temas.ruta_vistas'), '/').'/'.$tema);
         }
 
-        // Sin tema se vuelve al orden base: el finder es un singleton del
-        // proceso y un tema prependido antes no debe filtrarse al panel ni a
-        // la siguiente request (tests del mismo proceso, Octane).
-        $rutasBase = array_values(config('view.paths', [resource_path('views')]));
-
-        if ($rutasBase !== [] && ($finder->getPaths()[0] ?? null) !== $rutasBase[0]) {
-            $finder->setPaths($rutasBase);
+        if ($finder->getPaths() !== $rutas) {
+            $finder->setPaths($rutas);
             $finder->flush();
         }
     }

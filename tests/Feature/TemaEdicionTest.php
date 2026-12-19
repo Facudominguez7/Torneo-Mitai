@@ -108,6 +108,20 @@ it('respeta el idEdicion de la URL aunque la última edición tenga tema', funct
         ->and($html)->toContain('tm-home');
 });
 
+it('no arrastra las vistas del tema de una request anterior al cambiar de tema', function () {
+    temaEdicionFixtures();
+    $conHome = Edicion::create(['nombre' => 'Edición con home propia', 'tema' => 'prueba']);
+    $sinHome = Edicion::create(['nombre' => 'Edición sin home propia', 'tema' => 'sin-css']);
+
+    expect($this->get('/?idEdicion='.$conHome->id)->assertOk()->getContent())->toContain('TEMA PRUEBA - HOME');
+
+    $html = $this->get('/?idEdicion='.$sinHome->id)->assertOk()->getContent();
+
+    expect($html)->not->toContain('TEMA PRUEBA - HOME')
+        ->and($html)->toContain('tm-home')
+        ->and($this->get('/?idEdicion='.$conHome->id)->assertOk()->getContent())->toContain('TEMA PRUEBA - HOME');
+});
+
 it('cae al diseño actual con un slug inexistente o inválido', function (string $tema) {
     temaEdicionFixtures();
     Edicion::create(['nombre' => 'Edición con slug inválido', 'tema' => $tema]);
