@@ -257,3 +257,126 @@ it('incluye el css del tema en el head solo cuando el archivo de estilo existe',
     'con archivo css' => ['tema-con-css', true],
     'sin archivo css' => ['sin-css', false],
 ]);
+
+/**
+ * Carpeta temporal (fuera del repo) con entradas JS de tema para las pruebas.
+ *
+ * @param  array<int, string>  $temas
+ */
+function temaEdicionCarpetaJs(array $temas): string
+{
+    $carpeta = sys_get_temp_dir().'/mitai-temas-js-'.bin2hex(random_bytes(6));
+    mkdir($carpeta, 0777, true);
+
+    foreach ($temas as $tema) {
+        file_put_contents($carpeta.'/'.$tema.'.js', '// '.$tema);
+    }
+
+    return $carpeta;
+}
+
+function temaEdicionBorrarCarpeta(string $carpeta): void
+{
+    if (! is_dir($carpeta)) {
+        return;
+    }
+
+    foreach (glob($carpeta.'/*') ?: [] as $archivo) {
+        if (is_file($archivo)) {
+            unlink($archivo);
+        }
+    }
+
+    rmdir($carpeta);
+}
+
+/**
+ * Espía de Vite que guarda las entradas pedidas por @vite sin compilar nada.
+ */
+function temaEdicionEspiaVite(): object
+{
+    $espia = new class
+    {
+        /** @var array<int, string> */
+        public array $entradas = [];
+
+        public function __invoke($entradas, $buildDirectory = null): string
+        {
+            $this->entradas = collect($entradas)->values()->all();
+
+            return '';
+        }
+    };
+
+    app()->instance(Vite::class, $espia);
+
+    return $espia;
+}
+
+it('devuelve la entrada js del tema solo cuando el archivo js existe', function () {
+    temaEdicionFixtures();
+    $carpeta = temaEdicionCarpetaJs(['tema-con-css']);
+    config(['temas.ruta_js' => $carpeta]);
+
+    try {
+        $servicio = app(TemaEdicionService::class);
+
+        expect($servicio->jsDe('tema-con-css'))->toBe($carpeta.'/tema-con-css.js')
+            ->and($servicio->jsDe('sin-css'))->toBeNull()
+            ->and($servicio->jsDe('../temas/tema-con-css'))->toBeNull()
+            ->and($servicio->jsDe('no-existe'))->toBeNull()
+            ->and($servicio->jsDe(null))->toBeNull();
+    } finally {
+        temaEdicionBorrarCarpeta($carpeta);
+    }
+});
+
+it('incluye el js del tema en el head después del css solo cuando el archivo js existe', function (string $tema, bool $incluye) {
+    temaEdicionFixtures();
+    $carpeta = temaEdicionCarpetaJs(['tema-con-css']);
+    config(['temas.ruta_js' => $carpeta]);
+    Edicion::create(['nombre' => 'Edición con tema js', 'tema' => $tema]);
+    $espia = temaEdicionEspiaVite();
+
+    try {
+        $this->get('/')->assertOk();
+    } finally {
+        temaEdicionBorrarCarpeta($carpeta);
+    }
+
+    $cssTema = 'tests/Fixtures/temas/'.$tema.'.css';
+    $jsTema = $carpeta.'/'.$tema.'.js';
+    $tieneCss = is_file(base_path($cssTema));
+
+    expect($espia->entradas[0])->toBe('resources/css/app.css')
+        ->and($espia->entradas)->toContain('resources/js/welcome.js')
+        ->and(in_array($jsTema, $espia->entradas, true))->toBe($incluye);
+
+    if ($incluye) {
+        // El JS del tema va después del CSS del tema (o del CSS base si no hay CSS propio).
+        expect($espia->entradas[2])->toBe($jsTema)
+            ->and($espia->entradas[1])->toBe($tieneCss ? $cssTema : 'resources/js/app.js');
+    }
+})->with([
+    'con archivo js' => ['tema-con-css', true],
+    'sin archivo js' => ['sin-css', false],
+]);
+
+it('nunca incluye el js del tema en las rutas del panel', function () {
+    temaEdicionFixtures();
+    $carpeta = temaEdicionCarpetaJs(['tema-con-css']);
+    config(['temas.ruta_js' => $carpeta]);
+    Edicion::create(['nombre' => 'Edición con tema js', 'tema' => 'tema-con-css']);
+    $admin = temaEdicionAdmin();
+    $espia = temaEdicionEspiaVite();
+
+    try {
+        $this->actingAs($admin)->get(route('edicion.index'))->assertOk();
+    } finally {
+        temaEdicionBorrarCarpeta($carpeta);
+    }
+
+    expect($espia->entradas)->not->toContain($carpeta.'/tema-con-css.js')
+        ->and($espia->entradas)->not->toContain('tests/Fixtures/temas/tema-con-css.css')
+        ->and($espia->entradas)->toContain('resources/js/admin/admin.js');
+});

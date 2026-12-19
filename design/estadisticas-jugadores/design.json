@@ -1,0 +1,27 @@
+{
+  "title": "Estadísticas de jugadores · Acta del torneo",
+  "brief": "Separar asistencia de toda la edición de las estadísticas individuales; indicar las jornadas incluidas y permitir comprobar quiénes integran el total. Datos de ejemplo; sin conexión con Laravel.",
+  "artboards": [
+    {
+      "file": "01-total-primero.html",
+      "title": "Total primero",
+      "tradeoff": "Una respuesta inmediata con comprobación desplegable; el detalle ocupa menos espacio hasta que lo abrís.",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "02-jornadas-a-la-vista.html",
+      "title": "Jornadas a la vista",
+      "tradeoff": "Las fechas quedan visibles junto al total; facilita auditarlo, a cambio de mayor densidad.",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "03-consulta-separada.html",
+      "title": "Consulta separada",
+      "tradeoff": "La lista de presentes es protagonista y se distingue del historial deportivo; requiere más pantalla.",
+      "width": 1280,
+      "height": 900
+    }
+  ]
+}

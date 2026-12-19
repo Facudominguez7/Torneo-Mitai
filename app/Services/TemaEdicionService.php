@@ -84,4 +84,26 @@ class TemaEdicionService
 
         return is_file(base_path($entrada)) ? $entrada : null;
     }
+
+    /**
+     * Entrada JS del tema (tal como la espera Vite), solo si el archivo existe.
+     * La carpeta puede venir relativa a la raíz del proyecto o absoluta.
+     */
+    public function jsDe(?string $tema): ?string
+    {
+        if ($tema === null || preg_match(self::PATRON_SLUG, $tema) !== 1) {
+            return null;
+        }
+
+        $carpeta = rtrim((string) config('temas.ruta_js'), '/');
+
+        if ($carpeta === '') {
+            return null;
+        }
+
+        $entrada = $carpeta.'/'.$tema.'.js';
+        $ruta = str_starts_with($carpeta, '/') ? $entrada : base_path($entrada);
+
+        return is_file($ruta) ? $entrada : null;
+    }
 }

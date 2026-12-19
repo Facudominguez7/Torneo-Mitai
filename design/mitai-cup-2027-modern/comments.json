@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "hrh7f9fe",
+      "file": "05-cartel-moderno-escritorio.html",
+      "selector": "body > main > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "excerpt": "01",
+      "comment": "saca los numeros",
+      "createdAt": "2026-12-13T17:17:32.064Z",
+      "status": "resolved",
+      "sentAt": "2026-12-13T17:17:32.086Z",
+      "resolvedAt": "2026-12-13T17:17:43.596Z",
+      "resolution": "Quité los numerales 01–04 de las filas de Partidos y tablas y de Premios; las filas quedan con título y flecha."
+    },
+    {
+      "id": "b0wj8gxh",
+      "file": "05-cartel-moderno-escritorio.html",
+      "selector": "body > header > div:nth-of-type(1) > img",
+      "excerpt": "Jugador infantil de Mitai Cup pateando la pelota",
+      "comment": "tiene un hueco en la cara y en la pierna",
+      "createdAt": "2026-12-13T17:18:35.321Z",
+      "status": "resolved",
+      "sentAt": "2026-12-13T17:18:35.345Z",
+      "resolvedAt": "2026-12-13T17:20:01.377Z",
+      "resolution": "Rehice el recorte del chico (assets/chico-remate.webp): ya no tiene huecos en la cara ni en la pierna."
+    },
+    {
+      "id": "0f5dyn4z",
+      "file": "05-cartel-moderno-escritorio.html",
+      "selector": "body > header > div:nth-of-type(1) > img",
+      "excerpt": "Jugador infantil de Mitai Cup pateando la pelota",
+      "comment": "esta mal recortada la foto",
+      "createdAt": "2026-12-13T17:19:15.943Z",
+      "status": "resolved",
+      "sentAt": "2026-12-13T17:19:15.951Z",
+      "resolvedAt": "2026-12-13T17:21:27.570Z",
+      "resolution": "Recorte rehecho con IA (rembg, isnet + alpha matting): bordes suaves, sin huecos ni escalones."
+    },
+    {
+      "id": "lw54lb1j",
+      "file": "prototipo-mitai-cup-2027.html",
+      "selector": "#vista > header > div:nth-of-type(2) > form",
+      "excerpt": "Buscar tu equipo Enter AI Academia Intersport CATEGORÍA 2019 BM Bartolomé Mitre CATEGORÍA 2019 BM Bartolomé Mitre CATEGORÍA 2018 DM Deportivo Misiones CATEGORÍA 2020/2021 DM\" Deportivo Misiones \"Azul\" CATEGORÍA 2017 DM Deportivo Morón CATEGORÍA 2019 DM Deportivo Morón CATEGORIA 2015 EB El Brete CATE",
+      "comment": "si hago click afuera de esto cuando esta desplegado debe salir el despliegue",
+      "createdAt": "2026-12-13T21:08:34.291Z",
+      "status": "resolved",
+      "sentAt": "2026-12-13T21:08:34.314Z",
+      "resolvedAt": "2026-12-13T21:32:00.263Z",
+      "resolution": "Las sugerencias del buscador (y el selector de edición y el índice legal) se cierran al hacer clic afuera, con Escape o al salir del campo."
+    },
+    {
+      "id": "18bcdrpd",
+      "file": "prototipo-movil.html",
+      "selector": "#vista > header > div:nth-of-type(1)",
+      "excerpt": "EDICIÓN MITAI CUP 2027 ¿DE QUÉ EQUIPO SOS? Elegí tu equipo y mirá sus partidos, resultados y posición sin buscar nada.",
+      "comment": "los elementos aca estan muy pegados y uno abajo del otro, combinalos mejor",
+      "createdAt": "2026-12-13T22:46:06.458Z",
+      "status": "resolved",
+      "sentAt": "2026-12-13T22:46:06.483Z",
+      "resolvedAt": "2026-12-13T22:47:04.935Z",
+      "resolution": "Cartel móvil recompuesto: logo y edición en la misma fila, titular y bajada a la izquierda junto al chico más grande; cartel más compacto."
+    }
+  ]
+}

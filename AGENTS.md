@@ -50,9 +50,9 @@ Evalúa tu tarea antes de implementar y **ejecuta/invoca la herramienta correspo
 - Esto incluye, sin excepción: `php artisan`, `./vendor/bin/pest`, `./vendor/bin/pint`, `composer`, `phpunit` y cualquier script PHP.
 - Comando base obligatorio: `docker compose exec app <comando>`.
 - Si el contenedor no está levantado, primero iniciarlo y recién después ejecutar validaciones/comandos.
-- No crear ni borrar bases de datos nuevas.
+- Cada feature nueva usa su propia copia de la base de producción en su propio worktree (sección 8-bis); esa base y ese worktree se borran al cerrar la feature.
 - Pest se ejecuta siempre contra la base fija `mitai_testing`, configurada en `phpunit.xml`, y nunca contra la base de desarrollo `mitai`: `RefreshDatabase` vacía la base que usa. Si otra sesión está usando `mitai_testing`, esperar o informar el bloqueo.
-- La verificación visual con Playwright usa siempre la base de desarrollo `mitai` mediante el servidor del puerto 8000, sin servidores temporales ni datos sintéticos. Para iniciar sesión usá los usuarios de prueba `playwright-{admin,editor,regular}@mitai.test`; la contraseña está en `~/.local/mitai-playwright/CREDENCIALES.md` (fuera del repo, nunca commitearla ni copiarla a Engram). Cualquier acción que escriba en `mitai` (pagos, exenciones, altas o cambios) requiere autorización previa del usuario.
+- La verificación visual con Playwright usa siempre la base de la feature (ver sección 8-bis) mediante su servidor, sin servidores temporales ni datos sintéticos. Para iniciar sesión usá los usuarios de prueba `playwright-{admin,editor,regular}@mitai.test`; la contraseña está en `~/.local/mitai-playwright/CREDENCIALES.md` (fuera del repo, nunca commitearla ni copiarla a Engram). Cualquier acción que escriba en la base de producción requiere autorización previa del usuario.
 
 ## 8. ACCESO DESDE OTROS DISPOSITIVOS (TAILSCALE SERVE)
 
@@ -367,6 +367,19 @@ it('has emails', function (string $email) {
 - Mínimo a verificar en cada cambio de UI: desktop (1280px) y mobile (390px), comportamiento con scroll (sticky/fixed), y los flujos puntuales afectados. Revisar las capturas con `read` antes de reportar.
 - Si el toolbox no existe, recrearlo (npm init + `npm install playwright-core`) antes de tocar UI; usar el Chrome del sistema (`executablePath: /usr/bin/google-chrome-stable`), sin descargar browsers.
 
+## 8-bis. AMBIENTE DE FEATURE (COPIA DE PRODUCCIÓN + WORKTREE) — OBLIGATORIO
+
+Regla del dueño (2026-12-13): **cada feature nueva se implementa en un ambiente aislado**, nunca directamente sobre la base `mitai` ni sobre el árbol del repositorio principal.
+
+Ciclo completo por feature:
+1. **Al empezar:** crear un worktree de Git nuevo para la feature (`git worktree add ../torneo-mitai-<feature> <rama>`).
+2. Crear para ese worktree una **copia exacta de la base de datos de producción**: un `mysqldump` de producción restaurado en el MySQL de Docker con un nombre nuevo por feature (por ejemplo `mitai_feat_<feature>`). Usar las credenciales de `.env` del worktree (nunca commitearlas ni copiarlas a Engram).
+3. Trabajar **toda la feature** en ese worktree contra esa base: código, tests (Pest sigue apuntando a `mitai_testing` salvo que la feature defina otra base fija) y verificación visual.
+4. **Al terminar la feature:** borrar la base copiada y el worktree (`git worktree remove ../torneo-mitai-<feature>` + `docker compose exec app php artisan db:wipe --database=<feature>` o `DROP DATABASE`), sin dejar rastro.
+5. Solo entonces, la rama de la feature se entrega para revisión/commit/merge según el flujo normal.
+
+La base de desarrollo `mitai` del repositorio principal queda solo para el sitio "en vivo" local del dueño y para verificaciones puntuales que él pida; no se usa como banco de pruebas de features nuevas.
+
 ## 9. CONTEXTO COMPARTIDO DEL REDISEÑO
 
 - Antes de continuar el rediseño, leer `.engram/CONTEXT.md` y contrastarlo con el estado actual de Git y la memoria de Engram.
@@ -404,6 +417,7 @@ Fuente del concepto: https://www.operativaia.com/post/el-prompt-que-evita-que-tu
   - Usar fondos con contexto (cancha, texturas del torneo) en lugar de gradientes al azar.
   - Si hay movimiento, concentrarlo en un único momento de alto impacto, solo con CSS y respetando `prefers-reduced-motion`.
 - **Proceso:** antes de diseñar una pantalla o un componente visual nuevo, proponer 2 o 3 variantes de paleta y tipografía ancladas en esta identidad y esperar la aprobación del usuario antes de escribir el resto. Los ajustes puntuales del panel siguen los componentes `x-ui.*` existentes y no requieren variantes.
+- **Formato de entrega:** todo diseño se entrega como un **único prototipo HTML navegable**: la pantalla principal con menú, enlaces y botones que abren cada pantalla adentro (ruteo por hash), con las interacciones funcionando y adaptable a escritorio y móvil. No se entregan tableros sueltos por pantalla; si hay varias direcciones, cada una es su propio prototipo navegable. Se muestra en una pestaña visible de la app.
 - **Verificación:** al revisar una UI con Playwright (sección 9), comprobar también que no aparezcan los patrones de la lista anterior.
 - **Deuda detectada (2026-10-24):**
   - Resuelto: la tipografía es Barlow, cargada en `head.blade.php` (`tests/Feature/TipografiaTest.php`).
