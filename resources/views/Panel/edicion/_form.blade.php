@@ -26,4 +26,20 @@
             permitidos por equipo en esta edición.
         </p>
     </div>
+
+    <div>
+        @php
+            $temaElegido = old('tema', $edicion->tema);
+        @endphp
+        <x-ui.select label="Diseño del sitio" name="tema" id="tema">
+            <option value="" @selected($temaElegido === null || $temaElegido === '')>Diseño actual (Mitai)</option>
+            @foreach ($temasDisponibles as $temaDisponible)
+                <option value="{{ $temaDisponible }}" @selected($temaElegido === $temaDisponible)>{{ $temaDisponible }}</option>
+            @endforeach
+        </x-ui.select>
+        <p class="mt-2 text-xs text-pa-tinta-suave">
+            Los temas se agregan en el código del sitio (vistas en resources/views/temas y su CSS en
+            resources/css/temas). El panel siempre mantiene el diseño de Mitai.
+        </p>
+    </div>
 </div>

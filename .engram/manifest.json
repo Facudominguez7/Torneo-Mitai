@@ -688,6 +688,14 @@
       "sessions": 9,
       "memories": 9,
       "prompts": 0
+    },
+    {
+      "id": "c584cd6a",
+      "created_by": "facundo",
+      "created_at": "2026-12-19T14:37:00.981835177Z",
+      "sessions": 39,
+      "memories": 7,
+      "prompts": 0
     }
   ]
 }

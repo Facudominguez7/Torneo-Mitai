@@ -69,7 +69,7 @@ Variables crudas en `resources/css/app.css` `:root`, expuestas como `primary`, `
 
 Fuente de todas las filas: `resources/css/app.css` (`:root`, media query y atributos `data-tema`); los alias indicados están en `tailwind.config.js` (`colors.tema`). Canales RGB se consumen como `rgb(var(--tm-*) / <alpha-value>)`; los valores `rgba`, `#FFFFFF`, opacidad y sombra son valores completos, no canales.
 
-Sin atributo, oscuro es el valor base y `prefers-color-scheme: light` activa claro. `data-tema="claro"` fuerza claro y `data-tema="oscuro"` fuerza oscuro, independientemente del sistema. El selector sistema → claro → oscuro es la guía aprobada; la CSS define la precedencia, no la persistencia del control.
+Sin atributo, claro es el valor base. `data-tema="claro"` fuerza claro y `data-tema="oscuro"` fuerza oscuro; la CSS actual no cambia el tema según `prefers-color-scheme`. El control vigente alterna claro y oscuro; la CSS no define su persistencia.
 
 | Variable | Oscuro | Claro | Rol / alias Tailwind |
 | --- | --- | --- | --- |
@@ -121,6 +121,22 @@ Uso histórico: campeones → oro; subcampeones → plata/gris; tercer puesto Mi
 | `--color-yellow` | `#CA8A04` | Estado advertencia | `admin.css` |
 
 Otros tokens de `resources/css/admin/admin.css`: `--color-blue: #2563eb`, `--color-cyan: #0891b2`, `--color-teal: #0d9488`, `--color-fuchsia: #c026d3`, `--color-orange: #ea580c`, `--color-violet: #7c3aed`. Son paleta heredada del panel, no nuevos acentos aprobados para el portal.
+
+### Panel semántico vigente
+
+Canales RGB de `resources/css/app.css` (`:root` y tema oscuro), alias `pa.*` en `tailwind.config.js`. Los tokens heredados de arriba no son la paleta de las pantallas migradas.
+
+| Token | Claro | Oscuro | Rol | Fuente |
+| --- | --- | --- | --- | --- |
+| `--pa-fondo` | `243 244 246` | `8 47 59` | Fondo de página | `resources/css/app.css` |
+| `--pa-superficie` | `255 255 255` | `14 75 94` | Secciones | `resources/css/app.css` |
+| `--pa-tinta` | `17 24 39` | `255 255 255` | Texto principal | `resources/css/app.css` |
+| `--pa-tinta-cuerpo` | `75 85 99` | `255 255 255` | Texto secundario | `resources/css/app.css` |
+| `--pa-resaltado` | `14 75 94` | `155 211 226` | Acción y foco | `resources/css/app.css` |
+| `--pa-linea` | `229 231 235` | `255 255 255` | Separadores | `resources/css/app.css` |
+| `--pa-linea-alfa` | `1` | `.14` | Opacidad de separadores | `resources/css/app.css` |
+| `--pa-campo-borde` | `209 213 219` | `255 255 255` | Borde de campo | `resources/css/app.css` |
+| `--pa-campo-borde-alfa` | `1` | `.22` | Opacidad de borde de campo | `resources/css/app.css` |
 
 ## Forma, sombras y patrones en uso
 

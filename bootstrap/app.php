@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AplicarTemaEdicion;
 use App\Http\Middleware\UserAccesPanelMiddleware;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Auth\Middleware\Authorize;
@@ -26,6 +27,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // Confiar en todos los proxies (necesario para Hostinger y otros hostings compartidos)
         // Esto permite que Laravel detecte correctamente HTTPS y valide las URLs firmadas
         $middleware->trustProxies(at: '*');
+
+        // Tema visual de la edición en las páginas públicas. Va al final del
+        // grupo web para que la request ya tenga query resuelto; el middleware
+        // se saltea /Panel* (el panel mantiene el diseño de Mitai).
+        $middleware->web(append: [
+            AplicarTemaEdicion::class,
+        ]);
 
         // Excluir la ruta POST /email/baja de CSRF.
         // Gmail/Outlook envian un POST automatico para one-click unsubscribe (RFC 8058)

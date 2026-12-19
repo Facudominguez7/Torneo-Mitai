@@ -1,0 +1,28 @@
+{
+  "title": "Sitio público · Mitai Cup 2027 — prototipo navegable",
+  "brief": "Prototipo navegable del sitio público completo de la edición Mitai Cup 2027 (fútbol infantil, Posadas, Misiones) en dirección \"Cartel moderno\" + Liquid Glass. Un único archivo HTML con ruteo por hash: inicio, partidos, posiciones, goleadores, finales, vallas, campeones, subcampeones, goleadores premiados, vallas premiadas, equipo seguido, planilla pública como diálogo de cristal, login, registro, recuperar, restablecer, verificar correo, perfil, suscripción, preferencias, baja de correos, términos, privacidad y 404. La UX, las secciones, los campos y los flujos son los del sitio actual (S9): cambia solo la capa visual. Trae tema claro y oscuro persistente, selector de edición con dos juegos de datos, filtros y buscadores funcionales, y assets locales en ./assets/.",
+  "feature": "odd/tasks/temas-por-edicion.md",
+  "artboards": [
+    {
+      "file": "prototipo-mitai-cup-2027.html",
+      "title": "Escritorio",
+      "tradeoff": "",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "prototipo-tablet.html",
+      "title": "Tablet",
+      "tradeoff": "",
+      "width": 834,
+      "height": 1112
+    },
+    {
+      "file": "prototipo-movil.html",
+      "title": "Móvil",
+      "tradeoff": "",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

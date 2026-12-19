@@ -13,7 +13,7 @@ class Edicion extends Model
 
     protected $table = 'ediciones';
 
-    protected $fillable = ['nombre', 'jugadores_por_planilla'];
+    protected $fillable = ['nombre', 'jugadores_por_planilla', 'tema'];
 
     protected $casts = [
         'jugadores_por_planilla' => 'integer',

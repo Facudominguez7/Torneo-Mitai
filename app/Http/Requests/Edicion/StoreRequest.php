@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Edicion;
 
+use App\Services\TemaEdicionService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -14,6 +15,22 @@ class StoreRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    /**
+     * Un select vacío llega como string vacío: se normaliza a null para que
+     * signifique "diseño actual (Mitai)". Si el campo no viene, no se agrega:
+     * así una actualización que no lo envía conserva el tema guardado.
+     */
+    protected function prepareForValidation(): void
+    {
+        if (! $this->has('tema')) {
+            return;
+        }
+
+        $this->merge([
+            'tema' => $this->filled('tema') ? $this->input('tema') : null,
+        ]);
     }
 
     /**
@@ -34,6 +51,11 @@ class StoreRequest extends FormRequest
                 Rule::unique('ediciones', 'nombre')->ignore($edicionId),
             ],
             'jugadores_por_planilla' => 'required|integer|min:1|max:40',
+            'tema' => [
+                'nullable',
+                'string',
+                Rule::in(app(TemaEdicionService::class)->temasDisponibles()),
+            ],
         ];
     }
 }

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "03-consulta-separada.html",
+  "handoffs": {
+    "03-consulta-separada.html": {
+      "status": "in_progress",
+      "queued": false,
+      "sentAt": "2026-11-29T21:07:51.167Z",
+      "startedAt": "2026-11-29T21:07:54.446Z",
+      "implementedAt": null,
+      "note": "Código y pruebas completados. Pendiente comprobar la pantalla real en Playwright con una sesión de administrador.",
+      "previewUrl": "http://localhost:8000/Panel/estadisticas-jugadores"
+    }
+  }
+}
