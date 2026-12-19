@@ -237,6 +237,44 @@ it('sigue actualizando el nombre de una edición sin tema', function () {
         ->and($edicion->tema)->toBeNull();
 });
 
+it('conserva el tema de la edición cuando la actualización no lo envía', function () {
+    temaEdicionFixtures();
+    $admin = temaEdicionAdmin();
+    [$sesion, $headers] = temaEdicionCsrf();
+    $edicion = Edicion::create(['nombre' => 'Edición con tema a editar', 'jugadores_por_planilla' => 18, 'tema' => 'prueba']);
+
+    $this->actingAs($admin)
+        ->withSession($sesion)
+        ->withHeaders($headers)
+        ->patch(route('edicion.update', $edicion), [
+            'nombre' => 'Edición con tema editada',
+            'jugadores_por_planilla' => 20,
+        ])->assertRedirect();
+
+    $edicion->refresh();
+
+    expect($edicion->nombre)->toBe('Edición con tema editada')
+        ->and($edicion->tema)->toBe('prueba');
+});
+
+it('quita el tema cuando el formulario elige el diseño actual', function () {
+    temaEdicionFixtures();
+    $admin = temaEdicionAdmin();
+    [$sesion, $headers] = temaEdicionCsrf();
+    $edicion = Edicion::create(['nombre' => 'Edición que vuelve al diseño', 'jugadores_por_planilla' => 18, 'tema' => 'prueba']);
+
+    $this->actingAs($admin)
+        ->withSession($sesion)
+        ->withHeaders($headers)
+        ->patch(route('edicion.update', $edicion), [
+            'nombre' => 'Edición que vuelve al diseño',
+            'jugadores_por_planilla' => 18,
+            'tema' => '',
+        ])->assertRedirect();
+
+    expect($edicion->refresh()->tema)->toBeNull();
+});
+
 it('incluye el css del tema en el head solo cuando el archivo de estilo existe', function (string $tema, bool $incluye) {
     temaEdicionFixtures();
     Edicion::create(['nombre' => 'Edición con tema css', 'tema' => $tema]);

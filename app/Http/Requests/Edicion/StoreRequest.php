@@ -19,10 +19,15 @@ class StoreRequest extends FormRequest
 
     /**
      * Un select vacío llega como string vacío: se normaliza a null para que
-     * signifique "diseño actual (Mitai)".
+     * signifique "diseño actual (Mitai)". Si el campo no viene, no se agrega:
+     * así una actualización que no lo envía conserva el tema guardado.
      */
     protected function prepareForValidation(): void
     {
+        if (! $this->has('tema')) {
+            return;
+        }
+
         $this->merge([
             'tema' => $this->filled('tema') ? $this->input('tema') : null,
         ]);
