@@ -71,11 +71,29 @@ export async function pintarColor(foto) {
     }
 }
 
+/**
+ * Con mala señal un pedido puede quedar trabado mucho tiempo: se corta y se repite, cada vez con más paciencia.
+ * Sin caché del navegador: si no, el segundo pedido espera al primero.
+ */
+async function pedirSinTrabarse(url, esperas = [3000, 8000, 15000]) {
+    const [espera, ...restantes] = esperas
+    const corte = new AbortController()
+    const reloj = setTimeout(() => corte.abort(), espera)
+    try {
+        return await fetch(url, { headers: { Accept: 'application/json' }, signal: corte.signal, cache: 'no-store' })
+    } catch (error) {
+        if (!corte.signal.aborted || !restantes.length) throw error
+        return pedirSinTrabarse(url, restantes)
+    } finally {
+        clearTimeout(reloj)
+    }
+}
+
 export async function pedirEquipo(equipo, idEdicion, detalle = false) {
     const parametros = new URLSearchParams({ nombre: equipo.nombre, idEdicion })
     if (equipo.idCategoria) parametros.set('idCategoria', equipo.idCategoria)
     if (detalle) parametros.set('detalle', '1')
-    const respuesta = await fetch(`/equipo-seguido?${parametros}`, { headers: { Accept: 'application/json' } })
+    const respuesta = await pedirSinTrabarse(`/equipo-seguido?${parametros}`)
     if (!respuesta.ok) throw new Error(`equipo-seguido ${respuesta.status}`)
     return respuesta.json()
 }
