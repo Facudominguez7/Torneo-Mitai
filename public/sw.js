@@ -91,10 +91,13 @@ const abrirMenu = async (event) => {
     if (vigente) return vigente;
 
     const tanda = tandaMenu;
+    let copia;
     const red = fetch(request).then((response) => {
-        event.waitUntil(guardarMenu(request.url, response.clone(), tanda).catch(() => { }));
+        copia = response.clone();
         return response;
     });
+    // Aunque ya se haya mostrado el respaldo, la página nueva queda guardada para la próxima.
+    event.waitUntil(red.then(() => guardarMenu(request.url, copia, tanda)).catch(() => { }));
     const aTiempo = await Promise.race([
         red.catch(() => null),
         new Promise((listo) => setTimeout(listo, RED_TRABADA, null)),
