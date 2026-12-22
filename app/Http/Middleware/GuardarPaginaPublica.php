@@ -27,7 +27,7 @@ class GuardarPaginaPublica
     private const MARCA_TOKEN = '%%token-del-visitante%%';
 
     /** Parámetros de los filtros del sitio; con cualquier otro la página no se guarda. */
-    private const PARAMETROS = ['idEdicion', 'idCategoria', 'idFecha', 'categoria', 'estado', 'copa', 'fase', 'sort', 'dir', 'page', 'detalle'];
+    private const PARAMETROS = ['idEdicion', 'idCategoria', 'idGrupo', 'idFecha', 'categoria', 'estado', 'copa', 'fase', 'sort', 'dir', 'page', 'detalle'];
 
     public function handle(Request $request, Closure $next): RespuestaBase
     {

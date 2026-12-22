@@ -49,6 +49,12 @@ it('guarda también los datos del equipo elegido, que son iguales para todos', f
         ->assertHeaderMissing('X-Pagina');
 });
 
+it('guarda la tabla del grupo que abre el inicio', function () {
+    $url = route('tabla-posiciones', ['idEdicion' => $this->edicion->id, 'idGrupo' => 7]);
+    $this->get($url)->assertOk();
+    $this->get($url)->assertOk()->assertHeader('X-Pagina', 'guardada');
+});
+
 it('vuelve a armar la página después de un minuto', function () {
     $url = route('home', ['idEdicion' => $this->edicion->id]);
     $this->get($url)->assertSee('Edición Guardada');
