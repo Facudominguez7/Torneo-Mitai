@@ -4,6 +4,12 @@ Trabajá siempre en `feat/panel-admin-redesign`, tanto para implementar como par
 
 Resumen del rediseño al 2026-10-04; checkpoint de cobros actualizado al 2026-10-12; cobros desde la planilla e identidad visual al 2026-10-24; alta con fecha nueva y planilla al 2026-11-08. Este archivo viaja con Git; la memoria viva de Engram y la configuración global de cada agente son independientes.
 
+## App con la red trabada (rama `perf/app-con-red-trabada`, 2026-12-22)
+
+- Un video del dueño mostró 10 s en «Cargando sus partidos…» con 5G: los pedidos quedaron trabados entre el celular y Hostinger (el servidor respondía bien: 1588 pedidos, máximo 2,4 s).
+- El último detalle del equipo elegido se recuerda en el teléfono (`mitai_equipo_detalle`) y se muestra al abrir, mientras llega el nuevo. Un pedido trabado se corta a los 3 s y se repite, sin caché del navegador (si no, el segundo espera al primero).
+- `public/sw.js`: las páginas del menú vistas quedan de respaldo un día; si la red tarda más de 2 s o falla, se muestra la última. Los escudos chicos salen del teléfono. Las reglas de sesión no cambian.
+
 ## Visitas simultáneas (rama `fix/resistir-visitas-simultaneas`, 2026-12-22)
 
 - Hostinger rechaza conexiones a MySQL cuando llegan varias juntas (`[2002] Operation not permitted`, con `DB_HOST=localhost`): desde 8 visitas a la vez, 1 de cada 6 pedidos daba 500. Pasaba también en noviembre.
