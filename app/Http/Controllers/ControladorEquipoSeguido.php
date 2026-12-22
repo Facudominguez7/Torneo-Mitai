@@ -23,6 +23,7 @@ class ControladorEquipoSeguido extends Controller
                 $request->validated('idCategoria') !== null
                     ? (int) $request->validated('idCategoria')
                     : null,
+                $request->boolean('detalle'),
             );
 
             return response()->json($payload);
