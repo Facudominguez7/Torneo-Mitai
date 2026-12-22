@@ -172,7 +172,7 @@
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-pa-tinta">{{ $user->name }}</p>
                             <p class="truncate text-xs text-pa-tinta-suave">{{ $user->email }}</p>
-                            <p class="mt-1 text-[11px] text-pa-tinta-suave">Registro: {{ $user->created_at->format('d/m/Y') }}</p>
+                            <p class="mt-1 text-[0.6875rem] text-pa-tinta-suave">Registro: {{ $user->created_at->format('d/m/Y') }}</p>
                         </div>
                     </div>
 

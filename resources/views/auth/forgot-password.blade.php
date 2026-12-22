@@ -4,10 +4,10 @@
     <x-slot:bajada><span class="acceso-corto">Te mandamos un enlace para elegir una contraseña nueva.</span><span class="acceso-largo">Te mandamos un enlace a tu correo para que elijas una contraseña nueva.</span></x-slot:bajada>
 
     <div class="flex flex-col gap-1.5">
-        <h1 class="text-[26px] font-extrabold leading-tight sm:text-[32px]">
+        <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">
             {{ isset($restablecer) ? 'Restablecé tu contraseña' : '¿Olvidaste tu contraseña?' }}
         </h1>
-        <p class="text-[15px] text-brand-navy-deep/75">
+        <p class="text-[0.9375rem] text-brand-navy-deep/75">
             @if (isset($restablecer))
                 Por tu seguridad tenés que elegir una contraseña nueva. Ingresá tu correo y te enviamos un enlace para hacerlo.
             @else
@@ -31,7 +31,7 @@
     </form>
 
     <x-slot:pie>
-        <a href="{{ route('login') }}" class="acceso-volver inline-flex items-center gap-2 self-center text-[15px] font-bold text-brand-navy hover:text-brand-teal lg:self-start">
+        <a href="{{ route('login') }}" class="acceso-volver inline-flex items-center gap-2 self-center text-[0.9375rem] font-bold text-brand-navy hover:text-brand-teal lg:self-start">
             <span aria-hidden="true">←</span> Volver a ingresar
         </a>
     </x-slot:pie>

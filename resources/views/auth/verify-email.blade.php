@@ -4,8 +4,8 @@
     <x-slot:bajada>Con el correo verificado recibís los resultados, los partidos programados y los anuncios del torneo.</x-slot:bajada>
 
     <div class="flex flex-col gap-1.5">
-        <h1 class="text-[26px] font-extrabold leading-tight sm:text-[32px]">Verificá tu correo</h1>
-        <p class="text-[15px] text-brand-navy-deep/75">
+        <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Verificá tu correo</h1>
+        <p class="text-[0.9375rem] text-brand-navy-deep/75">
             Te enviamos un código de 6 dígitos a <strong class="text-brand-navy-deep">{{ auth()->user()->email }}</strong>.
             Si no lo ves, revisá la carpeta de spam o pedí uno nuevo.
         </p>
@@ -45,7 +45,7 @@
         </x-acceso.boton>
     </form>
 
-    <div class="flex flex-col gap-2 border border-brand-navy/15 bg-white p-4 text-[15px] text-brand-navy-deep/80">
+    <div class="flex flex-col gap-2 border border-brand-navy/15 bg-white p-4 text-[0.9375rem] text-brand-navy-deep/80">
         <h2 class="font-bold text-brand-navy-deep">¿Para qué verificar?</h2>
         <ul class="flex list-disc flex-col gap-1 pl-5">
             <li>Recibir los resultados de los partidos por correo.</li>
@@ -56,7 +56,7 @@
     </div>
 
     <x-slot:pie>
-        <p class="text-center text-[15px] lg:text-left">
+        <p class="text-center text-[0.9375rem] lg:text-left">
             <a href="{{ route('home') }}" class="acceso-enlace">Volver al inicio</a>
         </p>
     </x-slot:pie>

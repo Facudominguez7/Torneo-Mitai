@@ -120,6 +120,27 @@ Sin atributo, claro es el valor base. `data-tema="claro"` fuerza claro y `data-t
 | `--nav-capsula-ancho` | `min(60rem, calc(100% - 2rem))` | `min(60rem, calc(100% - 2rem))` | Ancho de la cápsula de navegación (móvil: `calc(100% - 1.5rem)`) | `resources/css/app.css` |
 | `--legal-mono` | `ui-monospace, 'SF Mono', Menlo, Consolas, monospace` | `ui-monospace, 'SF Mono', Menlo, Consolas, monospace` | Pila mono de legales | `resources/css/app.css` (`.legal`) |
 
+## Guías de layout
+
+Fuente: `resources/css/app.css` (`:root` de guías, `.nav-fila`, `.nav-secciones` y bloque `pointer: coarse`). Aplica la guía de *layout* de Apple (https://developer.apple.com/design/human-interface-guidelines/layout) a la web.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--guia-margen` | `min(1rem, 5vw)`; `1.5rem` desde 640 px | Margen lateral de todas las páginas públicas |
+| `--guia-izq` / `--guia-der` | `max(var(--guia-margen), env(safe-area-inset-*))` | Margen que además libra la muesca o la isla |
+| `--guia-util` | `72rem`; `70.75rem` en el tema Mitai Cup | Ancho útil del contenido y de la barra |
+| `--guia-ancho` | `--guia-util` más los dos márgenes | `max-width` de los contenedores |
+| `--guia-pie` | `5rem` | Espacio al final del contenido |
+
+Reglas:
+
+- Una página pública nueva usa estos tokens; no fija márgenes ni anchos propios.
+- Los tamaños de texto van en `rem` y nunca por debajo de `.6875rem` (11 px). El texto de las barras fijas puede tener un tope en `vw`.
+- Los fondos llegan al borde de la pantalla; el texto y los controles quedan dentro del área segura.
+- Con `max-height: 500px` (teléfono apaisado) la navegación pública usa una sola fila y el acceso pasa a dos columnas.
+- En pantallas táctiles los controles miden 44 px de alto (`2.75rem`). Con mouse se conserva la densidad compacta.
+- `tests/Feature/LayoutGuiaTest.php` y `tests/Feature/Panel/LayoutPanelTest.php` fijan estas reglas.
+
 ## Escalas de posición (torneo)
 
 | Token | DEFAULT | 50 | 100 | 300 | 500 | 700 | 900 | Fuente |

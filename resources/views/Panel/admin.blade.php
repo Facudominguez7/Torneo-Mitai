@@ -17,7 +17,7 @@
         @click="sidebarAbierto = false" aria-hidden="true"
         class="fixed inset-0 z-30 bg-pa-velo-menu/50 lg:hidden"></div>
     <aside id="sidebar-multi-level-sidebar"
-        class="fixed inset-y-0 left-0 z-40 flex w-80 -translate-x-full flex-col overflow-y-auto bg-pa-superficie pt-[env(safe-area-inset-top)] shadow-xl transition-transform duration-200 lg:w-64 lg:shadow-none lg:translate-x-0"
+        class="fixed inset-y-0 left-0 z-40 flex w-80 -translate-x-full flex-col overflow-y-auto bg-pa-superficie pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-xl transition-transform duration-200 lg:w-64 lg:!w-[calc(16rem+env(safe-area-inset-left))] lg:shadow-none lg:translate-x-0"
         :class="{ 'translate-x-0': sidebarAbierto, '-translate-x-full': !sidebarAbierto }"
         aria-label="Navegación del panel de administración">
         @include('Panel.partials.sidebar')
@@ -30,9 +30,9 @@
         $edicionActivaHeader = $EdicionSeleccionada ?? null;
     @endphp
     <header data-panel-edicion-header
-        class="z-30 flex w-full flex-col justify-center gap-2 border-b border-pa-linea-suave bg-pa-superficie/90 px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 text-pa-tinta-media shadow-sm backdrop-blur-sm sm:px-4 lg:ml-64 lg:h-16 lg:w-auto lg:flex-row lg:items-center lg:gap-5 lg:px-6 lg:py-0">
-        <div data-panel-header-primary-row class="flex w-full min-w-0 items-center justify-between gap-2 lg:w-auto lg:flex-1">
-            <div class="flex min-w-0 flex-1 items-center gap-2">
+        class="z-30 flex w-full flex-col justify-center gap-2 border-b border-pa-linea-suave bg-pa-superficie/90 pl-[calc(0.75rem+env(safe-area-inset-left))] pr-[calc(0.75rem+env(safe-area-inset-right))] pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 text-pa-tinta-media shadow-sm backdrop-blur-sm sm:pl-[calc(1rem+env(safe-area-inset-left))] sm:pr-[calc(1rem+env(safe-area-inset-right))] lg:ml-64 lg:!ml-[calc(16rem+env(safe-area-inset-left))] lg:h-16 lg:w-auto lg:flex-row lg:items-center lg:gap-5 lg:pl-[calc(1.5rem+env(safe-area-inset-left))] lg:pr-[calc(1.5rem+env(safe-area-inset-right))] lg:py-0">
+        <div data-panel-header-primary-row class="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 lg:w-auto lg:flex-1">
+            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
                 <button data-drawer-target="sidebar-multi-level-sidebar" data-drawer-toggle="sidebar-multi-level-sidebar"
                     aria-controls="sidebar-multi-level-sidebar" type="button" aria-label="Abrir menú"
                     :aria-expanded="sidebarAbierto.toString()" @click="sidebarAbierto = true"
@@ -44,25 +44,25 @@
                         </path>
                     </svg>
                 </button>
-                <span class="whitespace-nowrap text-sm font-bold tracking-wide text-pa-tinta sm:text-base">Mitaí Admin</span>
+                <span class="min-w-0 break-words text-sm font-bold tracking-wide text-pa-tinta sm:text-base">Mitaí Admin</span>
                 {{-- Buscador de jugador por DNI: sin JS hace el mismo POST que Consulta de jugador; con JS muestra el resultado en un modal. --}}
                 <form data-buscador-jugador data-url-rapida="{{ route('jugador.consulta-rapida') }}" action="{{ route('jugador.buscar') }}" method="POST" role="search"
-                    class="ml-1 flex min-w-0 flex-1 items-center gap-1 sm:ml-3 lg:max-w-xs">
+                    class="ml-1 flex min-w-[96px] flex-1 items-center gap-1 sm:ml-3 lg:max-w-xs">
                     @csrf
                     <input type="hidden" name="idEdicion" value="{{ $edicionActivaHeader?->id }}">
                     <label for="buscador-jugador-dni" class="sr-only">Buscar jugador por DNI</label>
                     <input id="buscador-jugador-dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" required
                         placeholder="DNI del jugador" title="Ingresá el DNI solo con números"
-                        class="h-10 w-full min-w-0 flex-1 rounded-lg border border-pa-campo-borde bg-pa-campo-fondo px-3 text-sm text-pa-tinta-media shadow-sm focus:border-pa-resaltado focus:outline-none focus:ring-2 focus:ring-pa-resaltado/30">
+                        class="h-10 w-full min-w-0 flex-1 rounded-lg border border-pa-campo-borde bg-pa-campo-fondo px-3 text-sm text-pa-tinta-media shadow-sm focus:border-pa-resaltado focus:outline-none focus:ring-2 focus:ring-pa-resaltado/30 [@media(pointer:coarse)]:min-h-11">
                     <button type="submit" aria-label="Buscar jugador"
-                        class="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-pa-linea-suave bg-pa-control-fondo text-pa-tinta-media transition hover:bg-pa-linea-suave focus:outline-none focus:ring-2 focus:ring-pa-contorno-control">
+                        class="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-pa-linea-suave bg-pa-control-fondo text-pa-tinta-media transition hover:bg-pa-linea-suave focus:outline-none focus:ring-2 focus:ring-pa-contorno-control [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11">
                         <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
                         </svg>
                     </button>
                 </form>
             </div>
-            <button type="button" id="btn-tema" class="toggle-tema" role="switch"
+            <button type="button" id="btn-tema" class="toggle-tema [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:items-center" role="switch"
                 aria-checked="false" aria-label="Cambiar entre tema claro y oscuro">
                 <span class="toggle-tema__pista" aria-hidden="true">
                     <span class="toggle-tema__perilla">
@@ -72,10 +72,10 @@
             </button>
         </div>
         <form data-panel-header-edition-row data-panel-edicion-form action="{{ route('admin') }}" method="GET"
-            class="flex w-full min-w-0 items-center gap-2 lg:w-auto lg:flex-shrink-0">
+            class="flex w-full min-w-0 flex-wrap items-center gap-2 lg:w-auto lg:flex-shrink-0 lg:flex-nowrap">
             <label for="panel-edicion-select" class="whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-pa-tinta-suave">Edición</label>
             <select name="idEdicion" id="panel-edicion-select"
-                class="h-10 min-w-0 max-w-full flex-1 rounded-lg border border-pa-campo-borde bg-pa-campo-fondo px-3 text-sm font-semibold text-pa-resaltado shadow-sm outline-none focus:border-pa-resaltado focus:ring-2 focus:ring-pa-resaltado/40 lg:w-72 lg:flex-none">
+                class="h-10 min-w-0 max-w-full flex-1 rounded-lg border border-pa-campo-borde bg-pa-campo-fondo px-3 text-sm font-semibold text-pa-resaltado shadow-sm outline-none focus:border-pa-resaltado focus:ring-2 focus:ring-pa-resaltado/40 lg:w-72 lg:flex-none [@media(pointer:coarse)]:min-h-11">
                 @if (! $edicionActivaHeader)
                     <option value="" selected>Sin edición seleccionada</option>
                 @endif
@@ -86,13 +86,13 @@
                 @endforeach
             </select>
             <button type="submit"
-                class="inline-flex h-10 flex-shrink-0 items-center rounded-lg border border-pa-linea-suave bg-pa-control-fondo px-3 text-xs font-semibold text-pa-tinta-media transition hover:bg-pa-linea-suave focus:outline-none focus:ring-2 focus:ring-pa-contorno-control sm:text-sm">
+                class="inline-flex h-10 flex-shrink-0 items-center rounded-lg border border-pa-linea-suave bg-pa-control-fondo px-3 text-xs font-semibold text-pa-tinta-media transition hover:bg-pa-linea-suave focus:outline-none focus:ring-2 focus:ring-pa-contorno-control sm:text-sm [@media(pointer:coarse)]:min-h-11">
                 Cambiar
             </button>
         </form>
     </header>
     <style>#buscador-jugador-modal::backdrop { background: rgb(0 0 0 / .5); }</style>
-    <dialog id="buscador-jugador-modal" aria-labelledby="buscador-jugador-titulo" style="width:calc(100% - 2rem);max-height:90vh"
+    <dialog id="buscador-jugador-modal" aria-labelledby="buscador-jugador-titulo" style="width:calc(100% - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))"
         class="m-auto max-w-5xl overflow-y-auto rounded-xl border border-pa-linea bg-pa-fila-bg p-0 text-pa-tinta">
         <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-pa-linea bg-pa-superficie px-5 py-3">
             <h2 id="buscador-jugador-titulo" tabindex="-1" class="min-w-0 break-words text-lg font-bold text-pa-tinta focus:outline-none">Consulta de jugador</h2>
@@ -101,7 +101,7 @@
         </div>
         <div id="buscador-jugador-contenido" aria-live="polite" class="px-5 pb-5 pt-4"></div>
     </dialog>
-    <div class="relative flex min-h-screen w-full flex-col overflow-x-clip pb-6 pt-4 sm:pt-6 lg:pl-64">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-clip pb-[calc(1.5rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-4 sm:pt-6 lg:pl-64 lg:!pl-[calc(16rem+env(safe-area-inset-left))] panel-contenido">
         @php
             $idEdicionContexto = $idEdicionActual;
 
@@ -617,10 +617,10 @@
         </div>
     </div>
 
-    <div id="fixture-impresion-modal" class="fixed inset-0 z-[80] hidden items-center justify-center px-4 py-6" role="dialog" aria-modal="true" aria-labelledby="fixture-impresion-modal-title">
+    <div id="fixture-impresion-modal" class="fixed inset-0 z-[80] hidden items-center justify-center pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]" role="dialog" aria-modal="true" aria-labelledby="fixture-impresion-modal-title">
         <button type="button" class="absolute inset-0 bg-pa-velo-modal/70 backdrop-blur-sm" aria-label="Cerrar modal de impresión de fixture" onclick="cerrarModalFixtureImpresion()"></button>
 
-        <div class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-pa-superficie shadow-2xl">
+        <div class="relative max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-white/15 bg-pa-superficie shadow-2xl">
             <div class="bg-gradient-to-r from-pa-tablero-inicio to-pa-tablero-fin px-6 py-5 text-white">
                 <div class="flex items-start justify-between gap-4">
                     <div>

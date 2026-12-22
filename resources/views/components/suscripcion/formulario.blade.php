@@ -19,8 +19,8 @@
         name="email" :value="old('email')" :errores="$errores->get('email')" placeholder="nombre@correo.com" clase-rotulo="text-tema-acento"
         required autocomplete="email" />
 
-    <fieldset class="suscripcion-avisos flex flex-col gap-2" @if ($errorAvisos) data-invalido aria-describedby="suscripcion-avisos-error" @endif>
-        <legend class="mb-2 text-[15px] font-semibold text-tema-tinta/90">Qué querés recibir</legend>
+    <fieldset class="suscripcion-avisos flex min-w-0 flex-col gap-2" @if ($errorAvisos) data-invalido aria-describedby="suscripcion-avisos-error" @endif>
+        <legend class="mb-2 text-[0.9375rem] font-semibold text-tema-tinta/90">Qué querés recibir</legend>
         {{-- Sin casillas marcadas el navegador no manda "avisos": este campo vacío indica que no eligió ninguno. --}}
         <input type="hidden" name="avisos" value="">
 

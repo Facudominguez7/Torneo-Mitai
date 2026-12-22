@@ -109,7 +109,7 @@
         <div class="mx-auto max-w-4xl px-4 pt-16 text-center sm:px-6">
             <div id="selector-edicion" class="tm-selector-edicion tm-anim-in tm-d1">
                 <span id="etiqueta-edicion"
-                    class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-tema-dim/70">
+                    class="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-tema-dim/70">
                     {{ __('Edición') }}
                 </span>
                 <button type="button" id="idEdicion" class="tm-selector-disparador"
@@ -166,7 +166,7 @@
                             placeholder="Buscá tu equipo, ej: River Plate"
                             aria-describedby="seguir-equipo-sin-resultados" aria-expanded="false"
                             class="w-full flex-1 border-0 bg-transparent p-0 text-base font-semibold text-tema-campo-tinta shadow-none placeholder:text-tema-campo-placeholder focus:border-transparent focus:ring-0 sm:text-lg">
-                        <kbd class="hidden rounded-md border border-[var(--tm-campo-borde)] px-2 py-1 font-mono text-[11px] font-bold sm:block">Enter</kbd>
+                        <kbd class="hidden rounded-md border border-[var(--tm-campo-borde)] px-2 py-1 font-mono text-[0.6875rem] font-bold sm:block">Enter</kbd>
                     </div>
                     </div>
                     <ul id="seguir-equipo-lista" role="listbox" aria-label="Equipos que coinciden"

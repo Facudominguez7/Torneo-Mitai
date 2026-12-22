@@ -9,7 +9,7 @@
     };
 @endphp
 
-<div role="{{ $tipo === 'error' ? 'alert' : 'status' }}" {{ $attributes->merge(['class' => 'flex items-start gap-2.5 border-l-4 px-3.5 py-3 text-[15px] font-medium '.$clases]) }}>
+<div role="{{ $tipo === 'error' ? 'alert' : 'status' }}" {{ $attributes->merge(['class' => 'flex items-start gap-2.5 border-l-4 px-3.5 py-3 text-[0.9375rem] font-medium '.$clases]) }}>
     <svg aria-hidden="true" class="mt-0.5 h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         @if ($tipo === 'exito')
             <path d="M20 6 9 17l-5-5" />

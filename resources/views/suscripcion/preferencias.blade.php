@@ -14,8 +14,8 @@
     @endphp
 
     <div class="flex flex-col gap-1.5">
-        <h1 class="text-[26px] font-extrabold leading-tight sm:text-[32px]">Tus avisos por correo</h1>
-        <p class="text-[15px] text-brand-navy-deep/75">Llegan a <span class="font-semibold text-brand-navy-deep">{{ $suscriptor->email }}</span>.</p>
+        <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Tus avisos por correo</h1>
+        <p class="text-[0.9375rem] text-brand-navy-deep/75">Llegan a <span class="font-semibold text-brand-navy-deep">{{ $suscriptor->email }}</span>.</p>
     </div>
 
     @if (session('suscripcion'))
@@ -30,7 +30,7 @@
         @method('PUT')
 
         <fieldset class="suscripcion-avisos flex flex-col gap-2" @if ($errorAvisos) data-invalido aria-describedby="preferencias-avisos-error" @endif>
-            <legend class="mb-2 text-[15px] font-semibold text-brand-navy-deep">Qué querés recibir</legend>
+            <legend class="mb-2 text-[0.9375rem] font-semibold text-brand-navy-deep">Qué querés recibir</legend>
             <input type="hidden" name="avisos" value="">
             @foreach ($avisos as $valor => [$titulo, $detalle])
                 <x-suscripcion.opcion nombre="avisos[]" :valor="$valor" :marcado="in_array($valor, $avisosMarcados, true)" :detalle="$detalle">
@@ -46,7 +46,7 @@
     </form>
 
     <x-slot:pie>
-        <p class="text-center text-[15px] text-brand-navy-deep/75">
+        <p class="text-center text-[0.9375rem] text-brand-navy-deep/75">
             ¿No querés recibir más correos?
             <a href="{{ $urlBaja }}" class="acceso-enlace">Darme de baja</a>
         </p>

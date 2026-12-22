@@ -4,8 +4,8 @@
     <x-slot:bajada>Creá tu cuenta para recibir los avisos del torneo y ver las planillas de cada partido.</x-slot:bajada>
 
     <div class="flex flex-col gap-1.5">
-        <h1 class="text-[26px] font-extrabold leading-tight sm:text-[32px]">Creá tu cuenta</h1>
-        <p class="text-[15px] text-brand-navy-deep/75">Seguí a tu equipo y recibí los avisos del torneo.</p>
+        <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Creá tu cuenta</h1>
+        <p class="text-[0.9375rem] text-brand-navy-deep/75">Seguí a tu equipo y recibí los avisos del torneo.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="flex flex-col gap-4"
@@ -29,7 +29,7 @@
                 <input id="terminos" type="checkbox" name="terminos" value="1" required @checked(old('terminos'))
                     @if ($errors->has('terminos')) aria-invalid="true" aria-describedby="terminos-error" @endif
                     class="mt-0.5 h-[22px] w-[22px] shrink-0 rounded-sm border-brand-navy/40 bg-white text-brand-navy focus:ring-2 focus:ring-brand-navy/30 focus:ring-offset-0">
-                <label for="terminos" class="text-[15px] leading-snug text-brand-navy-deep">
+                <label for="terminos" class="text-[0.9375rem] leading-snug text-brand-navy-deep">
                     Leí y acepto los
                     <a href="{{ route('terminos') }}" target="_blank" class="acceso-enlace">Términos y condiciones</a>
                     y la
@@ -50,10 +50,10 @@
     <x-acceso.separador />
 
     <x-acceso.boton-google>Registrarme con Google</x-acceso.boton-google>
-    <p class="-mt-2 text-[13px] leading-snug text-brand-navy-deep/70">Si te registrás con Google, también aceptás los Términos y condiciones y la Política de privacidad.</p>
+    <p class="-mt-2 text-[0.8125rem] leading-snug text-brand-navy-deep/70">Si te registrás con Google, también aceptás los Términos y condiciones y la Política de privacidad.</p>
 
     <x-slot:pie>
-        <p class="text-center text-[15px] text-brand-navy-deep/75 lg:text-left">
+        <p class="text-center text-[0.9375rem] text-brand-navy-deep/75 lg:text-left">
             ¿Ya tenés cuenta?
             <a href="{{ route('login') }}" class="acceso-enlace">Ingresá</a>
         </p>

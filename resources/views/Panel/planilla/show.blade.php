@@ -187,7 +187,7 @@
         </div>
 
         {{-- Compact debt bar: zero-height sticky wrapper, shown on desktop once the strip scrolls out of view. --}}
-        <div class="sticky top-0 z-30 -mx-6 hidden h-0 lg:block" data-franja-resumen-ancla>
+        <div class="sticky top-0 z-30 -mx-6 hidden h-0 lg:block" data-franja-resumen-ancla style="top: env(safe-area-inset-top)">
             <div data-franja-resumen aria-hidden="true"
                 class="pointer-events-none flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-pa-linea bg-pa-superficie px-6 py-2 text-sm text-pa-resaltado opacity-0 shadow-sm transition-opacity duration-150 motion-reduce:transition-none">
             </div>
@@ -493,7 +493,7 @@
         </div>
     </div>
     <div data-autosave-alerta role="alert" aria-live="assertive" hidden
-        class="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-red-200 bg-red-50 px-4 py-3 text-sm text-pa-aviso-tinta shadow-[0_-6px_18px_-8px_rgba(8,47,59,0.25)] sm:px-6 [&[hidden]]:hidden">
+        class="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-red-200 bg-red-50 pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-sm text-pa-aviso-tinta shadow-[0_-6px_18px_-8px_rgba(8,47,59,0.25)] sm:pl-[calc(1.5rem+env(safe-area-inset-left))] sm:pr-[calc(1.5rem+env(safe-area-inset-right))] [&[hidden]]:hidden">
         <svg class="h-5 w-5 shrink-0 text-pa-peligro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
         <p class="font-bold text-pa-peligro" data-autosave-alerta-titulo></p>
         <ul class="flex min-w-0 flex-1 flex-wrap gap-x-3 gap-y-1" data-autosave-alerta-lista></ul>
