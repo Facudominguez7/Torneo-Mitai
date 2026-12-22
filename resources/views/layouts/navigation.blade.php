@@ -21,7 +21,7 @@
     @endif
 
     <div
-        class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:pt-4 lg:gap-6 lg:px-8 {{ $navPublica ? 'nav-fila' : '[.nav-compacta_&]:py-2' }}">
+        class="nav-fila mx-auto flex flex-col items-center gap-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-4 lg:gap-6 {{ $navPublica ? '' : '[.nav-compacta_&]:py-2' }}">
         @php
             $edicionActiva = $EdicionSeleccionada ?? $ultimaEdicion ?? null;
         @endphp
@@ -121,7 +121,7 @@
                 </div>
             @else
                 <a href="{{ route('login') }}"
-                    class="relative isolate inline-flex overflow-hidden rounded-full p-[1.5px] shadow-[0_12px_28px_-18px_rgba(var(--brand-navy)_/_0.7)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50">
+                    class="nav-sesion relative isolate inline-flex overflow-hidden rounded-full p-[1.5px] shadow-[0_12px_28px_-18px_rgba(var(--brand-navy)_/_0.7)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50">
                     {{-- Metal líquido ambiental: el borde cromado fluye siempre, sin hover. --}}
                     <span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
                         <span class="aspect-square w-[250%] shrink-0 blur-[1px] motion-safe:animate-metal-girar [background:var(--tm-metal-borde)]"></span>
@@ -148,7 +148,7 @@
     </div>
 
     <div id="nav-secciones-mobile"
-        class="mx-auto hidden max-w-6xl flex-wrap justify-center gap-x-6 gap-y-2 overflow-x-auto border-t border-white/10 px-4 pt-3 pb-4 sm:flex sm:flex-nowrap sm:px-6 {{ $navInlineSecciones ? 'xl:hidden' : '' }} xl:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        class="nav-secciones mx-auto hidden flex-wrap justify-center gap-x-6 gap-y-2 overflow-x-auto border-t border-white/10 pt-3 pb-4 sm:flex sm:flex-nowrap {{ $navInlineSecciones ? 'xl:hidden' : '' }} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         @foreach ($itemsSeccion as $item)
             <a href="{{ route($item['ruta'], ['idEdicion' => optional($edicionActiva)->id]) }}"
                 @if (request()->routeIs($item['patterns']))

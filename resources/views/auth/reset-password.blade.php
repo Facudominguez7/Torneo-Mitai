@@ -4,8 +4,8 @@
     <x-slot:bajada>Elegí una contraseña nueva y volvé a seguir a tu equipo.</x-slot:bajada>
 
     <div class="flex flex-col gap-1.5">
-        <h1 class="text-[26px] font-extrabold leading-tight sm:text-[32px]">Elegí tu contraseña nueva</h1>
-        <p class="text-[15px] text-brand-navy-deep/75">Usá una contraseña que no uses en otros sitios.</p>
+        <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Elegí tu contraseña nueva</h1>
+        <p class="text-[0.9375rem] text-brand-navy-deep/75">Usá una contraseña que no uses en otros sitios.</p>
     </div>
 
     <form method="POST" action="{{ route('password.store') }}" class="flex flex-col gap-4"

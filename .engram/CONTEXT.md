@@ -4,6 +4,13 @@ Trabajá siempre en `feat/panel-admin-redesign`, tanto para implementar como par
 
 Resumen del rediseño al 2026-10-04; checkpoint de cobros actualizado al 2026-10-12; cobros desde la planilla e identidad visual al 2026-10-24; alta con fecha nueva y planilla al 2026-11-08. Este archivo viaja con Git; la memoria viva de Engram y la configuración global de cada agente son independientes.
 
+## Layout según la guía de Apple (rama `feat/layout-hig`, 2026-12-22)
+
+- Todo el sitio público usa guías comunes (`--guia-*` en `app.css`, documentadas en `design/system.md`): mismo margen, ancho útil y pie, y respeto del área segura. El tema Mita'í Cup solo redefine `--guia-util`.
+- En teléfono apaisado la barra pública pasa de 149 a 58 px en una sola fila y el acceso usa dos columnas. Con texto al 200% en 390 px no hay desborde. El texto va en `rem`, con mínimo de 11 px, y los controles táctiles miden 44 px (`pointer: coarse`).
+- Al medir con emulación móvil de Playwright, comparar contra `documentElement.clientWidth`: `innerWidth` crece con el desborde y lo oculta.
+- Se corrigió la fecha de registro del perfil, que mostraba la zona horaria.
+
 ## Mover una instancia final a una fecha (rama `feat/mover-final-a-fecha`, 2026-11-23)
 
 - Los administradores pueden pasar a una fecha común una instancia final cargada por error. `MoverInstanciaFinalAFechaService` crea el partido y repunta planillas, reportes arbitrales y cargos conservando sus ids, audita `mover_final_a_fecha`, suma el resultado a posiciones y borra la final. No vuelve a sumar el historial de equipos ni los goleadores. No hay opción para deshacerlo.

@@ -192,7 +192,7 @@
                                     <p class="mt-1 text-sm text-tema-dim/80">Saltá rápido entre jornadas sin recorrer todo el fixture.</p>
                                 </div>
                                 @if ($nombreFecha)
-                                    <span class="hidden sm:inline-flex items-center gap-2 rounded-full border border-tema-linea/15 bg-tema-fila-bg px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-tema-dim/80">
+                                    <span class="hidden sm:inline-flex items-center gap-2 rounded-full border border-tema-linea/15 bg-tema-fila-bg px-4 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-tema-dim/80">
                                         <i class="fa-regular fa-calendar-days fixture-oro"></i>
                                         {{ $nombreFecha }}
                                     </span>

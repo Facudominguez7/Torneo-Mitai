@@ -3,7 +3,7 @@
     @php
         $usuario = auth()->user();
         $nombre = $usuario->name ?: $usuario->email;
-        $fechaRegistro = $usuario->created_at?->copy()->locale(app()->getLocale())->translatedFormat('d \de F \de Y');
+        $fechaRegistro = $usuario->created_at?->copy()->locale(app()->getLocale())->translatedFormat('d \d\e F \d\e Y');
         $rol = match ($usuario->rol) {
             'admin' => 'Administrador',
             'editor' => 'Editor',

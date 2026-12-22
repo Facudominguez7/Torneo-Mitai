@@ -330,6 +330,11 @@ body::before {
     }
 }
 
+/* Ancho útil del tema: el contenido y la barra comparten borde. */
+:root {
+    --guia-util: 70.75rem;
+}
+
 /* ---------- 4. Chrome compartida ---------- */
 /* Barra pública: misma estructura y comportamiento que el sitio actual (la
    cápsula condensada ya vive en app.css). El tema aporta el vidrio del
@@ -400,7 +405,7 @@ nav[aria-label="Legales"] {
     max-width: none;
     margin: 0 auto;
     padding: 0 24px 40px;
-    font-size: 12px;
+    font-size: .75rem;
     color: var(--tinta-3);
 }
 
@@ -531,7 +536,7 @@ nav[aria-label="Legales"] span {
 
 .intro {
     position: relative;
-    padding: 20px 24px 0;
+    padding: 20px var(--guia-margen) 0;
 }
 
 .cartel {
@@ -612,7 +617,7 @@ nav[aria-label="Legales"] span {
     margin: 14px 0 0;
     font-family: var(--mc-display);
     text-transform: uppercase;
-    font-size: 66px;
+    font-size: 4.125rem;
     line-height: .94;
     color: #fff;
     text-shadow: 0 16px 38px rgba(0, 0, 0, .3);
@@ -639,7 +644,7 @@ nav[aria-label="Legales"] span {
 .bajada {
     margin: 16px auto 0;
     max-width: 560px;
-    font-size: 15px;
+    font-size: .9375rem;
     line-height: 1.55;
     color: rgba(255, 255, 255, .86);
 }
@@ -667,7 +672,7 @@ nav[aria-label="Legales"] span {
     display: block;
     margin-bottom: 6px;
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: .24em;
@@ -687,7 +692,7 @@ nav[aria-label="Legales"] span {
     border-radius: 999px;
     padding: 8px 15px 8px 17px;
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 800;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -761,7 +766,7 @@ nav[aria-label="Legales"] span {
     width: 100%;
     padding: 11px 15px;
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -855,7 +860,7 @@ nav[aria-label="Legales"] span {
     outline: none;
     background: none;
     font-family: var(--mc-ui);
-    font-size: 15.5px;
+    font-size: .96875rem;
     font-weight: 600;
     color: var(--noche);
     box-shadow: none;
@@ -870,7 +875,7 @@ nav[aria-label="Legales"] span {
 
 .buscador kbd {
     font-family: var(--mc-mono);
-    font-size: 10.5px;
+    font-size: .6875rem;
     font-weight: 700;
     color: rgba(16, 25, 46, .7);
     border: 1px solid rgba(16, 25, 46, .16);
@@ -908,7 +913,7 @@ nav[aria-label="Legales"] span {
     cursor: pointer;
     text-align: left;
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
     color: var(--noche);
     transition: background .16s ease;
@@ -922,7 +927,7 @@ nav[aria-label="Legales"] span {
 #seguir-equipo-lista .tm-sugerencia > span:first-child {
     width: 28px;
     height: 28px;
-    font-size: 8px;
+    font-size: .6875rem;
     border-radius: 50%;
     border: 1px solid rgba(16, 25, 46, .24);
     background: #FFFFFF;
@@ -931,7 +936,7 @@ nav[aria-label="Legales"] span {
 #seguir-equipo-lista .tm-sugerencia > span.ml-auto {
     margin-left: auto;
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -948,7 +953,7 @@ nav[aria-label="Legales"] span {
     padding: 12px 16px;
     border-radius: 12px;
     text-align: center;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
     color: var(--tinta);
     background: var(--cristal);
@@ -1006,7 +1011,7 @@ nav[aria-label="Legales"] span {
 
 .rotulo {
     font-family: var(--mc-mono);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .22em;
     text-transform: uppercase;
@@ -1036,7 +1041,7 @@ nav[aria-label="Legales"] span {
 
 .grupo-cab h3 {
     font-family: var(--mc-display);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 800;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -1066,7 +1071,7 @@ nav[aria-label="Legales"] span {
     flex: 1;
     min-width: 0;
     font-family: var(--mc-ui);
-    font-size: 15px;
+    font-size: .9375rem;
     line-height: 20px;
     font-weight: 600;
     color: var(--tinta);
@@ -1094,7 +1099,7 @@ nav[aria-label="Legales"] span {
 
 .avisos .nota-intro {
     margin-top: 8px;
-    font-size: 13.5px;
+    font-size: .84375rem;
     color: var(--tinta-2);
 }
 
@@ -1114,7 +1119,7 @@ nav[aria-label="Legales"] span {
 
 #avisos-por-correo form label[for="suscripcion-email"] {
     font-family: var(--mc-mono);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -1122,14 +1127,14 @@ nav[aria-label="Legales"] span {
 }
 
 #avisos-por-correo input#suscripcion-email {
-    height: 44px;
+    height: 2.75rem;
     border: 1px solid var(--linea-fuerte);
     border-radius: 9px;
     background: var(--campo-fondo);
     color: var(--campo-tinta);
     padding: 0 13px;
     font-family: var(--mc-ui);
-    font-size: 14.5px;
+    font-size: .90625rem;
     outline: none;
     box-shadow: none;
 }
@@ -1146,7 +1151,7 @@ nav[aria-label="Legales"] span {
 #avisos-por-correo .suscripcion-avisos > legend {
     margin-bottom: 0;
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
     color: var(--tinta);
 }
@@ -1172,13 +1177,13 @@ nav[aria-label="Legales"] span {
 }
 
 #avisos-por-correo .suscripcion-avisos label > span > span:first-child {
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 600;
     color: var(--tinta);
 }
 
 #avisos-por-correo .suscripcion-avisos label > span > span:last-child {
-    font-size: 12px;
+    font-size: .75rem;
     color: var(--tinta-2);
 }
 
@@ -1219,12 +1224,12 @@ nav[aria-label="Legales"] span {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    height: 46px;
+    height: 2.875rem;
     border: 1px solid rgba(16, 25, 46, .14);
     border-radius: 9px;
     cursor: pointer;
     font-family: var(--mc-ui);
-    font-size: 14.5px;
+    font-size: .90625rem;
     font-weight: 700;
     color: var(--noche);
     background: linear-gradient(180deg, rgba(255, 228, 92, .98), rgba(255, 214, 10, .96) 58%, rgba(242, 184, 0, .98));
@@ -1256,14 +1261,14 @@ nav[aria-label="Legales"] span {
 }
 
 #avisos-por-correo form > div:last-child > p {
-    font-size: 11.5px;
+    font-size: .71875rem;
     color: var(--tinta-3);
 }
 
 /* ---------- 7. Responsive (1199 / 1023 / 767) ---------- */
 @media (max-width: 1199px) {
     .cartel h1 {
-        font-size: 56px;
+        font-size: 3.5rem;
     }
 
     .cartel-decoro .chico {
@@ -1278,7 +1283,7 @@ nav[aria-label="Legales"] span {
     }
 
     .intro {
-        padding: 12px 12px 0;
+        padding: 12px var(--guia-margen) 0;
     }
 
     /* Cartel móvil (comentario 18bcdrpd): logo y edición comparten la fila de
@@ -1337,7 +1342,7 @@ nav[aria-label="Legales"] span {
 
     .cartel h1 {
         grid-column: 1 / -1;
-        font-size: 42px;
+        font-size: 2.625rem;
         line-height: .92;
         margin-top: 22px;
         max-width: 62%;
@@ -1345,7 +1350,7 @@ nav[aria-label="Legales"] span {
 
     .bajada {
         grid-column: 1 / -1;
-        font-size: 13px;
+        font-size: .8125rem;
         line-height: 1.5;
         max-width: 56%;
         margin: 12px 0 0;
@@ -1365,7 +1370,7 @@ nav[aria-label="Legales"] span {
     }
 
     .tm-home .tm-selector-disparador {
-        font-size: 11px;
+        font-size: .6875rem;
         padding: 7px 12px 7px 14px;
     }
 
@@ -1387,7 +1392,7 @@ nav[aria-label="Legales"] span {
     }
 
     .buscador input {
-        font-size: 13.5px;
+        font-size: .84375rem;
     }
 
     .buscador kbd {
@@ -1395,7 +1400,7 @@ nav[aria-label="Legales"] span {
     }
 
     #seguir-equipo-lista .tm-sugerencia {
-        font-size: 12.5px;
+        font-size: .78125rem;
         padding: 10px 12px;
     }
 
@@ -1408,7 +1413,7 @@ nav[aria-label="Legales"] span {
     }
 
     .grupo-cab h3 {
-        font-size: 17px;
+        font-size: 1.0625rem;
     }
 
     .cuadro {
@@ -1422,7 +1427,7 @@ nav[aria-label="Legales"] span {
     }
 
     .fila .titulo {
-        font-size: 13.5px;
+        font-size: .84375rem;
         line-height: normal;
     }
 
@@ -1438,7 +1443,7 @@ nav[aria-label="Legales"] span {
     nav[aria-label="Legales"] {
         padding: 0 16px 26px;
         gap: 14px;
-        font-size: 11px;
+        font-size: .6875rem;
     }
 }
 
@@ -1525,7 +1530,7 @@ nav[aria-label="Legales"] span {
     margin: 8px 0 0;
     color: #fff;
     font-family: var(--mc-display);
-    font-size: 46px;
+    font-size: 2.875rem;
     font-weight: 800;
     line-height: .96;
     letter-spacing: 0;
@@ -1539,7 +1544,7 @@ nav[aria-label="Legales"] span {
     max-width: 560px;
     margin: 10px 0 0;
     color: rgba(255, 255, 255, .88);
-    font-size: 14px;
+    font-size: .875rem;
     line-height: 1.5;
     text-align: left;
 }
@@ -1554,14 +1559,14 @@ nav[aria-label="Legales"] span {
     width: 100%;
     max-width: none;
     margin: 0 auto;
-    padding: 20px 24px 56px;
+    padding: 20px var(--guia-der) 56px var(--guia-izq);
 }
 
 .campeones-contenido > *,
 .goleadores-contenido > *,
 .vallas-contenido > *,
 .posiciones-contenido > * {
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin-inline: auto;
 }
 
@@ -1574,7 +1579,7 @@ nav[aria-label="Legales"] span {
 :is(.campeones-rotulo, .goleadores-rotulo, .vallas-rotulo, .finales-rotulo, .campeones-selector label,
     .campeones-selector-rotulo, .fixture-kicker, .posiciones-filtro strong) {
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: .22em;
@@ -1585,7 +1590,7 @@ nav[aria-label="Legales"] span {
 .fixture-tablero .fixture-kicker,
 .fixture-filtros .fixture-timeline::before {
     font-family: var(--mc-mono);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .22em;
     color: var(--tinta-3);
@@ -1601,7 +1606,7 @@ nav[aria-label="Legales"] span {
     background: transparent;
     color: var(--tinta-2);
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
@@ -1658,8 +1663,8 @@ nav[aria-label="Legales"] span {
 /* ---------- 8.4 Fixture (layouts/fixture + components/tarjeta-partido) ---------- */
 .fixture-estructura {
     width: 100%;
-    max-width: 1180px;
-    padding: 0 24px 56px;
+    max-width: var(--guia-ancho);
+    padding: 0 var(--guia-der) 56px var(--guia-izq);
 }
 
 .fixture-filtros .fixture-timeline {
@@ -1682,7 +1687,7 @@ nav[aria-label="Legales"] span {
         background: transparent;
         color: var(--tinta-2);
         font-family: var(--mc-ui);
-        font-size: 12.5px;
+        font-size: .78125rem;
         font-weight: 600;
     }
 
@@ -1713,7 +1718,7 @@ nav[aria-label="Legales"] span {
 
 .fixture-tablero .fixture-timeline-goles {
     color: var(--tinta-3);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
 }
 
@@ -1730,7 +1735,7 @@ nav[aria-label="Legales"] span {
     display: flex;
     align-items: center;
     gap: 9px;
-    height: 44px;
+    height: 2.75rem;
     padding: 0 14px;
     border: 1px solid var(--cristal-borde);
     border-radius: 12px;
@@ -1750,7 +1755,7 @@ nav[aria-label="Legales"] span {
 .fixture-tablero .fixture-buscador input[type="search"],
 .fixture-tablero .fixture-buscador input[type="search"]:focus {
     width: 100%;
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 600;
     color: var(--tinta);
 }
@@ -1784,7 +1789,7 @@ nav[aria-label="Legales"] span {
 .fixture-fecha-titulo {
     margin-top: 7px;
     font-family: var(--mc-display);
-    font-size: 30px;
+    font-size: 1.875rem;
     font-weight: 800;
     line-height: 1.02;
     letter-spacing: .01em;
@@ -1794,7 +1799,7 @@ nav[aria-label="Legales"] span {
 
 .fixture-fecha-titulo span {
     color: var(--tinta-2);
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
@@ -1809,14 +1814,14 @@ nav[aria-label="Legales"] span {
     border: 0;
     border-radius: 0;
     background: transparent;
-    font-size: 12.5px;
+    font-size: .78125rem;
     color: var(--tinta-2);
 }
 
 .fixture-resumen-n {
     color: var(--acento);
     font-family: var(--mc-display);
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 800;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -1824,7 +1829,7 @@ nav[aria-label="Legales"] span {
 
 .fixture-resumen-t {
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
 }
 
 .fixture-fecha .fixture-grupo {
@@ -1851,7 +1856,7 @@ nav[aria-label="Legales"] span {
 
 .fixture-grupo h3 {
     font-family: var(--mc-display);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 800;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -1861,7 +1866,7 @@ nav[aria-label="Legales"] span {
 .fixture-grupo span {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -1892,7 +1897,7 @@ nav[aria-label="Legales"] span {
     gap: 9px;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
 }
@@ -1910,7 +1915,7 @@ nav[aria-label="Legales"] span {
     background: var(--realce);
     color: var(--tinta-2);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     letter-spacing: .1em;
 }
 
@@ -1919,7 +1924,7 @@ nav[aria-label="Legales"] span {
     color: var(--tinta);
     background: var(--naranja);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1928,7 +1933,7 @@ nav[aria-label="Legales"] span {
 .fixture-tablero .tc-equipos {
     margin-top: 13px;
     gap: 12px;
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
     letter-spacing: 0;
     line-height: 1.25;
@@ -1951,7 +1956,7 @@ nav[aria-label="Legales"] span {
     min-width: 66px;
     color: var(--tinta-3);
     font-family: var(--mc-display);
-    font-size: 15px;
+    font-size: .9375rem;
     font-weight: 700;
     letter-spacing: .02em;
     font-variant-numeric: tabular-nums;
@@ -1959,14 +1964,14 @@ nav[aria-label="Legales"] span {
 
 .fixture-tablero .tc-marcador--jugado {
     color: var(--tinta);
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 800;
 }
 
 .fixture-tablero .tc-extra {
     justify-content: flex-start;
     color: var(--tinta-3);
-    font-size: 11px;
+    font-size: .6875rem;
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
@@ -1981,7 +1986,7 @@ nav[aria-label="Legales"] span {
 .fixture-tablero .tc-detalle {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 10.5px;
+    font-size: .6875rem;
     font-weight: 600;
 }
 
@@ -1997,7 +2002,7 @@ nav[aria-label="Legales"] span {
     box-shadow: inset 0 1px 0 var(--cristal-luz), 0 8px 18px -16px rgba(16, 25, 46, .9);
     color: var(--tinta);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -2036,7 +2041,7 @@ nav[aria-label="Legales"] span {
     border-radius: 14px;
     background: transparent;
     color: var(--tinta-2);
-    font-size: 14px;
+    font-size: .875rem;
     text-align: center;
 }
 
@@ -2060,7 +2065,7 @@ nav[aria-label="Legales"] span {
     background: var(--realce);
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
     text-overflow: ellipsis;
     transition: border-color .18s ease, color .18s ease;
@@ -2072,7 +2077,7 @@ nav[aria-label="Legales"] span {
 }
 
 .fixture-compacto-panel:not([hidden]) {
-    max-height: calc(100vh - 150px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 150px - env(safe-area-inset-bottom));
     margin-top: 8px;
     padding: 8px 10px 10px;
     border: 1px solid var(--cristal-borde);
@@ -2117,7 +2122,7 @@ nav[aria-label="Legales"] span {
     border-radius: 14px;
     overflow: hidden;
     background: var(--superficie);
-    font-size: 13.5px;
+    font-size: .84375rem;
 }
 
 :is(.posiciones-tablero, .vallas-tabla, .goleadores-tabla) thead th {
@@ -2126,7 +2131,7 @@ nav[aria-label="Legales"] span {
     background: var(--realce);
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -2139,7 +2144,7 @@ nav[aria-label="Legales"] span {
     border-bottom: 1px solid var(--linea);
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-variant-numeric: tabular-nums;
     vertical-align: middle;
 }
@@ -2155,7 +2160,7 @@ nav[aria-label="Legales"] span {
 :is(.posiciones-tablero, .vallas-tabla, .goleadores-tabla) tbody td:first-child {
     color: var(--tinta-3);
     font-family: var(--mc-display);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 800;
 }
 
@@ -2183,7 +2188,7 @@ nav[aria-label="Legales"] span {
 .vallas-tabla td:nth-child(3) {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -2191,7 +2196,7 @@ nav[aria-label="Legales"] span {
 .vallas-tabla td:last-child {
     text-align: right;
     font-family: var(--mc-display);
-    font-size: 15px;
+    font-size: .9375rem;
     font-weight: 800;
 }
 
@@ -2229,7 +2234,7 @@ nav[aria-label="Legales"] span {
 .posiciones-filtros {
     display: grid;
     gap: 18px;
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 24px auto 0;
 }
 
@@ -2253,7 +2258,7 @@ nav[aria-label="Legales"] span {
 }
 
 .posiciones-pagina .posiciones-tablero {
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 24px auto 0;
     border: 0;
     background: transparent;
@@ -2275,7 +2280,7 @@ nav[aria-label="Legales"] span {
 
 .posiciones-cabecera h2 {
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -2285,7 +2290,7 @@ nav[aria-label="Legales"] span {
 .posiciones-cabecera span {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -2320,7 +2325,7 @@ nav[aria-label="Legales"] span {
 
 .posiciones-tablero tbody td:nth-child(3) {
     font-family: var(--mc-display);
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 800;
 }
 
@@ -2353,7 +2358,7 @@ nav[aria-label="Legales"] span {
     background: var(--realce);
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
 }
 
@@ -2370,7 +2375,7 @@ nav[aria-label="Legales"] span {
 
 .goleadores-edicion strong {
     font-family: var(--mc-display);
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -2381,7 +2386,7 @@ nav[aria-label="Legales"] span {
     margin-top: 5px;
     color: rgba(255, 255, 255, .72);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -2394,7 +2399,7 @@ nav[aria-label="Legales"] span {
 .goleadores-filtros {
     align-items: end;
     gap: 14px;
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 24px auto 0;
     padding-bottom: 18px;
     border-bottom: 1px solid var(--linea);
@@ -2432,7 +2437,7 @@ nav[aria-label="Legales"] span {
 .goleadores-compacto-panel .goleadores-campo select {
     width: 100%;
     min-height: 0;
-    height: 44px;
+    height: 2.75rem;
     padding: 0 36px 0 14px;
     border: 0;
     border-radius: 12px;
@@ -2440,7 +2445,7 @@ nav[aria-label="Legales"] span {
     background-image: none;
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
     appearance: none;
     cursor: pointer;
@@ -2454,7 +2459,7 @@ nav[aria-label="Legales"] span {
 .goleadores-campo-buscar {
     display: flex;
     align-items: center;
-    height: 44px;
+    height: 2.75rem;
     padding: 0 14px;
     border: 1px solid var(--cristal-borde);
     border-radius: 12px;
@@ -2481,7 +2486,7 @@ nav[aria-label="Legales"] span {
     background: transparent;
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 600;
     outline: none;
 }
@@ -2491,10 +2496,10 @@ nav[aria-label="Legales"] span {
 }
 
 .goleadores-nota {
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 12px auto 0;
     color: var(--tinta-3);
-    font-size: 12px;
+    font-size: .75rem;
 }
 
 .goleadores-resultados {
@@ -2510,7 +2515,7 @@ nav[aria-label="Legales"] span {
 
 .goleadores-seccion h2 {
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -2520,7 +2525,7 @@ nav[aria-label="Legales"] span {
 .goleadores-seccion span {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -2562,7 +2567,7 @@ nav[aria-label="Legales"] span {
 .goleadores-podio article:first-child .goleadores-posicion {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -2571,7 +2576,7 @@ nav[aria-label="Legales"] span {
 .goleadores-podio h3 {
     margin: 10px 0 0;
     font-family: var(--mc-display);
-    font-size: 21px;
+    font-size: 1.3125rem;
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: .02em;
@@ -2582,7 +2587,7 @@ nav[aria-label="Legales"] span {
 .goleadores-podio p {
     margin-top: 5px;
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 600;
 }
 
@@ -2591,7 +2596,7 @@ nav[aria-label="Legales"] span {
     gap: 6px;
     margin-top: 12px;
     padding-top: 0;
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 600;
     text-transform: none;
     color: var(--tinta-2);
@@ -2600,7 +2605,7 @@ nav[aria-label="Legales"] span {
 .goleadores-tanto strong {
     color: var(--acento);
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     line-height: 1;
 }
@@ -2619,7 +2624,7 @@ nav[aria-label="Legales"] span {
 .goleadores-tabla td:first-child,
 .goleadores-tabla tbody td:last-child {
     font-family: var(--mc-display);
-    font-size: 15px;
+    font-size: .9375rem;
     font-weight: 800;
 }
 
@@ -2638,7 +2643,7 @@ nav[aria-label="Legales"] span {
 .goleadores-tabla tbody td:nth-child(4) {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -2659,31 +2664,31 @@ nav[aria-label="Legales"] span {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    height: 44px;
+    height: 2.75rem;
     margin-top: 12px;
     padding: 0 20px;
     border: 1px solid var(--linea-fuerte);
     border-radius: 999px;
     background: var(--cristal);
     color: var(--tinta);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
 }
 
 .goleadores-paginacion {
     margin-top: 16px;
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
 }
 
 .goleadores-paginacion a,
 .goleadores-paginacion [aria-disabled] {
     min-height: 0;
-    height: 34px;
+    height: 2.125rem;
     padding: 0 12px;
     border: 1px solid var(--linea);
     border-radius: 9px;
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
 }
 
@@ -2696,7 +2701,7 @@ nav[aria-label="Legales"] span {
     align-items: flex-end;
     justify-content: space-between;
     gap: 26px;
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 24px auto 0;
     padding-bottom: 18px;
     border-bottom: 1px solid var(--linea);
@@ -2743,7 +2748,7 @@ nav[aria-label="Legales"] span {
 .vallas-filtros .vallas-campo select {
     width: 100%;
     min-height: 0;
-    height: 44px;
+    height: 2.75rem;
     min-width: 0;
     padding: 0 36px 0 14px;
     border: 0;
@@ -2751,7 +2756,7 @@ nav[aria-label="Legales"] span {
     background-color: transparent;
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
     appearance: none;
     cursor: pointer;
@@ -2765,7 +2770,7 @@ nav[aria-label="Legales"] span {
 .vallas-buscador {
     display: flex;
     align-items: center;
-    height: 44px;
+    height: 2.75rem;
     padding: 0 14px;
     border: 1px solid var(--cristal-borde);
     border-radius: 12px;
@@ -2792,7 +2797,7 @@ nav[aria-label="Legales"] span {
     background: transparent;
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 600;
     outline: none;
 }
@@ -2803,12 +2808,12 @@ nav[aria-label="Legales"] span {
 
 .vallas-ayuda {
     color: var(--tinta-3);
-    font-size: 11px;
+    font-size: .6875rem;
 }
 
 .vallas-podio {
     gap: 14px;
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 24px auto;
 }
 
@@ -2835,7 +2840,7 @@ nav[aria-label="Legales"] span {
 
 .vallas-card h2 {
     font-family: var(--mc-display);
-    font-size: 21px;
+    font-size: 1.3125rem;
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: .02em;
@@ -2845,13 +2850,13 @@ nav[aria-label="Legales"] span {
 
 .vallas-card p {
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 600;
 }
 
 .vallas-card p strong {
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     color: var(--acento);
 }
@@ -2861,7 +2866,7 @@ nav[aria-label="Legales"] span {
     margin-top: 4px;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -2872,7 +2877,7 @@ nav[aria-label="Legales"] span {
     padding-bottom: 14px;
     border-bottom: 2px solid var(--linea-fuerte);
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -2897,14 +2902,14 @@ nav[aria-label="Legales"] span {
 }
 
 .vallas-equipo strong {
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 600;
 }
 
 .vallas-categoria-movil {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -2912,7 +2917,7 @@ nav[aria-label="Legales"] span {
 .vallas-paginacion {
     margin-top: 16px;
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
 }
 
 .vallas-paginacion nav {
@@ -2928,13 +2933,13 @@ nav[aria-label="Legales"] span {
     align-items: center;
     justify-content: center;
     min-width: 34px;
-    height: 34px;
+    height: 2.125rem;
     padding: 0 10px;
     border: 1px solid var(--linea);
     border-radius: 9px;
     background: transparent;
     color: var(--tinta);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
 }
 
@@ -2951,7 +2956,7 @@ nav[aria-label="Legales"] span {
 }
 
 .finales-pagina main {
-    padding-inline: 24px;
+    padding: 20px var(--guia-der) 0 var(--guia-izq);
 }
 
 .finales-pagina .finales-intro.banda {
@@ -2960,7 +2965,7 @@ nav[aria-label="Legales"] span {
 }
 
 .finales-barra {
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 24px auto 0;
     border: 0;
     border-bottom: 1px solid var(--linea);
@@ -2984,7 +2989,7 @@ nav[aria-label="Legales"] span {
     backdrop-filter: blur(16px) saturate(1.7);
     box-shadow: inset 0 1px 0 var(--cristal-luz), 0 12px 24px -22px rgba(16, 25, 46, .9);
     color: var(--tinta);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
     cursor: pointer;
 }
@@ -2992,7 +2997,7 @@ nav[aria-label="Legales"] span {
 .finales-filtros summary span {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -3005,7 +3010,7 @@ nav[aria-label="Legales"] span {
 .finales-filtros form {
     align-items: end;
     gap: 12px;
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 0 auto;
     padding: 0 0 16px;
 }
@@ -3019,7 +3024,7 @@ nav[aria-label="Legales"] span {
 .finales-campo-rotulo {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -3056,7 +3061,7 @@ nav[aria-label="Legales"] span {
 .finales-filtros .finales-campo-control select {
     width: 100%;
     min-height: 0;
-    height: 44px;
+    height: 2.75rem;
     min-width: 0;
     padding: 0 36px 0 14px;
     border: 0;
@@ -3065,7 +3070,7 @@ nav[aria-label="Legales"] span {
     background-image: none;
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
     appearance: none;
     cursor: pointer;
@@ -3077,14 +3082,14 @@ nav[aria-label="Legales"] span {
 }
 
 .finales-filtros button[type="submit"] {
-    height: 44px;
+    height: 2.75rem;
     padding: 0 22px;
     border: 1px solid rgba(16, 25, 46, .14);
     border-radius: 999px;
     background: linear-gradient(180deg, rgba(255, 228, 92, .98), rgba(255, 214, 10, .96) 58%, rgba(242, 184, 0, .98));
     color: var(--noche);
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 -1px 0 rgba(16, 25, 46, .14), 0 16px 28px -22px rgba(255, 214, 10, .95);
     transition: transform .26s var(--resorte), filter .2s ease;
@@ -3093,18 +3098,18 @@ nav[aria-label="Legales"] span {
 .finales-filtros a {
     display: inline-flex;
     align-items: center;
-    height: 44px;
+    height: 2.75rem;
     padding: 0 20px;
     border: 1px solid var(--linea-fuerte);
     border-radius: 999px;
     background: var(--cristal);
     color: var(--tinta);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
 }
 
 .finales-contenido {
-    max-width: 1132px;
+    max-width: var(--guia-util);
     margin: 0 auto;
     padding: 24px 0 56px;
 }
@@ -3119,7 +3124,7 @@ nav[aria-label="Legales"] span {
 .finales-cabecera h2 {
     margin-top: 7px;
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -3129,7 +3134,7 @@ nav[aria-label="Legales"] span {
 .finales-cabecera p {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -3148,7 +3153,7 @@ nav[aria-label="Legales"] span {
     border-bottom: 2px solid var(--linea-fuerte);
     margin-bottom: 16px;
     font-family: var(--mc-display);
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -3170,7 +3175,7 @@ nav[aria-label="Legales"] span {
     margin-bottom: 14px;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .18em;
     text-transform: uppercase;
@@ -3186,7 +3191,7 @@ nav[aria-label="Legales"] span {
     gap: 9px;
     margin-bottom: 10px;
     font-family: var(--mc-display);
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 800;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -3209,7 +3214,7 @@ nav[aria-label="Legales"] span {
     margin: 0 0 8px;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -3233,7 +3238,7 @@ nav[aria-label="Legales"] span {
     border-bottom: 0;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -3246,7 +3251,7 @@ nav[aria-label="Legales"] span {
 .finales-equipo {
     padding: 3px 0;
     color: var(--tinta-2);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 600;
 }
 
@@ -3261,7 +3266,7 @@ nav[aria-label="Legales"] span {
 .finales-equipo strong {
     color: var(--tinta);
     font-family: var(--mc-display);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
 }
@@ -3279,7 +3284,7 @@ nav[aria-label="Legales"] span {
 .finales-ganador {
     margin-top: 8px;
     color: var(--tinta-3);
-    font-size: 11px;
+    font-size: .6875rem;
     font-weight: 600;
 }
 
@@ -3288,7 +3293,7 @@ nav[aria-label="Legales"] span {
     border-top: 1px solid var(--linea);
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -3305,7 +3310,7 @@ nav[aria-label="Legales"] span {
     box-shadow: inset 0 1px 0 var(--cristal-luz), 0 8px 18px -16px rgba(16, 25, 46, .9);
     color: var(--tinta);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -3348,7 +3353,7 @@ nav[aria-label="Legales"] span {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 -1px 0 rgba(16, 25, 46, .16), 0 10px 24px -16px rgba(255, 214, 10, .95);
     color: var(--noche);
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 800;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -3402,7 +3407,7 @@ nav[aria-label="Legales"] span {
     border-radius: 0;
     color: inherit;
     font-family: var(--mc-ui);
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 700;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -3433,7 +3438,7 @@ nav[aria-label="Legales"] span {
     padding-bottom: 9px;
     border-bottom: 2px solid var(--linea-fuerte);
     font-family: var(--mc-display);
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -3497,7 +3502,7 @@ nav[aria-label="Legales"] span {
     align-self: center;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -3506,7 +3511,7 @@ nav[aria-label="Legales"] span {
 .campeones-escudo,
 .campeones-oro .campeones-escudo {
     width: 46px;
-    height: 46px;
+    height: 2.875rem;
     margin: 12px auto 10px;
     padding: 2px;
     border: 1px solid var(--linea-fuerte);
@@ -3516,7 +3521,7 @@ nav[aria-label="Legales"] span {
 
 .campeones-tarjeta h3 {
     font-family: var(--mc-display);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: .01em;
@@ -3527,7 +3532,7 @@ nav[aria-label="Legales"] span {
 .campeones-tarjeta p {
     margin-top: 5px;
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
 }
 
 .premios-seccion {
@@ -3542,7 +3547,7 @@ nav[aria-label="Legales"] span {
     padding-bottom: 14px;
     border-bottom: 2px solid var(--linea-fuerte);
     font-family: var(--mc-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -3569,7 +3574,7 @@ nav[aria-label="Legales"] span {
     align-self: center;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -3577,7 +3582,7 @@ nav[aria-label="Legales"] span {
 
 .premios-escudo {
     width: 46px;
-    height: 46px;
+    height: 2.875rem;
     margin: 12px auto 10px;
     padding: 2px;
     border: 1px solid var(--linea-fuerte);
@@ -3587,7 +3592,7 @@ nav[aria-label="Legales"] span {
 
 .premios-tarjeta h3 {
     font-family: var(--mc-display);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: .01em;
@@ -3598,13 +3603,13 @@ nav[aria-label="Legales"] span {
 .premios-tarjeta p {
     margin-top: 5px;
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
 }
 
 .premios-tarjeta .premios-dato {
     margin-top: 8px;
     font-family: var(--mc-display);
-    font-size: 15px;
+    font-size: .9375rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -3634,7 +3639,7 @@ nav[aria-label="Legales"] span {
 
 .acceso-marca strong {
     font-family: var(--mc-display);
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 800;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -3642,7 +3647,7 @@ nav[aria-label="Legales"] span {
 
 .acceso-marca span span {
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -3652,7 +3657,7 @@ nav[aria-label="Legales"] span {
 .acceso-sobre {
     color: rgba(255, 255, 255, .72);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .24em;
     text-transform: uppercase;
@@ -3662,7 +3667,7 @@ nav[aria-label="Legales"] span {
 .acceso--compacto .acceso-titulo {
     margin-top: 10px;
     font-family: var(--mc-display);
-    font-size: 46px;
+    font-size: 2.875rem;
     font-weight: 800;
     line-height: .98;
     letter-spacing: 0;
@@ -3675,7 +3680,7 @@ nav[aria-label="Legales"] span {
 .acceso--compacto .acceso-bajada {
     margin-top: 14px;
     color: rgba(255, 255, 255, .86);
-    font-size: 14.5px;
+    font-size: .90625rem;
     line-height: 1.55;
 }
 
@@ -3690,7 +3695,7 @@ nav[aria-label="Legales"] span {
     border-radius: 999px;
     color: rgba(255, 255, 255, .88);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -3721,7 +3726,7 @@ nav[aria-label="Legales"] span {
 }
 
 .acceso-formulario-in h1 {
-    font-size: 27px;
+    font-size: 1.6875rem;
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -.01em;
@@ -3734,7 +3739,7 @@ nav[aria-label="Legales"] span {
 
 .acceso-formulario-in label[class*="font-mono"] {
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -3743,14 +3748,14 @@ nav[aria-label="Legales"] span {
 
 .acceso-formulario-in input:not([type="hidden"]):not([type="checkbox"]) {
     width: 100%;
-    height: 46px;
+    height: 2.875rem;
     padding: 0 13px;
     border: 1px solid var(--linea-fuerte);
     border-radius: 10px;
     background: var(--campo-fondo);
     color: var(--campo-tinta);
     font-family: var(--mc-ui);
-    font-size: 14.5px;
+    font-size: .90625rem;
     font-weight: 500;
     box-shadow: none;
 }
@@ -3783,13 +3788,13 @@ nav[aria-label="Legales"] span {
 }
 
 .acceso-formulario-in .acceso-boton {
-    height: 46px;
+    height: 2.875rem;
     border: 1px solid rgba(16, 25, 46, .14);
     border-radius: 9px;
     background: linear-gradient(180deg, rgba(255, 228, 92, .98), rgba(255, 214, 10, .96) 58%, rgba(242, 184, 0, .98));
     color: var(--noche);
     font-family: var(--mc-ui);
-    font-size: 14.5px;
+    font-size: .90625rem;
     font-weight: 700;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 -1px 0 rgba(16, 25, 46, .14), 0 16px 28px -22px rgba(255, 214, 10, .95);
     transition: transform .26s var(--resorte), filter .2s ease;
@@ -3809,24 +3814,24 @@ nav[aria-label="Legales"] span {
 }
 
 .acceso-formulario-in button[type="submit"]:not(.acceso-boton) {
-    height: 44px;
+    height: 2.75rem;
     border: 1px solid var(--linea-fuerte);
     border-radius: 999px;
     background: var(--cristal);
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 700;
 }
 
 .acceso-formulario-in .acceso-boton-google {
-    height: 46px;
+    height: 2.875rem;
     border: 1px solid var(--linea-fuerte);
     border-radius: 10px;
     background: var(--campo-fondo);
     color: var(--campo-tinta);
     font-family: var(--mc-ui);
-    font-size: 14px;
+    font-size: .875rem;
     font-weight: 700;
     transition: transform .24s var(--resorte), border-color .2s ease;
 }
@@ -3846,7 +3851,7 @@ nav[aria-label="Legales"] span {
     gap: 12px;
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .18em;
     text-transform: uppercase;
@@ -3866,7 +3871,7 @@ nav[aria-label="Legales"] span {
 .acceso-formulario-in div[class~="p-3.5"] label {
     color: var(--tinta-2);
     font-family: var(--mc-ui);
-    font-size: 13.5px;
+    font-size: .84375rem;
     font-weight: 500;
     line-height: 1.45;
     letter-spacing: 0;
@@ -3912,20 +3917,20 @@ nav[aria-label="Legales"] span {
     background: var(--superficie);
     color: var(--tinta-2);
     font-family: var(--mc-ui);
-    font-size: 13px;
+    font-size: .8125rem;
     line-height: 1.5;
 }
 
 .acceso-formulario-in div[class~="p-4"] h2 {
     color: var(--tinta);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 800;
 }
 
 .acceso-formulario-in > p {
     color: var(--tinta-2);
     font-family: var(--mc-ui);
-    font-size: 14.5px;
+    font-size: .90625rem;
     text-align: center;
 }
 
@@ -3947,14 +3952,14 @@ nav[aria-label="Legales"] span {
 
 .acceso-formulario-in .acceso-volver {
     color: var(--acento);
-    font-size: 14px;
+    font-size: .875rem;
     font-weight: 700;
 }
 
 .acceso-legales {
     gap: 22px;
     color: var(--tinta-3);
-    font-size: 12px;
+    font-size: .75rem;
 }
 
 .acceso-formulario-in .acceso-legales a {
@@ -3986,7 +3991,7 @@ nav[aria-label="Legales"] span {
     background: var(--superficie);
     color: var(--tinta-2);
     font-family: var(--mc-ui);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 500;
     line-height: 1.5;
 }
@@ -3999,7 +4004,8 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 }
 
 .legal {
-    max-width: 1100px;
+    max-width: var(--guia-util);
+    width: calc(100% - var(--guia-izq) - var(--guia-der));
     margin: 22px auto 44px;
     border: 1px solid var(--linea);
     border-radius: 22px;
@@ -4042,7 +4048,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .legal-sobre {
     color: rgba(255, 255, 255, .72);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .24em;
     text-transform: uppercase;
@@ -4052,7 +4058,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     margin-top: 8px;
     color: #fff;
     font-family: var(--mc-display);
-    font-size: 42px;
+    font-size: 2.625rem;
     font-weight: 800;
     line-height: .98;
     letter-spacing: 0;
@@ -4065,7 +4071,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     margin-top: 12px;
     color: rgba(255, 255, 255, .78);
     font-family: var(--mc-mono);
-    font-size: 10px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -4084,7 +4090,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     background: rgba(255, 255, 255, .14);
     color: #fff;
     font-family: var(--mc-ui);
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
     transition: transform .24s var(--resorte), background .2s ease;
 }
@@ -4124,7 +4130,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
         margin: 0 0 9px;
         color: var(--tinta-3);
         font-family: var(--mc-mono);
-        font-size: 9.5px;
+        font-size: .6875rem;
         font-weight: 700;
         letter-spacing: .18em;
     }
@@ -4150,7 +4156,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     padding: 10px 0;
     color: var(--tinta);
     font-family: var(--mc-ui);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 800;
     letter-spacing: 0;
     text-transform: none;
@@ -4159,7 +4165,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .legal-indice-movil summary span {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -4192,7 +4198,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .legal-resumen dt {
     color: var(--acento);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -4201,7 +4207,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .legal-resumen dd {
     margin-top: 6px;
     color: var(--tinta-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
     line-height: 1.5;
 }
 
@@ -4227,7 +4233,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     align-items: baseline;
     gap: 10px;
     font-family: var(--mc-display);
-    font-size: 21px;
+    font-size: 1.3125rem;
     font-weight: 800;
     letter-spacing: .02em;
     line-height: 1.2;
@@ -4238,7 +4244,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .legal-articulo h2 span {
     color: var(--tinta-3);
     font-family: var(--mc-mono);
-    font-size: 11px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .06em;
 }
@@ -4251,7 +4257,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .legal-articulo li {
     color: var(--tinta-2);
     font-family: var(--mc-ui);
-    font-size: 14.5px;
+    font-size: .90625rem;
     line-height: 1.68;
 }
 
@@ -4292,7 +4298,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .planilla-publica__subtitulo {
     color: rgba(16, 25, 46, .62);
     font-family: var(--mc-mono);
-    font-size: 9px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -4301,7 +4307,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .planilla-publica__cabecera h2 {
     margin: 6px 0 0;
     font-family: var(--mc-display);
-    font-size: 27px;
+    font-size: 1.6875rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -4311,7 +4317,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .planilla-publica__cabecera p {
     margin-top: 5px;
     color: rgba(16, 25, 46, .74);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
 }
 
@@ -4337,7 +4343,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     padding-bottom: 13px;
     border-bottom: 1px solid rgba(16, 25, 46, .12);
     color: rgba(16, 25, 46, .72);
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 600;
 }
 
@@ -4362,7 +4368,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .planilla-publica__aviso p {
     margin-top: 5px;
     color: rgba(16, 25, 46, .74);
-    font-size: 12.5px;
+    font-size: .78125rem;
     line-height: 1.5;
 }
 
@@ -4380,7 +4386,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 .planilla-publica__equipo h3 {
     margin: 4px 0 0;
     font-family: var(--mc-display);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 800;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -4391,7 +4397,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     padding-bottom: 2px;
     color: rgba(16, 25, 46, .62);
     font-family: var(--mc-mono);
-    font-size: 9.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -4410,7 +4416,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     border-bottom: 1px solid rgba(16, 25, 46, .24);
     color: rgba(16, 25, 46, .62);
     font-family: var(--mc-mono);
-    font-size: 8.5px;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -4429,19 +4435,19 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     padding: 8px;
     border-bottom: 1px solid rgba(16, 25, 46, .12);
     color: var(--noche);
-    font-size: 12.5px;
+    font-size: .78125rem;
 }
 
 .planilla-publica tbody td:first-child {
     color: rgba(16, 25, 46, .62);
     font-family: var(--mc-mono);
-    font-size: 11.5px;
+    font-size: .71875rem;
     font-weight: 700;
 }
 
 .planilla-publica tbody td:last-child {
     font-family: var(--mc-display);
-    font-size: 15px;
+    font-size: .9375rem;
     font-weight: 800;
 }
 
@@ -4455,14 +4461,14 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
 .planilla-publica__reporte strong {
     color: var(--noche);
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 800;
 }
 
 .planilla-publica__reporte p,
 .planilla-publica__vacio {
     color: rgba(16, 25, 46, .72);
-    font-size: 11.5px;
+    font-size: .71875rem;
     line-height: 1.45;
 }
 
@@ -4483,18 +4489,18 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .legal-titulo {
-        font-size: 38px;
+        font-size: 2.375rem;
     }
 }
 
 @media (max-width: 1023px) {
     .banda h1 {
-        font-size: 38px;
+        font-size: 2.375rem;
     }
 
     .acceso-titulo,
     .acceso--compacto .acceso-titulo {
-        font-size: 34px;
+        font-size: 2.125rem;
     }
 
     .legal-cabecera {
@@ -4512,7 +4518,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
 @media (max-width: 767px) {
     :is(.posiciones-contenido, .goleadores-contenido, .vallas-contenido, .campeones-contenido) {
-        padding: 12px 16px 40px;
+        padding: 12px var(--guia-der) 40px var(--guia-izq);
     }
 
     .banda {
@@ -4528,12 +4534,12 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .banda h1 {
         margin-top: 6px;
-        font-size: 32px;
+        font-size: min(2rem, 14vw);
     }
 
     .banda p {
         max-width: 260px;
-        font-size: 12.5px;
+        font-size: .78125rem;
     }
 
     .banda > .banda-chico {
@@ -4556,17 +4562,17 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .fixture-estructura {
         max-width: none;
-        padding: 0 16px 40px;
+        padding: 0 var(--guia-der) 40px var(--guia-izq);
     }
 
     .fixture-fecha-titulo {
-        font-size: 23px;
+        font-size: 1.4375rem;
     }
 
     .fixture-fecha-titulo span {
         display: block;
         margin-top: 3px;
-        font-size: 15px;
+        font-size: .9375rem;
     }
 
     .fixture-partidos {
@@ -4582,7 +4588,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .fixture-tablero .tc-marcador--jugado {
-        font-size: 20px;
+        font-size: 1.25rem;
     }
 
     .fixture-tablero .tc-pie {
@@ -4597,13 +4603,13 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     .fixture-tablero .fixture-chip,
     .posiciones-filtro a {
         padding: 6px 11px;
-        font-size: 11.5px;
+        font-size: .71875rem;
     }
 
     .fixture-compacto-panel .fixture-chip,
     .fixture-compacto-panel .fixture-timeline-lista .fixture-chip {
         padding: 6px 11px;
-        font-size: 11.5px;
+        font-size: .71875rem;
     }
 
     .posiciones-filtros,
@@ -4631,7 +4637,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .posiciones-cabecera h2 {
-        font-size: 21px;
+        font-size: 1.3125rem;
     }
 
     .posiciones-filtro strong {
@@ -4641,7 +4647,11 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     .posiciones-tablero th,
     .posiciones-tablero td {
         padding: 10px 4px;
-        font-size: 12.5px;
+        font-size: .78125rem;
+    }
+
+    .posiciones-tablero tbody td:nth-child(n+4) {
+        font-size: min(.84375rem, 4.4vw);
     }
 
     .posiciones-tablero thead th:first-child,
@@ -4678,7 +4688,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .goleadores-podio h3 {
         margin-top: 8px;
-        font-size: 19px;
+        font-size: 1.1875rem;
     }
 
     .goleadores-seccion {
@@ -4691,7 +4701,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     .goleadores-seccion h2,
     .vallas-contenido section > h2,
     .premios-seccion > h2 {
-        font-size: 21px;
+        font-size: 1.3125rem;
     }
 
     .goleadores-tabla thead {
@@ -4739,11 +4749,11 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .vallas-tabla tbody td {
         padding: 10px 6px;
-        font-size: 12.5px;
+        font-size: .78125rem;
     }
 
     .finales-pagina main {
-        padding-inline: 12px;
+        padding-top: 12px;
     }
 
     .finales-pagina .finales-intro.banda {
@@ -4757,7 +4767,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     .finales-filtros summary {
         margin: 10px 0;
         padding: 8px 14px;
-        font-size: 12.5px;
+        font-size: .78125rem;
     }
 
     .finales-filtros form {
@@ -4771,11 +4781,11 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .finales-cabecera h2 {
-        font-size: 21px;
+        font-size: 1.3125rem;
     }
 
     .finales-grupo > h2 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .finales-etapas {
@@ -4795,7 +4805,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .campeones-copa > h2 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .campeones-lista,
@@ -4841,7 +4851,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .campeones-tarjeta h3,
     .premios-tarjeta h3 {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .premios-seccion > h2 {
@@ -4851,7 +4861,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .campeones-intro .campeones-selector-menu summary {
         padding: 7px 12px 7px 14px;
-        font-size: 11px;
+        font-size: .6875rem;
     }
 
     .acceso-cancha {
@@ -4862,12 +4872,12 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
 
     .acceso-titulo,
     .acceso--compacto .acceso-titulo {
-        font-size: 30px;
+        font-size: 1.875rem;
     }
 
     .acceso-bajada,
     .acceso--compacto .acceso-bajada {
-        font-size: 13px;
+        font-size: .8125rem;
     }
 
     .acceso-formulario {
@@ -4875,11 +4885,11 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .acceso-formulario-in h1 {
-        font-size: 23px;
+        font-size: 1.4375rem;
     }
 
     .legal {
-        margin: 12px;
+        margin-block: 12px;
         border-radius: 16px;
     }
 
@@ -4888,7 +4898,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .legal-titulo {
-        font-size: 29px;
+        font-size: min(1.8125rem, 13vw);
     }
 
     .legal-cuerpo {
@@ -4896,17 +4906,17 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .legal-articulo h2 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .legal-articulo p,
     .legal-articulo li {
-        font-size: 14px;
+        font-size: .875rem;
     }
 
     .planilla-publica__hoja {
         width: calc(100% - 20px);
-        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px));
         border-radius: 16px;
     }
 
@@ -4915,7 +4925,7 @@ body:has(.legal) > [class*="bg-[--color-primary]"] {
     }
 
     .planilla-publica__cabecera h2 {
-        font-size: 21px;
+        font-size: 1.3125rem;
     }
 
     .planilla-publica__contenido {

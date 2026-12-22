@@ -150,7 +150,7 @@ function descargarPDF() {
     function crearStat(rotulo, valor, detalle) {
         const stat = document.createElement('div');
         stat.className = 'tm-stat rounded-2xl border border-tema-linea/15 bg-[var(--tm-superficie-bg)] px-4 py-3.5';
-        stat.appendChild(crearElemento('p', 'text-[10.5px] font-bold uppercase tracking-[0.12em] text-tema-acento', rotulo));
+        stat.appendChild(crearElemento('p', 'text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-tema-acento', rotulo));
         stat.appendChild(crearElemento('p', 'mt-2 text-sm font-bold leading-snug', valor));
         if (detalle) {
             stat.appendChild(crearElemento('p', 'mt-1 text-xs text-tema-dim/70', detalle));
@@ -247,9 +247,9 @@ function descargarPDF() {
         const titulo = document.createElement('div');
         titulo.appendChild(crearElemento('h2', 'tm-titulo-equipo text-2xl font-extrabold tracking-tight', nombre));
         const metaCategoria = nombreCategoriaDe(datos.equipo ? datos.equipo.idCategoria : null);
-        titulo.appendChild(crearElemento('p', 'tm-meta-equipo mt-1 text-[13px] text-tema-dim/70', metaCategoria ? metaCategoria + ' · Apertura' : 'Equipo seguido'));
+        titulo.appendChild(crearElemento('p', 'tm-meta-equipo mt-1 text-[0.8125rem] text-tema-dim/70', metaCategoria ? metaCategoria + ' · Apertura' : 'Equipo seguido'));
         encabezado.appendChild(titulo);
-        encabezado.appendChild(crearElemento('span', 'tm-chip-seguir ml-auto flex-shrink-0 rounded-full bg-oro-400 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-brand-navy-deep', 'Siguiendo'));
+        encabezado.appendChild(crearElemento('span', 'tm-chip-seguir ml-auto flex-shrink-0 rounded-full bg-oro-400 px-4 py-2 text-[0.6875rem] font-bold uppercase tracking-widest text-brand-navy-deep', 'Siguiendo'));
         panel.appendChild(encabezado);
 
         const grilla = document.createElement('div');
@@ -290,7 +290,7 @@ function descargarPDF() {
             const forma = document.createElement('div');
             forma.className = 'tm-stat rounded-2xl border border-tema-linea/15 bg-[var(--tm-superficie-bg)] px-4 py-3.5';
             forma.dataset.rol = 'forma';
-            forma.appendChild(crearElemento('p', 'text-[10.5px] font-bold uppercase tracking-[0.12em] text-tema-acento', 'Forma'));
+            forma.appendChild(crearElemento('p', 'text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-tema-acento', 'Forma'));
             const fila = document.createElement('div');
             fila.className = 'tm-forma mt-2';
             fila.setAttribute('aria-label', 'Últimos ' + datos.forma.length + ' partidos: ' + datos.forma.join(', '));
@@ -306,7 +306,7 @@ function descargarPDF() {
 
         const accesos = document.createElement('div');
         accesos.className = 'tm-stat mt-3 rounded-2xl border border-tema-linea/15 bg-[var(--tm-superficie-bg)] px-4 py-3';
-        accesos.appendChild(crearElemento('p', 'text-[10.5px] font-bold uppercase tracking-[0.12em] text-tema-acento', 'Accesos'));
+        accesos.appendChild(crearElemento('p', 'text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-tema-acento', 'Accesos'));
         const accesosFila = document.createElement('div');
         accesosFila.className = 'mt-2 grid gap-2 sm:grid-cols-2';
         if (datos.links && datos.links.fixture) {
@@ -394,7 +394,7 @@ function descargarPDF() {
             boton.appendChild(escudo);
             boton.appendChild(document.createTextNode(equipo.nombre));
             if (equipo.nombreCategoria) {
-                boton.appendChild(crearElemento('span', 'ml-auto flex-shrink-0 rounded-full bg-brand-teal-light px-2.5 py-1 font-mono text-[10px] font-bold text-brand-navy-deep', equipo.nombreCategoria));
+                boton.appendChild(crearElemento('span', 'ml-auto flex-shrink-0 rounded-full bg-brand-teal-light px-2.5 py-1 font-mono text-[0.6875rem] font-bold text-brand-navy-deep', equipo.nombreCategoria));
             }
 
             boton.addEventListener('click', function () {

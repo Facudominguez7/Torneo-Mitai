@@ -181,13 +181,13 @@
             <h3 class="text-sm font-bold text-white/95">{{ $partido->nombre_local }}</h3>
         </div>
         <div class="flex min-w-[80px] flex-col items-center gap-1 text-center">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.35em] text-white/60">vs</span>
+            <span class="text-[0.6875rem] font-semibold uppercase tracking-[0.35em] text-white/60">vs</span>
             <span class="text-2xl font-bold text-white">{{ $partido->golesEquipoLocal }} - {{ $partido->golesEquipoVisitante }}</span>
             @if ($penales)
-                <span class="text-[11px] font-semibold text-white/70">Penales: {{ $penales }}</span>
+                <span class="text-[0.6875rem] font-semibold text-white/70">Penales: {{ $penales }}</span>
             @endif
             @if ($resultadoGlobal)
-                <span class="mt-1 inline-block rounded-full bg-yellow-400/20 px-2 py-0.5 text-[11px] font-bold text-yellow-300 ring-1 ring-yellow-400/40">Global: {{ $resultadoGlobal }}</span>
+                <span class="mt-1 inline-block rounded-full bg-yellow-400/20 px-2 py-0.5 text-[0.6875rem] font-bold text-yellow-300 ring-1 ring-yellow-400/40">Global: {{ $resultadoGlobal }}</span>
             @endif
         </div>
         <div class="flex flex-col items-center gap-3 text-center">
