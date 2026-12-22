@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Database\ConectorMysqlConReintento;
 use App\Listeners\LogNotificacionEnviada;
 use App\Models\Edicion;
 use App\Services\EmailDeliverabilityHeaders;
@@ -37,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind('db.connector.mysql', ConectorMysqlConReintento::class);
+
         // Igual que Resend::client(), pero con timeout: un pedido colgado no frena al worker de la cola.
         $this->app->singleton(Client::class, fn (): Client => new Client(new HttpTransporter(
             new GuzzleClient(['timeout' => 5, 'connect_timeout' => 3]),

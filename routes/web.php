@@ -41,6 +41,7 @@ use App\Http\Controllers\Panel\ControladorTablaPosiciones;
 use App\Http\Controllers\Panel\ControladorValla;
 use App\Http\Controllers\Panel\ControladorVallasRanking;
 use App\Http\Controllers\ProfileController;
+use App\Http\Middleware\GuardarPaginaPublica;
 use App\Http\Middleware\PanelEdicionContextMiddleware;
 use App\Http\Middleware\UserAccesPanelMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -58,24 +59,28 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/', [ControladorHome::class, 'index'])->name('home');
-Route::get('/campeones', [ControladorHome::class, 'campeones'])->name('campeones');
-Route::get('/subcampeones', [ControladorHome::class, 'subcampeones'])->name('subcampeones');
-Route::get('/goleadores', [ControladorHome::class, 'goleadores'])->name('goleadores');
-Route::get('/vallas', [ControladorHome::class, 'vallas'])->name('vallas');
-Route::get('/fixture', [ControladorHome::class, 'fixture'])->name('fixture');
+// Sin sesión iniciada se atienden con la página guardada, sin conectarse a la base.
+Route::middleware(GuardarPaginaPublica::class)->group(function () {
+    Route::get('/', [ControladorHome::class, 'index'])->name('home');
+    Route::get('/campeones', [ControladorHome::class, 'campeones'])->name('campeones');
+    Route::get('/subcampeones', [ControladorHome::class, 'subcampeones'])->name('subcampeones');
+    Route::get('/goleadores', [ControladorHome::class, 'goleadores'])->name('goleadores');
+    Route::get('/vallas', [ControladorHome::class, 'vallas'])->name('vallas');
+    Route::get('/fixture', [ControladorHome::class, 'fixture'])->name('fixture');
+    Route::get('/tabla-de-posiciones', [ControladorHome::class, 'tablaPosiciones'])->name('tabla-posiciones');
+    Route::get('/tabla-de-goleadores', [ControladorHome::class, 'tablaGoleadores'])->name('tabla-goleadores');
+    Route::get('/tabla-de-vallas', [ControladorHome::class, 'tablaVallas'])->name('tabla-vallas');
+    Route::get('/equipo-seguido', [ControladorEquipoSeguido::class, 'show'])->name('equipo-seguido');
+    Route::get('/instancias-finales', [ControladorHome::class, 'instanciasFinales'])->name('instancias-finales');
+});
+
 Route::get('/planillas-publicas/{tipoPartido}/{publicToken}', [ControladorPlanillaPublica::class, 'show'])
     ->name('planillas-publicas.show');
-Route::get('/equipo-seguido', [ControladorEquipoSeguido::class, 'show'])->name('equipo-seguido');
 // Sin sesión ni cookies: es una imagen, y una página puede pedir decenas.
 Route::get('/fotos/equipos/chicos/{foto}.webp', [ControladorEscudoChico::class, 'show'])
     ->where('foto', '[A-Za-z0-9_-][A-Za-z0-9._-]*')
     ->withoutMiddleware('web')
     ->name('escudo-chico');
-Route::get('/tabla-de-posiciones', [ControladorHome::class, 'tablaPosiciones'])->name('tabla-posiciones');
-Route::get('/tabla-de-goleadores', [ControladorHome::class, 'tablaGoleadores'])->name('tabla-goleadores');
-Route::get('/tabla-de-vallas', [ControladorHome::class, 'tablaVallas'])->name('tabla-vallas');
-Route::get('/instancias-finales', [ControladorHome::class, 'instanciasFinales'])->name('instancias-finales');
 Route::get('/robots.txt', [ControladorSeo::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [ControladorSeo::class, 'sitemap'])->name('sitemap');
 // Bajas y cambios de tópicos hechos desde Resend; sin CSRF (ver bootstrap/app.php), validado con la firma.

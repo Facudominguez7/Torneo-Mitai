@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
@@ -23,3 +24,6 @@ Schedule::command('suscripciones:sincronizar')
 Schedule::command('suscripciones:invitar-usuarios --forzar --limite='.config('suscripciones.invitaciones.lote_diario'))
     ->dailyAt((string) config('suscripciones.invitaciones.hora'))
     ->withoutOverlapping();
+
+// Las páginas guardadas vencidas no se borran solas: se vacían de madrugada para que no ocupen disco.
+Schedule::call(fn () => Cache::store('paginas')->flush())->name('vaciar-paginas-guardadas')->dailyAt('05:00');
