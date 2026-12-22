@@ -954,25 +954,24 @@ main.acceso .acceso-formulario {
 .acceso .acceso-formulario-in { max-width: none; margin-block: 0; }
 .acceso :is(.acceso-boton, .acceso-boton-google) { border-radius: 99rem; }
 
-:is(.acceso, .ce-tarjeta) .acceso-boton { border-radius: 99rem; background: var(--ce-acento); color: #FFFFFF; }
-:is(.acceso, .ce-tarjeta) .acceso-boton::after { display: none; }
+:is(.acceso, .ce-tarjeta, .perfil) .acceso-boton { border-radius: 99rem; background: var(--ce-acento); color: #FFFFFF; }
+:is(.acceso, .ce-tarjeta, .perfil) .acceso-boton::after { display: none; }
 
-:is(.acceso-formulario, .ce-tarjeta) :is(input[type="email"], input[type="password"], input[type="text"]) {
+:is(.acceso-formulario, .ce-tarjeta, .perfil-formulario) :is(input[type="email"], input[type="password"], input[type="text"]) {
     border: 1px solid var(--ce-linea);
     border-radius: 1rem;
     background: var(--ce-lienzo);
     color: var(--ce-tinta);
 }
 
-:is(.acceso-formulario, .ce-tarjeta) input::placeholder { color: var(--ce-tinta2); opacity: 1; }
-:is(.acceso-formulario, .ce-tarjeta) label { font-family: inherit; letter-spacing: 0; text-transform: none; }
+:is(.acceso-formulario, .ce-tarjeta, .perfil-formulario) input::placeholder { color: var(--ce-tinta2); opacity: 1; }
+:is(.acceso-formulario, .ce-tarjeta, .perfil-formulario) label { font-family: inherit; letter-spacing: 0; text-transform: none; }
 
 body:has(.legal) > [class*="min-h-screen"] { background: none; }
 
 .legal {
     --legal-mono: Barlow, sans-serif;
-    position: relative;
-    z-index: 1;
+    position: relative; /* sin z-index: el diálogo de eliminar cuenta debe tapar la barra */
     max-width: calc(64rem + var(--ce-izq) + var(--ce-der));
     margin-inline: auto;
     padding: calc(5rem + var(--ce-arriba)) var(--ce-der) calc(7.5rem + var(--ce-abajo)) var(--ce-izq);
@@ -996,6 +995,8 @@ body:has(.legal) > [class*="min-h-screen"] { background: none; }
 .legal .legal-resumen { overflow: hidden; border-top: 0; border-radius: 1rem; background: var(--ce-toque); }
 .legal .legal-resumen div::before { display: none; }
 .legal .perfil-avatar { border: 0; }
+.perfil-confirmacion :is(button[type="button"], button[type="submit"]) { border-radius: 99rem; }
+.legal .perfil-seccion--peligro { border-radius: 1rem; }
 .legal .perfil-boton-peligro { border-radius: 99rem; }
 
 nav[aria-label="Legales"] > span { display: none; }
