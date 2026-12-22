@@ -78,10 +78,8 @@ it('renderiza tabla_goleador/edit con las clases compartidas panel-form-input y 
 
 it('renderiza categoria/create con el boton de envio de x-ui.button (T3: form-card)', function () {
     // T3 (panel-admin-redesign) migró categoria/create a x-ui.form-card, cuya
-    // barra de acciones usa x-ui.button en vez del <button class="panel-form-submit">
-    // legado — el mismo botón brand-tokenizado que ya usan Editar/Detalle/Eliminar
-    // en el listado. panel-form-submit sigue vigente para los ~45 formularios del
-    // Panel que T3 no tocó (ver el resto de este archivo).
+    // barra de acciones usa x-ui.button, el mismo botón brand-tokenizado que ya
+    // usan Editar/Detalle/Eliminar en el listado.
     $admin = User::factory()->create([
         'rol' => 'admin',
         'email_verified_at' => now(),
@@ -96,14 +94,14 @@ it('renderiza categoria/create con el boton de envio de x-ui.button (T3: form-ca
     $response->assertDontSee('#6A64F1', false);
 });
 
-it('compila panel-form-input y panel-form-submit a reglas CSS reales con los tokens del panel', function () {
+it('compila panel-form-input y panel-form-input-static a reglas CSS reales con los tokens del panel', function () {
     $probeDir = sys_get_temp_dir().'/panel-form-styles-probe-'.uniqid('', true);
     mkdir($probeDir, 0777, true);
 
     $probeHtml = $probeDir.'/probe.html';
     $outputCss = $probeDir.'/out.css';
 
-    file_put_contents($probeHtml, '<div class="panel-form-input panel-form-input-static panel-form-submit"></div>');
+    file_put_contents($probeHtml, '<div class="panel-form-input panel-form-input-static"></div>');
 
     $result = Process::path(base_path())
         ->timeout(60)
@@ -126,7 +124,7 @@ it('compila panel-form-input y panel-form-submit a reglas CSS reales con los tok
     // se fijan en PanelTemaOscuroTest; acá se prueba que las clases compartidas
     // consumen esos tokens y no hex sueltos, que es lo que compila Tailwind.
     expect($css)->toContain('.panel-form-input')
-        ->and($css)->toContain('.panel-form-submit')
+        ->and($css)->toContain('.panel-form-input-static')
         ->and($css)->toContain('var(--pa-form-borde)')
         ->and($css)->toContain('var(--pa-form-acento');
 });

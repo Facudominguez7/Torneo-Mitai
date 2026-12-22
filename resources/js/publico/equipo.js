@@ -1,5 +1,4 @@
-// Equipo elegido y su color. Comparte la clave del equipo con el resto del sitio
-// (resources/js/welcome.js), así la elección se conserva entre temas.
+// Equipo elegido y su color, guardados en el navegador.
 const CLAVE_EQUIPO = 'mitai_equipo_seguido'
 const CLAVE_COLOR = 'mitai_equipo_color'
 const CLAVE_ORIGEN = 'mitai_equipo_color_origen'
@@ -22,7 +21,7 @@ const leer = (clave) => {
     }
 }
 
-export const rutaEscudo = (foto) => foto ? `/fotos/equipos/${encodeURIComponent(foto)}` : '/fotos/Logo_Mitai_SinFondo.png'
+export const rutaEscudo = (foto) => foto ? `/fotos/equipos/${encodeURIComponent(foto)}` : '/logo-mitai.webp'
 
 export function leerEquipo() {
     try {
@@ -81,7 +80,7 @@ export async function pedirEquipo(equipo, idEdicion, detalle = false) {
     return respuesta.json()
 }
 
-/** Quien eligió equipo con otro tema llega sin color guardado: se pide una vez. */
+/** Quien eligió equipo con el diseño anterior llega sin color guardado: se pide una vez. */
 export async function iniciarColor() {
     const equipo = leerEquipo()
     const idEdicion = document.getElementById('nav-principal')?.dataset.edicion

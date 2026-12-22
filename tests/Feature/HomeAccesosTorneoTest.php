@@ -27,6 +27,7 @@ it('ofrece premios y accesos existentes para la edición seleccionada', function
     $xpath = new DOMXPath($dom);
 
     foreach ([
+        'fixture' => 'Partidos',
         'campeones' => 'Campeones',
         'subcampeones' => 'Subcampeones',
         'goleadores' => 'Goleadores premiados',
@@ -37,7 +38,7 @@ it('ofrece premios y accesos existentes para la edición seleccionada', function
         'tabla-vallas' => 'Vallas menos vencidas',
     ] as $ruta => $etiqueta) {
         $url = route($ruta, ['idEdicion' => $edicion->id]);
-        $enlaces = $xpath->query('//section[@aria-label="Accesos al torneo"]//a[@href="'.$url.'"]');
+        $enlaces = $xpath->query('//main//section[contains(concat(" ", normalize-space(@class), " "), " ce-seccion ")]//a[@href="'.$url.'"]');
         expect($enlaces->length)->toBe(1)
             ->and(trim($enlaces->item(0)->textContent))->toBe($etiqueta);
     }
@@ -50,40 +51,26 @@ it('separa el torneo en juego de los premios de la edición', function () {
     @$dom->loadHTML('<?xml encoding="utf-8" ?>'.$html);
     $xpath = new DOMXPath($dom);
 
-    foreach (['Partidos y tablas' => ['tabla-posiciones', 'tabla-goleadores', 'instancias-finales', 'tabla-vallas'], 'Premios de la edición' => ['campeones', 'subcampeones', 'goleadores', 'vallas']] as $titulo => $rutas) {
-        $grupo = $xpath->query('//section[@aria-label="Accesos al torneo"]//section[h3[normalize-space(.)="'.$titulo.'"]]');
+    foreach ([
+        'Partidos y tablas' => ['fixture', 'tabla-posiciones', 'tabla-goleadores', 'tabla-vallas', 'instancias-finales'],
+        'Premios de la edición' => ['campeones', 'subcampeones', 'goleadores', 'vallas'],
+    ] as $titulo => $rutas) {
+        $grupo = $xpath->query('//main//section[contains(concat(" ", normalize-space(@class), " "), " ce-seccion ")][.//h2[normalize-space(.)="'.$titulo.'"]]');
         expect($grupo->length)->toBe(1);
         foreach ($rutas as $ruta) {
             $url = route($ruta, ['idEdicion' => $edicion->id]);
             expect($xpath->query('.//a[@href="'.$url.'"]', $grupo->item(0))->length)->toBe(1);
         }
-        expect($xpath->query('.//a', $grupo->item(0))->length)->toBe(4);
+        expect($xpath->query('.//a', $grupo->item(0))->length)->toBe(count($rutas));
     }
-});
-
-it('sugiere River Plate como ejemplo en el buscador', function () {
-    $edicion = homeAccesosContexto();
-    $html = $this->get(route('home', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
-
-    expect($html)->toContain('placeholder="Buscá tu equipo, ej: River Plate"')
-        ->and($html)->not->toContain('placeholder="Buscá tu equipo, ej: Talleres"');
-});
-
-it('mantiene una sola invitación a explorar el torneo con equipos disponibles', function () {
-    $edicion = homeAccesosContexto();
-    $html = $this->get(route('home', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
-
-    expect($html)->toContain('id="seguir-equipo-bloque"')
-        ->and(substr_count($html, 'O explorá todo el torneo'))->toBe(1)
-        ->and($html)->not->toContain('También podés explorar todo el torneo abajo.');
 });
 
 it('muestra el buscador de equipo aunque la edición todavía no tenga equipos', function () {
     $edicion = Edicion::create(['nombre' => 'Edición sin equipos']);
     $html = $this->get(route('home', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
 
-    expect($html)->toContain('id="seguir-equipo-bloque"')
-        ->and($html)->toContain('id="seguir-equipo-buscador"')
+    expect($html)->toContain('id="ce-elegir"')
+        ->and($html)->toContain('id="ce-elegir-buscar"')
         ->and($html)->toContain('Todavía no hay equipos cargados en esta edición.')
         ->and($html)->not->toContain('No encontramos equipos con ese nombre.');
 });

@@ -1,6 +1,6 @@
 @props(['titulo', 'actualizado', 'articulos' => [], 'resumen' => []])
 
-{{-- Página legal "Reglamento": cabecera con líneas de cancha, pestañas entre los dos documentos,
+{{-- Página legal "Reglamento": cabecera, pestañas entre los dos documentos,
     índice de artículos y resumen en tres puntos. Cada artículo usa x-legales.articulo con su ancla. --}}
 @php
     $palabras = count(preg_split('/\s+/u', trim(strip_tags($slot)), -1, PREG_SPLIT_NO_EMPTY));
@@ -11,13 +11,6 @@
 <x-app-layout>
     <div class="legal">
         <header class="legal-cabecera">
-            <svg aria-hidden="true" class="legal-lineas" viewBox="0 0 620 340" fill="none">
-                <rect x="20" y="20" width="700" height="300" rx="4" />
-                <circle cx="320" cy="170" r="90" />
-                <line x1="320" y1="20" x2="320" y2="320" />
-                <rect x="560" y="90" width="120" height="160" />
-            </svg>
-
             <div class="legal-cabecera-in">
                 <span class="legal-sobre">Documentos del torneo</span>
                 <h1 class="legal-titulo">{{ $titulo }}</h1>

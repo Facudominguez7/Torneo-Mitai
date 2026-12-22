@@ -1,9 +1,10 @@
 /*
- * Tema "Color del equipo": Liquid Glass según la guía de Apple.
+ * Sitio público, diseño "Color del equipo": Liquid Glass según la guía de Apple.
+ * Se carga después de app.css y nunca en el panel.
  *
  * El vidrio (.ce-vidrio) va solo en lo que flota sobre el contenido: barra,
  * pestañas, menús y hojas. Listas, tablas y tarjetas usan superficies sólidas.
- * El fondo toma los colores del escudo elegido (resources/js/temas/color-del-equipo.js).
+ * El fondo toma los colores del escudo elegido (resources/js/publico/equipo.js).
  * Diseño aprobado: design/liquid-glass/03-color-del-equipo.html
  */
 
@@ -204,6 +205,12 @@ body.ce {
     :root[data-tema="oscuro"] .ce-vidrio:hover::after { opacity: .35; }
 }
 
+/* La portada ya está desenfocada: ahí el vidrio no necesita volver a calcularse en cada cuadro. */
+.ce-portada .ce-vidrio {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
 .ce-destacado {
     background: var(--ce-acento);
     color: #FFFFFF;
@@ -230,8 +237,6 @@ body.ce {
     inset-inline: 0;
     z-index: 20;
     pointer-events: none;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
 }
 
 .ce-borde--arriba {
@@ -299,6 +304,7 @@ body.ce {
 .ce-pildora .ce-icono { width: .9rem; height: .9rem; }
 .ce-redondo:active, .ce-pildora:active { transform: scale(1.09); }
 .ce-inicial { font-weight: 700; }
+.ce-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .ce-marca img { width: 70%; height: auto; }
 
 .ce-barra-titulo {
@@ -588,6 +594,7 @@ body.ce {
 .ce-vacio + .ce-lista, .ce-lista + .ce-vacio { margin-top: .75rem; }
 
 .ce-aviso { margin-top: .5rem; padding: .875rem 1rem; border-left: 4px solid var(--ce-acento); font-weight: 500; }
+.ce-aviso a { font-weight: 700; color: var(--ce-enlace); text-decoration: underline; text-underline-offset: 3px; }
 .ce-aviso--exito { border-color: #16794A; }
 .ce-aviso--error { border-color: #B42318; }
 .ce-aviso--atencion { border-color: #C77700; }
@@ -925,7 +932,6 @@ main.acceso .acceso-cancha {
     text-align: center;
 }
 
-.acceso :is(.acceso-lineas, .acceso-logo-centro, .acceso-titular, .acceso-accesos) { display: none; }
 .acceso .acceso-marca { flex-direction: column; align-self: center; gap: .5rem; color: var(--ce-tinta); }
 .acceso .acceso-marca img { width: 4rem; height: 4rem; }
 .acceso .acceso-marca span span { color: var(--ce-tinta2); }
@@ -951,6 +957,7 @@ main.acceso .acceso-formulario {
 }
 
 .acceso .acceso-boton-google { color: #10192E; }
+.acceso .acceso-volver { color: var(--ce-enlace); }
 .acceso .acceso-formulario-in { max-width: none; margin-block: 0; }
 .acceso :is(.acceso-boton, .acceso-boton-google) { border-radius: 99rem; }
 
@@ -984,7 +991,6 @@ body:has(.legal) > [class*="min-h-screen"] { background: none; }
 }
 
 .legal .legal-cabecera { overflow: visible; padding: 1rem 0 1.25rem; border: 0; background: none; color: var(--ce-tinta); }
-.legal .legal-lineas { display: none; }
 .legal :is(.legal-sobre, .legal-meta) { font-family: inherit; font-size: .9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ce-tinta); }
 .legal .legal-titulo { font-size: min(2.125rem, 11vw); font-weight: 700; line-height: 1.05; }
 .legal .legal-pestanas { gap: .125rem; width: fit-content; max-width: 100%; padding: .1875rem; border-radius: 99rem; background: var(--ce-pista); }
@@ -1004,12 +1010,14 @@ nav[aria-label="Legales"] { padding-top: 2.5rem; color: var(--ce-tinta2); }
 
 /* ---------- 9. Movimiento e impresión ---------- */
 @media (prefers-reduced-motion: no-preference) {
-    .ce-contenido > *, .ce-equipo-ficha > *, #ce-equipo-detalle > * { animation: ce-entra .4s cubic-bezier(.2, .8, .2, 1) backwards; }
+    /* Entre páginas la anterior queda a la vista hasta que la nueva está lista. */
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: .12s; }
+
     .ce-menu[open] > .ce-menu-hoja { animation: ce-brota .42s var(--ce-resorte); }
     .ce-hoja[open] { animation: ce-sube .5s cubic-bezier(.2, .9, .25, 1); }
     .ce-hoja::backdrop { animation: ce-vela .3s; }
 
-    @keyframes ce-entra { from { opacity: 0; translate: 0 14px; } }
     @keyframes ce-brota { from { opacity: 0; scale: .55 .35; } }
     @keyframes ce-sube { from { translate: 0 105%; } }
     @keyframes ce-vela { from { opacity: 0; } }

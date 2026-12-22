@@ -1,8 +1,4 @@
 <x-guest-layout>
-    <x-slot:sobre>Recuperar acceso</x-slot:sobre>
-    <x-slot:titular><span class="acceso-corto">Volvé a la cancha.</span><span class="acceso-largo">Volvé a la cancha en un minuto.</span></x-slot:titular>
-    <x-slot:bajada>Elegí una contraseña nueva y volvé a seguir a tu equipo.</x-slot:bajada>
-
     <div class="flex flex-col gap-1.5">
         <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Elegí tu contraseña nueva</h1>
         <p class="text-[0.9375rem] text-brand-navy-deep/75">Usá una contraseña que no uses en otros sitios.</p>

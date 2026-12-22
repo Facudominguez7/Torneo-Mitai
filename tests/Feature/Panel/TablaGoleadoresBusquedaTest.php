@@ -88,5 +88,5 @@ it('encuentra un jugador fuera de la primera pagina al filtrar antes de paginar'
 
     $listadoFiltrado->assertOk()
         ->assertSee('Objetivo Ulises')
-        ->assertSee('search_value=ulises', false);
+        ->assertSee('name="search_value" value="ulises"', false);
 });

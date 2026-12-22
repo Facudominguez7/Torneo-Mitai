@@ -17,11 +17,20 @@ function crearDatosTablaVallas(): array
     return [$edicion, $categoria];
 }
 
-it('muestra el podio defensivo y escudos reales junto a la clasificación', function () {
+it('muestra la tabla defensiva con orden, escudos reales y goles recibidos', function () {
     [$edicion, $categoria] = crearDatosTablaVallas();
-    $this->get(route('tabla-vallas', ['idEdicion' => $edicion->id, 'idCategoria' => $categoria->id]))
-        ->assertOk()->assertSee('Clasificación completa')->assertSee('1° puesto')->assertSee('Equipo Uno')
-        ->assertSee('escudo.png')->assertSee('goles recibidos')->assertSee('Sub 15');
+    $respuesta = $this->get(route('tabla-vallas', ['idEdicion' => $edicion->id, 'idCategoria' => $categoria->id]))
+        ->assertOk()->assertSee('Vallas menos vencidas')->assertSee('Goles recibidos en grupos y finales');
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<?xml encoding="UTF-8">'.$respuesta->getContent());
+    $xpath = new DOMXPath($dom);
+    $filas = $xpath->query('//ol[@id="ce-vallas"]//div[contains(concat(" ", normalize-space(@class), " "), " ce-goleador ")]');
+
+    expect($filas->length)->toBe(3)
+        ->and($filas->item(0)->getAttribute('data-ce-equipo'))->toBe('Equipo Uno')
+        ->and(preg_replace('/\s+/u', ' ', $filas->item(0)->textContent))->toMatch('/\b2\s+goles recibidos\b/iu')
+        ->and(preg_replace('/\s+/u', ' ', $filas->item(0)->textContent))->toContain('Sub 15')
+        ->and($xpath->query('.//img[contains(@src, "escudo.png")]', $filas->item(0))->length)->toBe(1);
 });
 
 it('muestra todas las categorías al enviar el selector vacío', function () {

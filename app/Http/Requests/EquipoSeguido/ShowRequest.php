@@ -27,7 +27,7 @@ class ShowRequest extends FormRequest
             'idEdicion' => 'required|integer|exists:ediciones,id',
             // Enmienda #100: categoría opcional para desambiguar homónimos.
             'idCategoria' => 'nullable|integer|exists:categorias,id',
-            // Agrega últimos partidos, tabla y goleadores (inicio del tema color-del-equipo).
+            // Agrega últimos partidos, tabla y goleadores (inicio del sitio).
             'detalle' => 'nullable|boolean',
         ];
     }

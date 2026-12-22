@@ -1,9 +1,9 @@
-// Entrada JS del tema color-del-equipo: color del escudo, equipo del inicio y
+// Entrada JS del sitio público: color del escudo, equipo del inicio y
 // comportamiento de los controles de vidrio. Las páginas funcionan sin este archivo.
-import { iniciarColor, leerEquipo } from './color-del-equipo/equipo'
-import { iniciarInicio } from './color-del-equipo/inicio'
-import { iniciarListados } from './color-del-equipo/listados'
-import { iniciarVidrio } from './color-del-equipo/vidrio'
+import { iniciarColor, leerEquipo } from './publico/equipo'
+import { iniciarInicio } from './publico/inicio'
+import { iniciarListados } from './publico/listados'
+import { iniciarVidrio } from './publico/vidrio'
 
 function iniciar() {
     iniciarVidrio()

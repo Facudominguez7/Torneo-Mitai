@@ -1,5 +1,6 @@
 // Controles de vidrio: pestaña activa, encogido al bajar, menús, brillo y refracción.
 const raiz = document.documentElement
+const conMouse = matchMedia('(hover: hover) and (pointer: fine)')
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)')
 
 function iniciarPestanas() {
@@ -110,11 +111,12 @@ function mapaDeBisel(ancho, alto) {
 
 /**
  * Refracción del borde. Solo Chromium admite filtros SVG en backdrop-filter;
- * en Safari y Firefox quedan el desenfoque y el filo de luz del CSS.
+ * en Safari y Firefox quedan el desenfoque y el filo de luz del CSS. En el
+ * teléfono no se usa: recalcularlo al desplazarse frena la página.
  */
 function iniciarLentes() {
     const filtros = document.getElementById('ce-lentes')
-    if (!filtros || !/Chrom(e|ium)\//.test(navigator.userAgent) || matchMedia('(prefers-reduced-transparency: reduce)').matches) return
+    if (!filtros || !conMouse.matches || !/Chrom(e|ium)\//.test(navigator.userAgent) || matchMedia('(prefers-reduced-transparency: reduce)').matches) return
 
     const creados = new Set()
     const aplicar = (elemento) => {
@@ -151,6 +153,7 @@ export function iniciarVidrio() {
     iniciarDesplazamiento()
     iniciarMenus()
     iniciarLentes()
+    if (!conMouse.matches) return
     document.addEventListener('pointermove', (evento) => {
         const vidrio = evento.target.closest?.('.ce-vidrio')
         if (!vidrio) return

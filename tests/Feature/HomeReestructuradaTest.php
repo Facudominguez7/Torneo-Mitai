@@ -86,8 +86,8 @@ function ordenEnHtml(string $html, array $marcadores): bool
     return true;
 }
 
-describe('home: buscador protagonista y tema dual (artboard 06)', function () {
-    it('renderiza los bloques en el orden definido por el artboard', function () {
+describe('home del diseño único', function () {
+    it('renderiza los bloques en el orden del diseño', function () {
         $contexto = homeBase();
         $futura = homeFecha($contexto, 'Fecha 2');
         homePartido($contexto, $futura, now()->addDays(2)->format('Y-m-d H:i:s'));
@@ -101,14 +101,14 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
         $html = $this->get(route('home'))->assertOk()->getContent();
 
         expect(ordenEnHtml($html, [
-            'id="idEdicion"',
             '¿De qué equipo sos?',
-            'id="seguir-equipo-bloque"',
-            'O explorá todo el torneo',
+            'Partidos y tablas',
+            'Premios de la edición',
+            'id="avisos-por-correo"',
         ]))->toBeTrue();
     });
 
-    it('mantiene el buscador cerrado con sus datos y el botón de tema disponibles', function () {
+    it('mantiene el buscador cerrado con sus datos y los controles de apariencia disponibles', function () {
         $contexto = homeBase();
         Equipo::create([
             'idCategoria' => $contexto['categoria']->id,
@@ -119,30 +119,12 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
 
         $html = $this->get(route('home'))->assertOk()->getContent();
 
-        // Desplegable cerrado por defecto: la lista existe pero arranca oculta.
-        expect($html)->toContain('id="seguir-equipo-buscador"');
-        // Buscador: borde de metal líquido que gira solo mientras espera (vacío y sin foco).
-        expect($html)->toContain('motion-safe:animate-metal-girar');
-        expect($html)->toContain('group-focus-within:[animation-play-state:paused]');
-        expect($html)->toContain('group-has-[input:not(:placeholder-shown)]:[animation-play-state:paused]');
-        // El cromo del buscador depende del tema: acero oscuro en claro, plata brillante en oscuro.
-        expect(substr_count($html, '[background:var(--tm-metal-borde)]'))->toBe(2);
-        $css = file_get_contents(resource_path('css/app.css'));
-        expect(substr_count($css, '--tm-metal-borde:'))->toBe(3);
-        expect($css)->toMatch('/:root\[data-tema="claro"\][^}]*--tm-metal-borde: conic-gradient\(from 0deg, #1f2d38/s');
-        expect($css)->toMatch('/:root\[data-tema="oscuro"\][^}]*--tm-metal-borde: conic-gradient\(from 0deg, rgb\(var\(--brand-gold\)\), #2a6d81/s');
-        expect($html)->toContain('Buscá tu equipo, ej: River Plate');
-        expect($html)->toContain('id="seguir-equipo-lista"');
-        expect($html)->toContain('id="seguir-equipo-datos"');
-        expect($html)->toContain('hidden overflow-hidden rounded-2xl');
-        // Override manual de tema en la navegación compartida: toggle binario glass.
-        expect($html)->toContain('id="btn-tema"');
-        expect($html)->toContain('Cambiar entre tema claro y oscuro');
-        expect($html)->toContain('toggle-tema__perilla');
-        // Botón de sesión: borde de metal líquido animado siempre, sin depender del hover.
-        expect($html)->toContain('motion-safe:animate-metal-girar');
-        expect($html)->toContain('motion-safe:animate-metal-brillo');
-        expect($html)->not->toContain('group-hover:motion-safe:animate-metal');
+        expect($html)->toMatch('/<dialog[^>]*id="ce-elegir"(?![^>]*\bopen\b)[^>]*>/')
+            ->and($html)->toContain('id="ce-elegir-buscar"')
+            ->and($html)->toContain('id="ce-equipos"')
+            ->and($html)->toContain('id="btn-tema"')
+            ->and($html)->toContain('role="switch"')
+            ->and($html)->toContain('id="ce-opaco"');
     });
 
     it('expone fotos de equipos directos y heredados en los datos del buscador', function () {
@@ -168,7 +150,7 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
         ]);
 
         $html = $this->get(route('home', ['idEdicion' => $contexto['edicion']->id]))->assertOk()->getContent();
-        expect(preg_match('/<script\b[^>]*\bid="seguir-equipo-datos"[^>]*>(.*?)<\/script>/s', $html, $coincidencias))->toBe(1);
+        expect(preg_match('/<script\b[^>]*\bid="ce-equipos"[^>]*>(.*?)<\/script>/s', $html, $coincidencias))->toBe(1);
         $participantes = json_decode($coincidencias[1], true, 512, JSON_THROW_ON_ERROR);
 
         $fotosPorEquipo = array_column($participantes, 'foto', 'id');
@@ -179,29 +161,32 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
             ->and($fotosPorEquipo[$heredado->id])->toBe('heredado.png');
     });
 
-    it('recuerda la edición elegida en el selector', function () {
+    it('recuerda la edición elegida en el menú de ediciones', function () {
         $contexto = homeBase();
         homePartido($contexto, homeFecha($contexto, 'Fecha 2'), now()->addDays(2)->format('Y-m-d H:i:s'));
 
         $html = $this->get(route('home', ['idEdicion' => $contexto['edicion']->id]))->assertOk()->getContent();
+        $dom = new DOMDocument;
+        @$dom->loadHTML('<?xml encoding="UTF-8">'.$html);
+        $xpath = new DOMXPath($dom);
+        $menu = '//header[@id="nav-principal"]//details[@data-ce-menu]';
+        $enlace = $menu.'//a[@href="'.route('home', ['idEdicion' => $contexto['edicion']->id]).'"]';
 
-        // Dropdown diseñado: la edición activa queda marcada en la listbox.
-        expect(preg_match('/id="opcion-edicion-'.preg_quote($contexto['edicion']->id, '/').'"[^>]*aria-selected="true"/', $html))->toBe(1);
-        expect($html)->toContain('id="opcion-edicion-vacia" data-url="'.route('home').'"');
+        expect($xpath->query($menu.'/summary[contains(., "'.$contexto['edicion']->nombre.'")]')->length)->toBe(1)
+            ->and($xpath->query($enlace.'[@aria-current="true"]')->length)->toBe(1);
     });
 
-    it('renderiza el selector de edición como dropdown navegable', function () {
+    it('renderiza el menú de ediciones como enlaces navegables sin JavaScript', function () {
         $contexto = homeBase();
 
         $html = $this->get(route('home'))->assertOk()->getContent();
+        $dom = new DOMDocument;
+        @$dom->loadHTML('<?xml encoding="UTF-8">'.$html);
+        $xpath = new DOMXPath($dom);
+        $menu = '//header[@id="nav-principal"]//details[@data-ce-menu]';
 
-        // Disparador con ARIA del listbox y opción nula primero (misma semántica
-        // que el <select> anterior: elegir una edición navega a ?idEdicion=N).
-        expect($html)->toContain('aria-haspopup="listbox"');
-        expect($html)->toContain('aria-expanded="false"');
-        expect($html)->toContain('data-url="'.route('home').'"');
-        expect($html)->toContain('data-url="'.route('home', ['idEdicion' => $contexto['edicion']->id]).'"');
-        expect($html)->toContain('Seleccione una edición');
+        expect($xpath->query($menu)->length)->toBeGreaterThanOrEqual(1)
+            ->and($xpath->query($menu.'//a[@href="'.route('home', ['idEdicion' => $contexto['edicion']->id]).'"]')->length)->toBe(1);
     });
 
     it('no contiene la prosa institucional ni los ctas duplicados eliminados', function () {
@@ -240,7 +225,7 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
         ]);
     });
 
-    it('tiene un único acceso al fixture completo fuera de la navegación', function () {
+    it('ofrece un único acceso al fixture desde el contenido, además de la navegación', function () {
         $contexto = homeBase();
         $futura = homeFecha($contexto, 'Fecha 2');
         homePartido($contexto, $futura, now()->addDays(2)->format('Y-m-d H:i:s'));
@@ -249,7 +234,7 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
         $sinNav = trim((string) preg_replace('/<nav\b.*?<\/nav>/s', '', $html));
         $urlFixture = route('fixture', ['idEdicion' => $contexto['edicion']->id]);
 
-        expect(preg_match_all('/href="'.preg_quote($urlFixture, '/').'"/', $sinNav))->toBe(0);
+        expect(preg_match_all('/href="'.preg_quote($urlFixture, '/').'"/', $sinNav))->toBe(1);
     });
 
     it('expone los accesos del torneo con la edición activa', function () {
@@ -276,10 +261,10 @@ describe('home: buscador protagonista y tema dual (artboard 06)', function () {
         ]);
 
         $marcadores = [
-            'id="idEdicion"',
             '¿De qué equipo sos?',
-            'id="seguir-equipo-bloque"',
-            'O explorá todo el torneo',
+            'Partidos y tablas',
+            'Premios de la edición',
+            'id="avisos-por-correo"',
         ];
 
         $guest = $this->get(route('home'))->assertOk()->getContent();

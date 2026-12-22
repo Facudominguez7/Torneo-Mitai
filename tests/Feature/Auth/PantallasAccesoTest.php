@@ -38,17 +38,6 @@ it('ofrece mostrar la contrasena en el login', function (): void {
         ->assertSee("x-bind:type=\"visible ? 'text' : 'password'\"", false);
 });
 
-it('muestra en la cancha el titular propio de cada pantalla', function (string $url, string $sobre, string $titular): void {
-    $this->get($url)->assertOk()
-        ->assertSeeText($sobre)
-        ->assertSeeText($titular)
-        ->assertSee('Logo_Mitai_SinFondo.png', false);
-})->with([
-    'login' => ['/login', 'Fecha a fecha', 'Todo lo de tu equipo'],
-    'registro' => ['/register', 'Nueva cuenta', 'Seguí a tu equipo fecha a fecha.'],
-    'olvidé mi contraseña' => ['/forgot-password', 'Recuperar acceso', 'Volvé a la cancha en un minuto.'],
-]);
-
 it('mantiene el registro con la aceptacion de terminos y el ingreso con google', function (): void {
     $this->get('/register')->assertOk()
         ->assertSee('name="terminos"', false)

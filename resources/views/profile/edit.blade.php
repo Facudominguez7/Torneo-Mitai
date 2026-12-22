@@ -20,12 +20,6 @@
 
     <div class="legal perfil">
         <header class="legal-cabecera">
-            <svg aria-hidden="true" class="legal-lineas" viewBox="0 0 620 340" fill="none">
-                <rect x="20" y="20" width="700" height="300" rx="4" />
-                <circle cx="320" cy="170" r="90" />
-                <line x1="320" y1="20" x2="320" y2="320" />
-            </svg>
-
             <div class="legal-cabecera-in perfil-cabecera">
                 <div class="perfil-avatar" aria-hidden="true">
                     @if ($usuario->google_avatar)

@@ -1,18 +1,19 @@
 <?php
 
-// Tema `color-del-equipo` (Liquid Glass): se elige por edición, como los demás
-// temas, y conserva rutas, filtros y formularios del sitio.
+// Diseño público único `Color del equipo`: todas las ediciones y páginas
+// públicas lo usan por defecto, sin selector ni mecanismo de temas.
 
 use App\Models\Categoria;
 use App\Models\Edicion;
 use App\Models\Equipo;
 use App\Models\EquipoEdicion;
 use App\Models\Goleador;
-use App\Services\TemaEdicionService;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
-function colorEquipoEdicion(?string $tema = 'color-del-equipo'): Edicion
+function colorEquipoEdicion(): Edicion
 {
-    $edicion = Edicion::create(['nombre' => '21° Edición', 'jugadores_por_planilla' => 18, 'tema' => $tema]);
+    $edicion = Edicion::create(['nombre' => '21° Edición', 'jugadores_por_planilla' => 18]);
     $categoria = Categoria::create(['idEdicion' => $edicion->id, 'nombreCategoria' => 'Categoría 2015']);
     $equipo = Equipo::create([
         'idCategoria' => $categoria->id,
@@ -36,10 +37,6 @@ function colorEquipoEdicion(?string $tema = 'color-del-equipo'): Edicion
     return $edicion;
 }
 
-it('ofrece el tema color-del-equipo en el panel', function () {
-    expect(app(TemaEdicionService::class)->temasDisponibles())->toContain('color-del-equipo');
-});
-
 it('pregunta el equipo en el inicio y entrega la lista para elegirlo', function () {
     $edicion = colorEquipoEdicion();
 
@@ -54,7 +51,7 @@ it('pregunta el equipo en el inicio y entrega la lista para elegirlo', function 
     expect(json_decode($datos[1], true)[0])->toMatchArray(['nombre' => 'Tigres </Script>', 'foto' => 'tigres.png']);
 });
 
-it('viste cada página pública con una sola navegación y marca la sección actual', function (string $ruta, string $titulo, ?string $pestana) {
+it('visita cada página pública con una sola navegación y marca la sección actual', function (string $ruta, string $titulo, ?string $pestana) {
     $edicion = colorEquipoEdicion();
 
     $html = $this->get(route($ruta, ['idEdicion' => $edicion->id]))->assertOk()->getContent();
@@ -102,16 +99,51 @@ it('conserva los formularios de acceso y los documentos legales', function () {
         ->assertSee('id="nav-principal"', false)->assertSee('Términos y condiciones');
 });
 
-it('no cambia las ediciones que usan otro diseño', function (?string $tema) {
-    $edicion = colorEquipoEdicion($tema);
+it('carga publico.css en una página pública y no en el panel', function () {
+    $edicion = colorEquipoEdicion();
+    $admin = User::factory()->create(['rol' => 'admin', 'email_verified_at' => now()]);
 
-    foreach (['home', 'fixture', 'tabla-posiciones', 'tabla-goleadores'] as $ruta) {
-        $this->get(route($ruta, ['idEdicion' => $edicion->id]))->assertOk()->assertDontSee('ce-vidrio', false);
+    $publica = $this->get(route('home', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
+    expect($publica)->toMatch('/(resources\/css\/publico\.css|build\/assets\/publico-[A-Za-z0-9_-]+\.css)/');
+
+    $panel = $this->actingAs($admin)->get(route('admin', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
+    expect($panel)->not->toMatch('/(resources\/css\/publico\.css|build\/assets\/publico-[A-Za-z0-9_-]+\.css)/');
+});
+
+it('muestra el mismo diseño en todas las ediciones aunque la columna tema tenga otro valor', function () {
+    $porDefecto = colorEquipoEdicion();
+    $heredada = colorEquipoEdicion();
+    DB::table('ediciones')->where('id', $heredada->id)->update(['tema' => 'mitai-cup-2027']);
+
+    foreach ([$porDefecto, $heredada] as $edicion) {
+        foreach (['home', 'fixture', 'tabla-posiciones', 'tabla-goleadores'] as $ruta) {
+            $html = $this->get(route($ruta, ['idEdicion' => $edicion->id]))->assertOk()->getContent();
+
+            expect($html)->toContain('id="nav-principal"')
+                ->and($html)->toContain('ce-pestanas')
+                ->and($html)->not->toContain('temas/mitai-cup-2027')
+                ->and($html)->not->toContain('mitai-cup-2027.css');
+        }
+
+        $this->get(route('home', ['idEdicion' => $edicion->id]))
+            ->assertOk()
+            ->assertSee('¿De qué equipo sos?');
     }
-})->with([null, 'mitai-cup-2027']);
+});
+
+it('el formulario de edición ya no ofrece el campo tema', function () {
+    $admin = User::factory()->create(['rol' => 'admin', 'email_verified_at' => now()]);
+    $edicion = Edicion::create(['nombre' => 'Edición sin tema', 'jugadores_por_planilla' => 18]);
+
+    foreach ([route('edicion.create'), route('edicion.edit', $edicion)] as $url) {
+        $this->actingAs($admin)->get($url)->assertOk()
+            ->assertSee('name="nombre"', false)
+            ->assertDontSee('name="tema"', false);
+    }
+});
 
 it('no usa vidrio en las superficies de contenido y respeta las preferencias de accesibilidad', function () {
-    $css = file_get_contents(resource_path('css/temas/color-del-equipo.css'));
+    $css = file_get_contents(resource_path('css/publico.css'));
 
     expect($css)->toContain('prefers-reduced-transparency: reduce')
         ->and($css)->toContain('prefers-contrast: more')

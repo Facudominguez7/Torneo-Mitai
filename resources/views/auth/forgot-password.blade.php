@@ -1,8 +1,4 @@
 <x-guest-layout>
-    <x-slot:sobre>Recuperar acceso</x-slot:sobre>
-    <x-slot:titular><span class="acceso-corto">Volvé a la cancha.</span><span class="acceso-largo">Volvé a la cancha en un minuto.</span></x-slot:titular>
-    <x-slot:bajada><span class="acceso-corto">Te mandamos un enlace para elegir una contraseña nueva.</span><span class="acceso-largo">Te mandamos un enlace a tu correo para que elijas una contraseña nueva.</span></x-slot:bajada>
-
     <div class="flex flex-col gap-1.5">
         <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">
             {{ isset($restablecer) ? 'Restablecé tu contraseña' : '¿Olvidaste tu contraseña?' }}
