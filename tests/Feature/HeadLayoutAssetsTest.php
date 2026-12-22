@@ -71,16 +71,16 @@ function headAssetsAdmin(): User
     ]);
 }
 
-it('precarga el hero en home y omite SweetAlert2', function () {
+it('no precarga el hero en home y omite SweetAlert2', function () {
     headAssetsContexto();
 
     $html = $this->get(route('home'))->assertOk()->getContent();
 
-    expect($html)->toMatch('/<link rel="preload"[^>]*fondo_en_cancha\.webp/')
+    expect($html)->not->toMatch('/<link rel="preload"[^>]*fondo_en_cancha\.webp/')
         ->and($html)->not->toContain('sweetalert2@11');
 });
 
-it('precarga el hero en fixture con alta prioridad y decoding async sin SweetAlert2', function () {
+it('no precarga el hero en fixture y omite SweetAlert2', function () {
     $contexto = headAssetsContexto();
     headAssetsPartido($contexto);
 
@@ -89,13 +89,8 @@ it('precarga el hero en fixture con alta prioridad y decoding async sin SweetAle
         'idCategoria' => $contexto['categoria']->id,
     ]))->assertOk()->getContent();
 
-    preg_match('/<img[^>]*fondo_en_cancha\.webp[^>]*>/', $html, $coincidencias);
-    $hero = $coincidencias[0] ?? '';
-
-    expect($html)->toMatch('/<link rel="preload"[^>]*fondo_en_cancha\.webp/')
-        ->and($html)->not->toContain('sweetalert2@11')
-        ->and($hero)->toContain('fetchpriority="high"')
-        ->and($hero)->toContain('decoding="async"');
+    expect($html)->not->toMatch('/<link rel="preload"[^>]*fondo_en_cancha\.webp/')
+        ->and($html)->not->toContain('sweetalert2@11');
 });
 
 it('omite la precarga del hero y registra el service worker en campeones', function () {

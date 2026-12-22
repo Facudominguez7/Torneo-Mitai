@@ -23,13 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-
-    {{-- Preload de imagen LCP solo en home y fixture (la más grande visible al cargar) --}}
-    @if (request()->routeIs('home', 'fixture'))
-        <link rel="preload" as="image" href="{{ asset('fotos/fondo_en_cancha.webp') }}" fetchpriority="high">
-    @endif
 
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#1a365d">
@@ -73,31 +67,10 @@
 
     @php
         $esRutaPanel = request()->is('Panel*');
-        $assetsVite = [
-            'resources/css/app.css',
-            'resources/js/app.js',
-        ];
-
-        if ($esRutaPanel) {
-            $assetsVite[] = 'resources/js/admin/admin.js';
-        } else {
-            $assetsVite[] = 'resources/js/welcome.js';
-        }
-
-        // Entradas CSS y JS del tema de la edición, cuando el tema tiene archivo.
-        // El panel nunca se tematiza (ver AplicarTemaEdicion).
-        $servicioTema = $esRutaPanel ? null : app(App\Services\TemaEdicionService::class);
-        $cssTema = $servicioTema?->cssDe($temaActual ?? null);
-        $jsTema = $servicioTema?->jsDe($temaActual ?? null);
-
-        if ($cssTema !== null) {
-            array_splice($assetsVite, 1, 0, [$cssTema]);
-        }
-
-        if ($jsTema !== null) {
-            // El JS del tema va después de su CSS (o del CSS base si no trae CSS).
-            array_splice($assetsVite, $cssTema !== null ? 2 : 1, 0, [$jsTema]);
-        }
+        // El panel tiene su propio aspecto: los estilos del sitio público no se cargan ahí.
+        $assetsVite = $esRutaPanel
+            ? ['resources/css/app.css', 'resources/js/app.js', 'resources/js/admin/admin.js']
+            : ['resources/css/app.css', 'resources/css/publico.css', 'resources/js/publico.js', 'resources/js/app.js'];
     @endphp
 
     @vite($assetsVite)
@@ -105,10 +78,11 @@
     @if ($esRutaPanel)
         {{-- SweetAlert2 para diálogos y notificaciones --}}
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
-    @endif
 
-    {{-- FontAwesome con carga diferida para no bloquear renderizado --}}
-    <script src="https://kit.fontawesome.com/05291cba44.js" crossorigin="anonymous" defer></script>
+        {{-- FontAwesome con carga diferida; el sitio público no usa sus íconos. --}}
+        <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
+        <script src="https://kit.fontawesome.com/05291cba44.js" crossorigin="anonymous" defer></script>
+    @endif
 
     {{-- Google Analytics - Carga diferida para no bloquear FCP/LCP --}}
     <script>

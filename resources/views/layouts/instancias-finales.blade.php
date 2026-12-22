@@ -1,154 +1,56 @@
+@php
+    $esFinal = fn ($p) => preg_match('/^(?:gran\s+)?final\b/u', mb_strtolower(trim((string) $p->nombre_fase))) === 1;
+    $filtrado = $selectedCopa || $selectedFase;
+    $penales = fn ($p) => $p->golesEquipoLocal !== null && $p->golesEquipoLocal === $p->golesEquipoVisitante && $p->penalesEquipoLocal !== null && $p->penalesEquipoVisitante !== null
+        ? $p->penalesEquipoLocal . ' - ' . $p->penalesEquipoVisitante : null;
+    $cuando = fn ($p) => $p->horario ? \Carbon\Carbon::parse($p->horario)->format('d/m · H:i') : 'A confirmar';
+    $limpiar = array_filter(['idEdicion' => $EdicionSeleccionada?->id, 'categoria' => $selectedCategoria]);
+@endphp
 <!DOCTYPE html>
 <html lang="es">
 @include('head')
-<body class="finales-pagina">
-    <div x-data="crearPlanillaPublica()" class="min-h-screen flex flex-col tm-home">
-        @include('layouts.navigation')
-        <main class="flex-1">
-            <header class="finales-intro">
-                <span class="finales-rotulo">Instancias finales</span>
-                <h1>Camino a la copa</h1>
-                <p>Consultá los cruces de cada fase y abrí la planilla del partido.</p>
-            </header>
-            <section class="finales-barra" aria-label="Filtros de finales">
-                <details class="finales-filtros">
-                    <summary>Filtros <span>{{ $EdicionSeleccionada->nombre ?? 'Edición' }} · Categoría, copa y fase</span></summary>
-                    <form id="finales-form" method="GET" action="{{ route('instancias-finales') }}">
-                        <input type="hidden" name="idEdicion" value="{{ $EdicionSeleccionada?->id }}">
-                        <label>Categoría
-                            <select name="categoria" id="categoria">
-                                <option value="">Todas</option>
-                                @foreach ($categorias as $categoria)
-                                    <option value="{{ $categoria->id }}" @selected($selectedCategoria == $categoria->id)>{{ $categoria->nombreCategoria }}</option>
-                                @endforeach
-                            </select>
-                        </label>
-                        <label>Copa
-                            <select name="copa" id="copa">
-                                <option value="">Todas</option>
-                                @foreach ($copas as $copa)
-                                    <option value="{{ $copa->id }}" @selected($selectedCopa == $copa->id)>{{ $copa->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </label>
-                        <label>Fase
-                            <select name="fase" id="fase">
-                                <option value="">Todas</option>
-                                @foreach ($fases as $fase)
-                                    <option value="{{ $fase->id }}" @selected($selectedFase == $fase->id)>{{ $fase->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </label>
-                        <button type="submit">Aplicar filtros</button>
-                        @if ($selectedCategoria || $selectedCopa || $selectedFase)
-                            <a href="{{ route('instancias-finales', ['idEdicion' => $EdicionSeleccionada?->id]) }}">Limpiar filtros</a>
-                        @endif
-                    </form>
-                </details>
-            </section>
-            <div class="finales-contenido">
-                <header class="finales-cabecera"><div><span class="finales-rotulo">Cruces por fase</span><h2>Instancias finales</h2></div><p>{{ $partidos->count() }} partidos</p></header>
-                @forelse ($partidos->groupBy('nombre_categoria') as $categoria => $partidosPorCategoria)
-                    <section class="finales-grupo">
-                        <h2>{{ $categoria }}</h2>
-                        @php
-                            $etapas = [
-                                'anteriores' => ['titulo' => 'Rondas anteriores', 'partidos' => collect()],
-                                'semifinal' => ['titulo' => 'Semifinales', 'partidos' => collect()],
-                                'final' => ['titulo' => 'Finales', 'partidos' => collect()],
-                            ];
-                            foreach ($partidosPorCategoria as $partido) {
-                                $nombreFase = mb_strtolower(trim((string) $partido->nombre_fase));
-                                $etapa = str_starts_with($nombreFase, 'semifinal') ? 'semifinal' : (preg_match('/^(?:gran\s+)?final\b/u', $nombreFase) ? 'final' : 'anteriores');
-                                $etapas[$etapa]['partidos']->push($partido);
-                            }
-                        @endphp
-                        <div class="finales-etapas">
-                            @foreach ($etapas as $clave => $etapa)
-                                @if ($etapa['partidos']->isNotEmpty())
-                                    <section class="finales-etapa finales-etapa--{{ $clave }}" data-etapa="{{ $clave }}">
-                                        <h3>{{ $etapa['titulo'] }}</h3>
-                                        @foreach ($etapa['partidos']->groupBy('nombre_fase')->sortByDesc(fn($items) => $items->first()->orden_fase) as $fase => $partidosPorFase)
-                                            <section class="finales-fase">
-                                                <h4>{{ $fase }}</h4>
-                                                @foreach ($partidosPorFase->groupBy('nombre_copa')->sortBy(fn($items) => $items->first()->orden_copa) as $copa => $partidosPorCopa)
-                                                    <div class="finales-copa">
-                                                        <h5>{{ $copa ?: 'Sin copa' }}</h5>
-                                                        @foreach ($partidosPorCopa as $p)
-                                                            @php
-                                                                $p->horario_datetime = $p->horario;
-                                                                $hayMarcador = !is_null($p->golesEquipoLocal) && !is_null($p->golesEquipoVisitante);
-                                                                $penalesPartido = ($hayMarcador && $p->golesEquipoLocal === $p->golesEquipoVisitante && !is_null($p->penalesEquipoLocal) && !is_null($p->penalesEquipoVisitante)) ? $p->penalesEquipoLocal . ' - ' . $p->penalesEquipoVisitante : null;
-                                                            @endphp
-                                                            <x-tarjeta-partido :partido="$p" tipo-partido="instancia_final" :fecha-label="optional($p->horario ? \Carbon\Carbon::parse($p->horario) : null)->format('d/m/Y') ?? 'Sin fecha'" resultado-label-desktop="Resultado" :penales="$penalesPartido" :resultado-global="$p->resultadoGlobal ?? null" :marcador-cuenta-como-finalizado="true" :finales="true" />
-                                                        @endforeach
-                                                    </div>
-                                                @endforeach
-                                            </section>
-                                        @endforeach
-                                    </section>
-                                @endif
-                            @endforeach
-                        </div>
-                    </section>
-                @empty
-                    <div class="finales-vacio">
-                        @if ($selectedCategoria || $selectedCopa || $selectedFase)
-                            <p>No hay partidos de finales para los filtros seleccionados.</p>
-                            <a href="{{ route('instancias-finales', ['idEdicion' => $EdicionSeleccionada?->id]) }}">Limpiar filtros</a>
-                        @else
-                            <p>No hay partidos de finales para esta edición.</p>
-                        @endif
+
+<body class="ce" x-data="crearPlanillaPublica()">
+    @include('layouts.navigation')
+    <x-ce.pagina titulo="Finales" :bajada="$categorias->firstWhere('id', (int) $selectedCategoria)?->nombreCategoria ?? $EdicionSeleccionada?->nombre">
+        <form method="GET" action="{{ route('instancias-finales') }}" class="ce-filtros">
+            <input type="hidden" name="idEdicion" value="{{ $EdicionSeleccionada?->id }}">
+            @if ($selectedCategoria)<input type="hidden" name="categoria" value="{{ $selectedCategoria }}">@endif
+            <label class="ce-campo ce-campo--elegir"><span>Copa</span>
+                <select name="copa" data-ce-enviar><option value="">Todas</option>@foreach ($copas as $copa)<option value="{{ $copa->id }}" @selected($selectedCopa == $copa->id)>{{ $copa->nombre }}</option>@endforeach</select>
+            </label>
+            <label class="ce-campo ce-campo--elegir"><span>Fase</span>
+                <select name="fase" data-ce-enviar><option value="">Todas</option>@foreach ($fases as $fase)<option value="{{ $fase->id }}" @selected($selectedFase == $fase->id)>{{ $fase->nombre }}</option>@endforeach</select>
+            </label>
+            <noscript><button type="submit" class="ce-boton">Aplicar</button></noscript>
+        </form>
+
+        @forelse ($partidos->groupBy('nombre_categoria') as $nombreCategoria => $partidosCategoria)
+            @php [$finales, $camino] = $partidosCategoria->partition($esFinal); @endphp
+            <section class="ce-seccion">
+                @unless ($selectedCategoria)<header><h2>{{ $nombreCategoria }}</h2></header>@endunless
+                @if ($finales->isNotEmpty())
+                    <div class="ce-copas">
+                        @foreach ($finales->groupBy('nombre_copa')->sortBy(fn ($items) => $items->first()->orden_copa) as $nombreCopa => $partidosCopa)
+                            <section class="ce-copa" data-copa="{{ \Illuminate\Support\Str::slug(str_replace("'", '', $nombreCopa)) }}">
+                                <h3>{{ $nombreCopa ?: 'Final' }}</h3>
+                                <ul>@foreach ($partidosCopa as $partido)<x-ce.partido :partido="$partido" tipo="instancia_final" :horario="$partido->horario" :detalle="$cuando($partido)" :penales="$penales($partido)" :global="$partido->resultadoGlobal" />@endforeach</ul>
+                            </section>
+                        @endforeach
                     </div>
-                @endforelse
-            </div>
-        </main>
-        <x-planilla-publica-modal />
-    </div>
-    <x-links-legales />
-    <x-tab-bar-movil :edicion="$EdicionSeleccionada" />
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const filtros = document.querySelector('.finales-filtros');
-            const formulario = document.getElementById('finales-form');
-            const barra = document.querySelector('.finales-barra');
-            // The floating capsule, not the <nav>: its box includes the transform that lowers it.
-            const navegacion = document.querySelector('#nav-principal .nav-capsula') ?? document.getElementById('nav-principal');
-            const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-            let animacion = null;
-
-            function ubicarBarra() {
-                const condensada = navegacion.closest('.nav-condensada') !== null;
-                const tope = Math.max(0, navegacion.getBoundingClientRect().bottom) + (condensada ? 8 : 0);
-                barra.style.setProperty('--finales-nav-altura', tope + 'px');
-                barra.classList.toggle('finales-barra--flotante', condensada && barra.getBoundingClientRect().top <= tope + 0.5);
-            }
-
-            function cerrarYAplicar() {
-                filtros.open = false;
-                filtros.querySelector('summary').focus({ preventScroll: true });
-                formulario.requestSubmit();
-            }
-
-            formulario.addEventListener('change', function (evento) {
-                if (evento.target.tagName !== 'SELECT') return;
-                if (animacion) animacion.cancel();
-                if (movimientoReducido.matches || !formulario.animate) {
-                    cerrarYAplicar();
-                    return;
-                }
-                animacion = formulario.animate(
-                    [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }],
-                    { duration: 180, easing: 'ease-out' }
-                );
-                animacion.onfinish = cerrarYAplicar;
-            });
-            window.addEventListener('scroll', ubicarBarra, { passive: true });
-            window.addEventListener('resize', ubicarBarra);
-            navegacion.addEventListener('transitionend', ubicarBarra);
-            if ('ResizeObserver' in window) new ResizeObserver(ubicarBarra).observe(navegacion);
-            ubicarBarra();
-        });
-    </script>
+                @endif
+                @foreach ($camino->groupBy('nombre_fase')->sortBy(fn ($items) => $items->first()->orden_fase) as $nombreFase => $partidosFase)
+                    <details class="ce-fase" @if ($filtrado || $finales->isEmpty() || ($selectedCategoria && $loop->first)) open @endif>
+                        <summary>{{ $nombreFase }} <x-ce.icono nombre="abajo" /></summary>
+                        <ul>@foreach ($partidosFase as $partido)<x-ce.partido :partido="$partido" tipo="instancia_final" :horario="$partido->horario" :detalle="collect([$partido->nombre_copa, $cuando($partido)])->filter()->implode(' · ')" :penales="$penales($partido)" :global="$partido->resultadoGlobal" />@endforeach</ul>
+                    </details>
+                @endforeach
+            </section>
+        @empty
+            <p class="ce-vacio">No hay partidos de finales para esta selección. @if ($filtrado)<a href="{{ route('instancias-finales', $limpiar) }}">Limpiar filtros</a>@endif</p>
+        @endforelse
+        <x-links-legales />
+    </x-ce.pagina>
+    <x-planilla-publica-modal />
 </body>
 </html>

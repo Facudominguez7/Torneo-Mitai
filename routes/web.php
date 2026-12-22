@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\ControladorEquipoSeguido;
+use App\Http\Controllers\ControladorEscudoChico;
 use App\Http\Controllers\ControladorHome;
 use App\Http\Controllers\ControladorNotificacionesEmail;
 use App\Http\Controllers\ControladorPlanillaPublica;
@@ -66,6 +67,11 @@ Route::get('/fixture', [ControladorHome::class, 'fixture'])->name('fixture');
 Route::get('/planillas-publicas/{tipoPartido}/{publicToken}', [ControladorPlanillaPublica::class, 'show'])
     ->name('planillas-publicas.show');
 Route::get('/equipo-seguido', [ControladorEquipoSeguido::class, 'show'])->name('equipo-seguido');
+// Sin sesión ni cookies: es una imagen, y una página puede pedir decenas.
+Route::get('/fotos/equipos/chicos/{foto}.webp', [ControladorEscudoChico::class, 'show'])
+    ->where('foto', '[A-Za-z0-9_-][A-Za-z0-9._-]*')
+    ->withoutMiddleware('web')
+    ->name('escudo-chico');
 Route::get('/tabla-de-posiciones', [ControladorHome::class, 'tablaPosiciones'])->name('tabla-posiciones');
 Route::get('/tabla-de-goleadores', [ControladorHome::class, 'tablaGoleadores'])->name('tabla-goleadores');
 Route::get('/tabla-de-vallas', [ControladorHome::class, 'tablaVallas'])->name('tabla-vallas');

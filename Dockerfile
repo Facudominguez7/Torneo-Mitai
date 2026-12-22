@@ -6,6 +6,8 @@ RUN apk add --no-cache \
     bash \
     curl \
     libpng-dev \
+    libjpeg-turbo-dev \
+    libwebp-dev \
     libzip-dev \
     zip \
     unzip \
@@ -15,8 +17,8 @@ RUN apk add --no-cache \
     nodejs \
     npm
 
-# Instalar extensiones PHP requeridas por Laravel
-RUN docker-php-ext-install \
+# Instalar extensiones PHP requeridas por Laravel (gd con JPEG y WebP: escudos chicos)
+RUN docker-php-ext-configure gd --with-jpeg --with-webp && docker-php-ext-install \
     pdo_mysql \
     mbstring \
     zip \

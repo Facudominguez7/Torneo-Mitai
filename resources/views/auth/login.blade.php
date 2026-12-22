@@ -1,7 +1,4 @@
 <x-guest-layout>
-    <x-slot:titular><span class="acceso-corto">Todo lo de tu equipo.</span><span class="acceso-largo">Todo lo de tu equipo, en una sola cuenta.</span></x-slot:titular>
-    <x-slot:bajada><span class="acceso-corto">Fixture, posiciones y planillas de cada partido.</span><span class="acceso-largo">Fixture, resultados, posiciones y planillas de cada partido de la edición.</span></x-slot:bajada>
-
     <div class="flex flex-col gap-1.5">
         <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Ingresá a tu cuenta</h1>
         <p class="text-[0.9375rem] text-brand-navy-deep/75">Usá el correo con el que te registraste.</p>

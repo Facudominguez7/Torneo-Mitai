@@ -1,8 +1,4 @@
 <x-guest-layout compacto>
-    <x-slot:sobre>Nueva cuenta</x-slot:sobre>
-    <x-slot:titular><span class="acceso-corto">Sumate al torneo.</span><span class="acceso-largo">Seguí a tu equipo fecha a fecha.</span></x-slot:titular>
-    <x-slot:bajada>Creá tu cuenta para recibir los avisos del torneo y ver las planillas de cada partido.</x-slot:bajada>
-
     <div class="flex flex-col gap-1.5">
         <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Creá tu cuenta</h1>
         <p class="text-[0.9375rem] text-brand-navy-deep/75">Seguí a tu equipo y recibí los avisos del torneo.</p>

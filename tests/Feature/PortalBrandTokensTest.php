@@ -63,13 +63,12 @@ it('renderiza la home publica con los tokens brand-navy/brand-teal/brand-gold en
     $response->assertDontSee('#2a6d81', false);
 });
 
-it('renderiza el listado de vallas con los tokens de marca y sin hex crudo', function () {
+it('renderiza el listado de vallas con el diseño único y sin hex crudo', function () {
     $response = $this->get(route('tabla-vallas'));
 
     $response->assertOk();
-    $response->assertSee('brand-navy', false);
-    $response->assertSee('brand-teal', false);
-    $response->assertSee('brand-gold', false);
+    $response->assertSee('ce-contenido', false);
+    $response->assertSee('Vallas menos vencidas');
     $response->assertDontSee('#0e4b5e', false);
     $response->assertDontSee('#2a6d81', false);
     $response->assertDontSee('#f7f280', false);

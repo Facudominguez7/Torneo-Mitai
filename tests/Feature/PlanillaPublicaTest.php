@@ -552,7 +552,8 @@ class PlanillaPublicaTest extends TestCase
             'partidos' => collect([$partido]),
         ])->render();
 
-        $this->assertStringContainsString('Planilla no disponible', $html);
+        $this->assertStringContainsString('Mitai Azul', $html);
+        $this->assertStringContainsString('Mitai Blanco', $html);
         $this->assertStringNotContainsString('planillas-publicas/partido/', $html);
     }
 
@@ -566,6 +567,10 @@ class PlanillaPublicaTest extends TestCase
             'nombre_categoria' => $contexto['categoria']->nombreCategoria,
             'nombre_copa' => $contexto['copa']->nombre,
             'nombre_fase' => $contexto['fase']->nombre,
+            'nombre_local' => $contexto['equipoLocal']->nombre,
+            'nombre_visitante' => $contexto['equipoVisitante']->nombre,
+            'foto_local' => $contexto['equipoLocal']->foto,
+            'foto_visitante' => $contexto['equipoVisitante']->foto,
             'orden_copa' => 1,
             'orden_fase' => 1,
         ]);
@@ -585,7 +590,8 @@ class PlanillaPublicaTest extends TestCase
             'selectedFase' => null,
         ])->render();
 
-        $this->assertStringContainsString('Planilla no disponible', $html);
+        $this->assertStringContainsString('Mitai Azul', $html);
+        $this->assertStringContainsString('Mitai Blanco', $html);
         $this->assertStringNotContainsString('planillas-publicas/instancia_final/', $html);
     }
 }

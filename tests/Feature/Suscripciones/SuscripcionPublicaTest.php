@@ -43,7 +43,7 @@ it('la home muestra el resultado de la suscripcion', function (): void {
     $this->withSession(['suscripcion' => 'Te enviamos un correo a tia@correo.com. Abrilo y confirmá la suscripción.'])
         ->get(route('home'))
         ->assertOk()
-        ->assertSee('id="suscripcion-aviso"', false)
+        ->assertSee('class="ce-aviso ce-aviso--exito"', false)
         ->assertSee('Te enviamos un correo a tia@correo.com. Abrilo y confirmá la suscripción.');
 });
 

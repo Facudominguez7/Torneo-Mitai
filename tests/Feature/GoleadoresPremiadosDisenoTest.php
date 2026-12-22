@@ -37,23 +37,22 @@ it('muestra los premiados con sus datos y escudos en orden descendente de catego
     crearGoleadorPremiadoDiseno($edicion, 'Mateo Cancha', 'Sub 16', 'Club Tala', 'tala-premiado.png');
 
     $respuesta = $this->get(route('goleadores', ['idEdicion' => $edicion->id]))->assertOk()
-        ->assertSee('Goleadores del torneo');
+        ->assertSee('Goleadores premiados');
     $xpath = xpathGoleadoresPremiadosDiseno($respuesta->getContent());
-    $articulos = $xpath->query('//main//article');
+    $filas = $xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ")]');
 
-    expect($articulos->length)->toBe(2)
-        ->and($articulos->item(0)->textContent)->toContain('Mateo Cancha')->toContain('Sub 16')->toContain('Club Tala')
-        ->and($articulos->item(1)->textContent)->toContain('Lucía Cancha')->toContain('Sub 10')->toContain('Club Sauce');
+    expect($filas->length)->toBe(2)
+        ->and($filas->item(0)->textContent)->toContain('Mateo Cancha')->toContain('Sub 16')->toContain('Club Tala')
+        ->and($filas->item(1)->textContent)->toContain('Lucía Cancha')->toContain('Sub 10')->toContain('Club Sauce');
 
     foreach ([['Mateo Cancha', 'Club Tala', 'tala-premiado.png'], ['Lucía Cancha', 'Club Sauce', 'sauce-premiado.png']] as [$jugador, $equipo, $foto]) {
-        $articulo = $xpath->query('//main//article[.//h3[normalize-space()="'.$jugador.'"]]')->item(0);
-        expect($articulo)->not->toBeNull()
-            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/'.$foto).'" and @alt="'.$equipo.'"]', $articulo)->length)->toBe(1);
+        $fila = $xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ") and @data-ce-equipo="'.$equipo.'"]')->item(0);
+        expect($fila)->not->toBeNull()
+            ->and($xpath->query('.//strong[normalize-space()="'.$jugador.'"]', $fila)->length)->toBe(1)
+            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/chicos/'.$foto.'.webp').'"]', $fila)->length)->toBe(1);
     }
 
-    expect($xpath->query('//main//*[contains(concat(" ", normalize-space(@class), " "), " premios-tablero ")]')->length)->toBeGreaterThan(0)
-        ->and($xpath->query('//main//article[contains(concat(" ", normalize-space(@class), " "), " premios-tarjeta ")]')->length)->toBe(2)
-        ->and($respuesta->getContent())->not->toContain('blur-3xl');
+    expect($respuesta->getContent())->not->toContain('blur-3xl');
 });
 
 it('filtra premiados por edición sin consultar la tabla de goleadores', function () {
@@ -74,29 +73,24 @@ it('conserva el estado vacío sin edición y en una edición sin premiados', fun
     foreach ([route('goleadores'), route('goleadores', ['idEdicion' => $edicion->id])] as $url) {
         $respuesta = $this->get($url)->assertOk()->assertSee('Sin registros para la edición seleccionada.');
         $xpath = xpathGoleadoresPremiadosDiseno($respuesta->getContent());
-        expect($xpath->query('//main//article')->length)->toBe(0);
+        expect($xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ")]')->length)->toBe(0);
     }
 });
 
-it('ofrece menú de ediciones accesible y selector GET alternativo para premiados', function () {
+it('ofrece menú de ediciones accesible con la edición activa marcada para premiados', function () {
     $primera = Edicion::create(['nombre' => 'Edición Menú Premios Primera']);
     $segunda = Edicion::create(['nombre' => 'Edición Menú Premios Segunda']);
 
     foreach ([$primera, $segunda] as $seleccionada) {
         $respuesta = $this->get(route('goleadores', ['idEdicion' => $seleccionada->id]))->assertOk();
         $xpath = xpathGoleadoresPremiadosDiseno($respuesta->getContent());
-        $menu = '//main//details[contains(concat(" ", normalize-space(@class), " "), " premios-selector ")]';
-        $formulario = '//main//form[translate(@method, "get", "GET")="GET" and @action="'.route('goleadores').'"]';
-        $selector = $formulario.'//select[@name="idEdicion" and @id="idEdicion"]';
+        $menu = '//header[@id="nav-principal"]//details[@data-ce-menu]';
+        $enlace = $menu.'//a[@href="'.route('goleadores', ['idEdicion' => $seleccionada->id]).'"]';
 
         expect($xpath->query($menu.'/summary[contains(., "'.$seleccionada->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('goleadores', ['idEdicion' => $primera->id]).'" and contains(., "'.$primera->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('goleadores', ['idEdicion' => $segunda->id]).'" and contains(., "'.$segunda->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('goleadores', ['idEdicion' => $seleccionada->id]).'" and @aria-current="page"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$seleccionada->id.'" and @selected]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$primera->id.'"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$segunda->id.'"]')->length)->toBe(1)
-            ->and($xpath->query('//main//label[@for="idEdicion"]')->length)->toBe(1)
-            ->and($xpath->query($formulario.'//button[not(@type) or @type="submit"] | '.$formulario.'//input[@type="submit"]')->length)->toBeGreaterThan(0);
+            ->and($xpath->query($menu.'//a[@href="'.route('goleadores', ['idEdicion' => $primera->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($menu.'//a[@href="'.route('goleadores', ['idEdicion' => $segunda->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($enlace.'[@aria-current="true"]')->length)->toBe(1)
+            ->and($xpath->query('//main//form//select[@name="idEdicion"]')->length)->toBe(0);
     }
 });

@@ -50,15 +50,17 @@ it('agrupa los campeones de las cuatro copas con categoría y escudo de la edici
     $xpath = xpathCampeones($respuesta->getContent());
 
     foreach ($copas as [$copa, $equipo, $categoria, $foto]) {
-        $articulos = $xpath->query('//main//article[h3[normalize-space()="'.$equipo.'"]]');
-        expect($articulos->length)->toBe(1);
-        $articulo = $articulos->item(0);
-        expect($articulo->textContent)->toContain($categoria)->toContain($copa)
-            ->and($xpath->query('.//img[contains(@src, "'.$foto.'") and @alt="'.$equipo.'"]', $articulo)->length)->toBe(1);
+        $seccion = $xpath->query('//main//section[.//h2[contains(., "'.$copa.'")]]')->item(0);
+        expect($seccion)->not->toBeNull();
+        $filas = $xpath->query('.//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ") and @data-ce-equipo="'.$equipo.'"]', $seccion);
+        expect($filas->length)->toBe(1);
+        $fila = $filas->item(0);
+        expect($fila->textContent)->toContain($categoria)
+            ->and($xpath->query('.//img[contains(@src, "'.$foto.'")]', $fila)->length)->toBe(1);
     }
 });
 
-it('conserva el selector GET y cambia los resultados al elegir otra edición', function () {
+it('conserva el menú de ediciones y cambia los resultados al elegir otra edición', function () {
     $primera = Edicion::create(['nombre' => 'Edición Prueba Primera']);
     $segunda = Edicion::create(['nombre' => 'Edición Prueba Segunda']);
     crearCampeonDiseno($primera, 'Copa de Oro', 'Club Sauce', 'Sub 10', 'sauce.png');
@@ -68,25 +70,25 @@ it('conserva el selector GET y cambia los resultados al elegir otra edición', f
         $respuesta = $this->get(route('campeones', ['idEdicion' => $edicion->id]))
             ->assertOk()->assertSee($visible)->assertDontSee($oculto);
         $xpath = xpathCampeones($respuesta->getContent());
-        $selector = '//form[translate(@method, "get", "GET")="GET" and @action="'.route('campeones').'"]//select[@name="idEdicion" and @id="idEdicion"]';
-        expect($xpath->query($selector)->length)->toBe(1)
-            ->and($xpath->query($selector.'[contains(@onchange, "submit")]')->length)->toBe(1)
-            ->and($xpath->query('//label[@for="idEdicion"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$edicion->id.'" and @selected]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$primera->id.'"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$segunda->id.'"]')->length)->toBe(1);
+        $menu = '//header[@id="nav-principal"]//details[@data-ce-menu]';
+        $enlace = $menu.'//a[@href="'.route('campeones', ['idEdicion' => $edicion->id]).'"]';
+
+        expect($xpath->query($menu.'/summary[contains(., "'.$edicion->nombre.'")]')->length)->toBe(1)
+            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $primera->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $segunda->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($enlace.'[@aria-current="true"]')->length)->toBe(1);
     }
 });
 
 it('muestra el estado vacío sin edición y para cada copa sin campeones', function () {
     $edicion = Edicion::create(['nombre' => 'Edición Prueba Vacía']);
+    $mensaje = 'Sin equipos registrados en esta copa.';
 
     foreach ([route('campeones'), route('campeones', ['idEdicion' => $edicion->id])] as $url) {
-        $respuesta = $this->get($url)->assertOk()
-            ->assertSee('No se registraron equipos en esta copa para la edición seleccionada.');
+        $respuesta = $this->get($url)->assertOk()->assertSee($mensaje);
         $xpath = xpathCampeones($respuesta->getContent());
-        expect($xpath->query('//main//article')->length)->toBe(0)
-            ->and(substr_count($respuesta->getContent(), 'No se registraron equipos en esta copa para la edición seleccionada.'))->toBe(4);
+        expect($xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ")]')->length)->toBe(0)
+            ->and(substr_count($respuesta->getContent(), $mensaje))->toBe(4);
     }
 });
 
@@ -98,34 +100,32 @@ it('presenta la jerarquía editorial con secciones semánticas en orden y oro de
 
     $respuesta = $this->get(route('campeones', ['idEdicion' => $edicion->id]))->assertOk();
     $xpath = xpathCampeones($respuesta->getContent());
-    $secciones = $xpath->query('//main//section[h2]');
+    $secciones = $xpath->query('//main//section[.//h2]');
 
     expect($xpath->query('//main//h1')->length)->toBe(1)
         ->and($secciones->length)->toBe(4);
-    foreach (['Oro', 'Plata', 'Bronce', 'Mita'] as $indice => $copa) {
+    foreach ([['Oro', 'copa-de-oro'], ['Plata', 'copa-de-plata'], ['Bronce', 'copa-de-bronce'], ['Mita', 'copa-mitai']] as $indice => [$copa, $slug]) {
         $seccion = $secciones->item($indice);
-        expect($xpath->query('./h2[contains(., "'.$copa.'")]', $seccion)->length)->toBe(1)
-            ->and($xpath->query('.//article//h3', $seccion)->length)->toBe(1);
+        expect($xpath->query('.//h2[contains(., "'.$copa.'") and @data-copa="'.$slug.'"]', $seccion)->length)->toBe(1)
+            ->and($xpath->query('.//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ")]', $seccion)->length)->toBe(1);
     }
-    expect($xpath->query('//main//*[contains(concat(" ", normalize-space(@class), " "), " campeones-oro ")]')->length)->toBeGreaterThan(0)
-        ->and($respuesta->getContent())->not->toContain('blur-3xl');
+    expect($respuesta->getContent())->not->toContain('blur-3xl');
 });
 
-it('ofrece un menú de ediciones estilizado y conserva el selector GET nativo', function () {
+it('ofrece un menú de ediciones estilizado con la edición activa marcada', function () {
     $primera = Edicion::create(['nombre' => 'Edición Menú Primera']);
     $segunda = Edicion::create(['nombre' => 'Edición Menú Segunda']);
 
     foreach ([$primera, $segunda] as $seleccionada) {
         $respuesta = $this->get(route('campeones', ['idEdicion' => $seleccionada->id]))->assertOk();
         $xpath = xpathCampeones($respuesta->getContent());
-        $menu = '//details[summary and @class]';
-        $selector = '//form[translate(@method, "get", "GET")="GET" and @action="'.route('campeones').'"]//select[@name="idEdicion" and @id="idEdicion"]';
+        $menu = '//header[@id="nav-principal"]//details[@data-ce-menu]';
+        $enlace = $menu.'//a[@href="'.route('campeones', ['idEdicion' => $seleccionada->id]).'"]';
 
         expect($xpath->query($menu.'/summary[contains(., "'.$seleccionada->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $primera->id]).'" and contains(., "'.$primera->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $segunda->id]).'" and contains(., "'.$segunda->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $seleccionada->id]).'" and @aria-current="page"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$seleccionada->id.'" and @selected]')->length)->toBe(1)
-            ->and($xpath->query('//label[@for="idEdicion"]')->length)->toBe(1);
+            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $primera->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($menu.'//a[@href="'.route('campeones', ['idEdicion' => $segunda->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($enlace.'[@aria-current="true"]')->length)->toBe(1)
+            ->and($xpath->query('//main//form//select[@name="idEdicion"]')->length)->toBe(0);
     }
 });

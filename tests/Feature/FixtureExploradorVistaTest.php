@@ -325,6 +325,8 @@ it('marca el chip de la fecha activa y enlaza las demas con idFecha', function (
 
     $respuesta->assertOk();
     $html = $respuesta->getContent();
+    preg_match('/<nav[^>]*aria-label="Cambiar fecha".*?<\/nav>/s', $html, $segmento);
+    $html = $segmento[0] ?? '';
     $chipPasada = anclaVistaConTexto($html, 'Fecha 1');
     $chipProxima = anclaVistaConTexto($html, 'Fecha 2');
     $chipLejana = anclaVistaConTexto($html, 'Fecha 3');
@@ -336,12 +338,13 @@ it('marca el chip de la fecha activa y enlaza las demas con idFecha', function (
         ->and($chipTodas)->not->toBeNull()
         ->and($chipPasada)->toContain('idFecha='.$pasada->id)
         ->and($chipPasada)->toContain('aria-current="page"')
+        ->and($chipProxima)->toContain('idFecha='.$proxima->id)
         ->and($chipProxima)->toContain('estado=finalizados')
-        ->and($chipProxima)->not->toContain('idFecha=')
         ->and($chipProxima)->not->toContain('aria-current')
         ->and($chipLejana)->toContain('idFecha='.$lejana->id)
         ->and($chipLejana)->not->toContain('aria-current')
-        ->and($chipTodas)->toContain('idFecha=todas');
+        ->and($chipTodas)->toContain('idFecha=todas')
+        ->and($chipTodas)->not->toContain('aria-current');
 });
 
 it('los chips de categoria reinician fecha estado y busqueda', function () {
@@ -390,16 +393,17 @@ it('expone el buscador de equipo con hidden inputs de contexto', function () {
     $respuesta = $this->get(route('fixture', [
         'idEdicion' => $contexto['edicion']->id,
         'idCategoria' => $contexto['categoria']->id,
+        'estado' => 'finalizados',
     ]));
 
     $respuesta->assertOk();
     $html = $respuesta->getContent();
 
-    expect($html)->toContain('<form method="GET"')
+    expect($html)->toContain('method="GET"')
         ->and($html)->toContain('type="search" name="equipo"')
         ->and($html)->toContain('name="idEdicion"')
         ->and($html)->toContain('name="idCategoria"')
-        ->and($html)->toContain('name="estado"');
+        ->and($html)->toContain('name="estado" value="finalizados"');
 });
 
 it('muestra un mensaje cuando la busqueda de equipo no tiene resultados', function () {
@@ -417,24 +421,4 @@ it('muestra un mensaje cuando la busqueda de equipo no tiene resultados', functi
     $respuesta->assertOk();
 
     expect($respuesta->getContent())->toContain('No se encontraron partidos');
-});
-
-it('normaliza anchors legacy de fecha sin emitir el hack de scroll', function () {
-    $contexto = fixtureVistaBase();
-    $fecha = fechaVista($contexto, 'Fecha 1');
-
-    partidoVista($contexto, $fecha, now()->addDay()->format('Y-m-d H:i:s'));
-
-    $respuesta = $this->get(route('fixture', [
-        'idEdicion' => $contexto['edicion']->id,
-        'idCategoria' => $contexto['categoria']->id,
-    ]));
-
-    $respuesta->assertOk()
-        ->assertDontSee("block: 'center'")
-        ->assertDontSee('dataset.jugado')
-        ->assertDontSee('pageshow');
-
-    expect($respuesta->getContent())->toContain('replaceState')
-        ->and($respuesta->getContent())->toContain('location.reload');
 });

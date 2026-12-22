@@ -60,6 +60,14 @@ function crearGoleadorUrlFiltros(array $contexto, int $dni, string $nombre, stri
     ]);
 }
 
+function xpathGoleadoresUrlFiltros(string $html): DOMXPath
+{
+    $documento = new DOMDocument;
+    @$documento->loadHTML('<?xml encoding="UTF-8">'.$html);
+
+    return new DOMXPath($documento);
+}
+
 it('responde 200 con query string directo sin sesion previa y muestra el goleador', function () {
     $contexto = crearContextoUrlFiltros();
 
@@ -74,25 +82,21 @@ it('responde 200 con query string directo sin sesion previa y muestra el goleado
         ->assertSee($contexto['edicion']->nombre);
 });
 
-it('los links de orden preservan el estado de la url', function () {
+it('el formulario de orden preserva la busqueda y la edicion', function () {
     $contexto = crearContextoUrlFiltros();
 
     crearGoleadorUrlFiltros($contexto, 300002, 'Bruno', 'Diaz', 9);
 
     $response = $this->get(route('tabla-goleadores', [
         'idEdicion' => $contexto['edicion']->id,
-    ]));
-
-    $response->assertOk()
-        ->assertSee('idEdicion='.$contexto['edicion']->id, false);
-
-    $conBusqueda = $this->get(route('tabla-goleadores', [
-        'idEdicion' => $contexto['edicion']->id,
         'search_value' => 'diaz',
     ]));
 
-    $conBusqueda->assertOk()
-        ->assertSee('search_value=diaz', false);
+    $response->assertOk()
+        ->assertSee('Diaz Bruno')
+        ->assertSee('name="search_value" value="diaz"', false)
+        ->assertSee('value="'.$contexto['edicion']->id.'"', false)
+        ->assertSee('name="sort"', false);
 });
 
 it('el request ajax con filtros en la query devuelve el parcial sin html completo', function () {
@@ -159,18 +163,10 @@ it('el estado vacio por busqueda menciona el termino escapado y ofrece limpiar s
     ]), ['X-Requested-With' => 'XMLHttpRequest']);
 
     $response->assertOk()
-        ->assertSee('data-estado-vacio="busqueda"', false)
+        ->assertSee('No encontramos goleadores para «&lt;b&gt;Zurdo&lt;/b&gt;».', false)
         ->assertSee('&lt;b&gt;Zurdo&lt;/b&gt;', false)
         ->assertDontSee('<b>Zurdo</b>', false)
-        ->assertSee('limpiar-busqueda-goleadores', false)
         ->assertSee('Limpiar búsqueda');
-
-    $contenido = $response->getContent();
-
-    expect($contenido)->toContain('idCategoria='.$contexto['categoria']->id)
-        ->and($contenido)->toContain('sort=goles')
-        ->and($contenido)->toContain('dir=desc')
-        ->and($contenido)->not->toContain('search_value=');
 });
 
 it('el estado vacio sin busqueda mantiene el mensaje generico sin accion de limpiar', function () {
@@ -182,13 +178,12 @@ it('el estado vacio sin busqueda mantiene el mensaje generico sin accion de limp
     ]), ['X-Requested-With' => 'XMLHttpRequest']);
 
     $response->assertOk()
-        ->assertSee('data-estado-vacio="filtros"', false)
-        ->assertSee('No existen registros para la combinación seleccionada.')
-        ->assertDontSee('data-estado-vacio="busqueda"', false)
+        ->assertSee('Todavía no hay goleadores cargados para esta selección.')
+        ->assertDontSee('No encontramos goleadores')
         ->assertDontSee('Limpiar búsqueda');
 });
 
-it('el ranking canonico en pagina 1 destaca el top tres y compacta desde el cuarto', function () {
+it('el ranking canonico en pagina 1 ordena por goles de mayor a menor con posiciones globales', function () {
     $contexto = crearContextoUrlFiltros();
 
     crearGoleadorUrlFiltros($contexto, 300021, 'Uno', 'Alvarez', 12);
@@ -202,21 +197,21 @@ it('el ranking canonico en pagina 1 destaca el top tres y compacta desde el cuar
     ]), ['X-Requested-With' => 'XMLHttpRequest']);
 
     $response->assertOk()
-        ->assertSee('data-zona="podio"', false)
-        ->assertSee('data-variante="podio" data-posicion="1"', false)
-        ->assertSee('data-variante="podio" data-posicion="2"', false)
-        ->assertSee('data-variante="podio" data-posicion="3"', false)
-        ->assertSee('data-destacado="principal"', false)
-        ->assertDontSee('data-variante="podio" data-posicion="4"', false)
-        ->assertSee('data-variante="compacta" data-posicion="4"', false)
-        ->assertSee('data-variante="compacta" data-posicion="5"', false)
-        ->assertSeeInOrder(['data-variante="podio" data-posicion="1"', 'Alvarez Uno'], false)
-        ->assertSeeInOrder(['data-variante="compacta" data-posicion="4"', 'Duarte Cuatro', 'Mitai Blanco'], false);
+        ->assertSee('<ol class="ce-lista" start="1">', false)
+        ->assertSeeInOrder(['Alvarez Uno', 'Bianchi Dos', 'Costa Tres', 'Duarte Cuatro', 'Echenique Cinco']);
 
-    expect(substr_count($response->getContent(), 'data-destacado="secundario"'))->toBe(2);
+    $xpath = xpathGoleadoresUrlFiltros($response->getContent());
+    $filas = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " ce-goleador ")]');
+    expect($filas->length)->toBe(5);
+
+    foreach ([1 => 'Alvarez Uno', 2 => 'Bianchi Dos', 3 => 'Costa Tres', 4 => 'Duarte Cuatro', 5 => 'Echenique Cinco'] as $posicion => $nombre) {
+        $fila = $filas->item($posicion - 1);
+        expect(trim($xpath->query('.//span[contains(concat(" ", normalize-space(@class), " "), " ce-orden ")]', $fila)->item(0)->textContent))->toBe((string) $posicion)
+            ->and(trim($xpath->query('.//strong', $fila)->item(0)->textContent))->toBe($nombre);
+    }
 });
 
-it('presenta el ranking protagonista con podio compartido y controles de orden', function () {
+it('presenta el ranking con controles de orden y busqueda', function () {
     $contexto = crearContextoUrlFiltros();
     crearGoleadorUrlFiltros($contexto, 300071, 'Uno', 'Alvarez', 12);
     crearGoleadorUrlFiltros($contexto, 300072, 'Dos', 'Bianchi', 9);
@@ -226,19 +221,21 @@ it('presenta el ranking protagonista con podio compartido y controles de orden',
     $response = $this->get(route('tabla-goleadores', ['idEdicion' => $contexto['edicion']->id]));
 
     $response->assertOk()
-        ->assertSee('Los primeros goleadores')
-        ->assertSee('El resto del ranking')
-        ->assertSee('id="orden-goleadores"', false)
-        ->assertSee('data-zona="podio"', false)
-        ->assertSee('data-variante="compacta" data-posicion="4"', false);
-    expect(substr_count($response->getContent(), 'data-variante="podio"'))->toBe(3);
+        ->assertSee('Goleadores')
+        ->assertSee('id="ce-goleadores-filtros"', false)
+        ->assertSee('name="search_value"', false)
+        ->assertSee('name="sort"', false)
+        ->assertSee('value="goles" selected', false);
+
+    $xpath = xpathGoleadoresUrlFiltros($response->getContent());
+    expect($xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " ce-goleador ")]')->length)->toBe(4);
 });
 
-it('un orden alternativo muestra todas las filas compactas sin podio', function () {
+it('un orden alternativo muestra todas las filas ordenadas por apellido', function () {
     $contexto = crearContextoUrlFiltros();
 
-    crearGoleadorUrlFiltros($contexto, 300031, 'Uno', 'Alvarez', 12);
-    crearGoleadorUrlFiltros($contexto, 300032, 'Dos', 'Bianchi', 9);
+    crearGoleadorUrlFiltros($contexto, 300031, 'Uno', 'Zubiri', 12);
+    crearGoleadorUrlFiltros($contexto, 300032, 'Dos', 'Alvarez', 9);
     crearGoleadorUrlFiltros($contexto, 300033, 'Tres', 'Costa', 7);
     crearGoleadorUrlFiltros($contexto, 300034, 'Cuatro', 'Duarte', 5);
 
@@ -249,13 +246,18 @@ it('un orden alternativo muestra todas las filas compactas sin podio', function 
     ]), ['X-Requested-With' => 'XMLHttpRequest']);
 
     $response->assertOk()
-        ->assertDontSee('data-zona="podio"', false)
-        ->assertDontSee('data-variante="podio"', false)
-        ->assertSee('data-variante="compacta" data-posicion="1"', false)
-        ->assertSee('data-variante="compacta" data-posicion="4"', false);
+        ->assertSeeInOrder(['Alvarez Dos', 'Costa Tres', 'Duarte Cuatro', 'Zubiri Uno'])
+        ->assertDontSee('data-zona="podio"', false);
+
+    $xpath = xpathGoleadoresUrlFiltros($response->getContent());
+    $filas = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " ce-goleador ")]');
+
+    expect($filas->length)->toBe(4)
+        ->and(trim($xpath->query('.//span[contains(concat(" ", normalize-space(@class), " "), " ce-orden ")]', $filas->item(0))->item(0)->textContent))->toBe('1')
+        ->and(trim($xpath->query('.//span[contains(concat(" ", normalize-space(@class), " "), " ce-orden ")]', $filas->item(3))->item(0)->textContent))->toBe('4');
 });
 
-it('la pagina dos del ranking canonico no muestra podio y conserva el offset global', function () {
+it('la pagina dos del ranking conserva el offset global', function () {
     $contexto = crearContextoUrlFiltros();
 
     for ($i = 1; $i <= 31; $i++) {
@@ -270,56 +272,60 @@ it('la pagina dos del ranking canonico no muestra podio y conserva el offset glo
     ]), ['X-Requested-With' => 'XMLHttpRequest']);
 
     $response->assertOk()
-        ->assertDontSee('data-zona="podio"', false)
-        ->assertDontSee('data-variante="podio"', false)
-        ->assertSee('data-variante="compacta" data-posicion="31"', false)
+        ->assertSee('<ol class="ce-lista" start="31">', false)
+        ->assertSee('Goleador Jugador31')
         ->assertSee('Página 2 de 2')
         ->assertSee('Anterior');
+
+    $xpath = xpathGoleadoresUrlFiltros($response->getContent());
+    $filas = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " ce-goleador ")]');
+    expect($filas->length)->toBe(1)
+        ->and(trim($xpath->query('.//span[contains(concat(" ", normalize-space(@class), " "), " ce-orden ")]', $filas->item(0))->item(0)->textContent))->toBe('31');
 });
 
-it('publica controles compactos sin duplicar los filtros originales', function () {
+it('publica los controles del listado sin duplicar los filtros', function () {
     $contexto = crearContextoUrlFiltros();
 
     $response = $this->get(route('tabla-goleadores', ['idEdicion' => $contexto['edicion']->id]));
 
     $response->assertOk()
-        ->assertSee('id="goleadores-compacto"', false)
-        ->assertSee('goleadores-compacto-inicial-movil', false)
-        ->assertSee('aria-controls="goleadores-panel-categoria"', false)
-        ->assertSee('aria-controls="goleadores-panel-orden"', false)
-        ->assertSee('aria-controls="goleadores-panel-buscar"', false);
+        ->assertSee('id="ce-goleadores-filtros"', false)
+        ->assertSee('id="ce-goleadores-resultados"', false)
+        ->assertSee('id="ce-goleadores-estado"', false);
 
-    foreach (['categoria-goleadores', 'orden-goleadores', 'buscador-goleadores'] as $id) {
-        expect(substr_count($response->getContent(), 'id="'.$id.'"'))->toBe(1);
-    }
+    expect(substr_count($response->getContent(), 'name="search_value"'))->toBe(1)
+        ->and(substr_count($response->getContent(), 'name="sort"'))->toBe(1);
 });
 
-it('usa la misma lupa que el fixture en el buscador compacto', function () {
+it('usa la misma lupa que el fixture en el buscador', function () {
     $contexto = crearContextoUrlFiltros();
 
-    $this->get(route('tabla-goleadores', ['idEdicion' => $contexto['edicion']->id]))
+    $goleadores = $this->get(route('tabla-goleadores', ['idEdicion' => $contexto['edicion']->id]))
         ->assertOk()
-        ->assertSee('<circle cx="7" cy="7" r="5"', false)
-        ->assertSee('<path d="M11 11l3.5 3.5"', false);
+        ->assertSee('<circle cx="10.5" cy="10.5" r="6.5"', false)
+        ->assertSee('<path d="m15.5 15.5 4.7 4.7"', false);
+
+    $this->get(route('fixture', ['idEdicion' => $contexto['edicion']->id]))
+        ->assertOk()
+        ->assertSee('<circle cx="10.5" cy="10.5" r="6.5"', false)
+        ->assertSee('<path d="m15.5 15.5 4.7 4.7"', false);
 });
 
-it('la pagina completa publica los estados de carga error y delegacion de limpiar', function () {
+it('la pagina completa publica los estados de carga y error del listado', function () {
     $contexto = crearContextoUrlFiltros();
 
     crearGoleadorUrlFiltros($contexto, 300041, 'Sole', 'Fontan', 2);
 
-    $response = $this->get(route('tabla-goleadores', [
+    $this->get(route('tabla-goleadores', [
         'idEdicion' => $contexto['edicion']->id,
-    ]));
-
-    $response->assertOk()
+    ]))->assertOk()
         ->assertSee('aria-busy="false"', false)
         ->assertSee('role="status"', false)
-        ->assertSee('aria-live="polite"', false)
-        ->assertSee('aria-atomic="true"', false)
-        ->assertSee('id="estado-carga-anuncio"', false)
-        ->assertSee('fixed inset-x-4 top-4 z-50', false)
-        ->assertSee('md:static', false)
-        ->assertSee('Reintentar', false)
-        ->assertSee('a.limpiar-busqueda-goleadores', false);
+        ->assertSee('id="ce-goleadores-estado"', false);
+
+    $js = file_get_contents(resource_path('js/publico/listados.js'));
+
+    expect($js)->toContain("resultados.setAttribute('aria-busy', 'true')")
+        ->toContain('No pudimos actualizar el listado')
+        ->toContain('estado.hidden = false');
 });

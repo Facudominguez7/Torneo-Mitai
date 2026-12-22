@@ -233,27 +233,20 @@ it('adapta los estilos compartidos de formularios a los tokens del panel', funct
     $css = file_get_contents(resource_path('css/app.css'));
     $config = file_get_contents(base_path('tailwind.config.js'));
     preg_match('/\.panel-form-input\s*,\s*\.panel-form-input-static\s*\{([^{}]*)\}/s', $css, $campos);
-    preg_match('/\.panel-form-submit\s*\{([^{}]*)\}/s', $css, $boton);
     preg_match('/\bpanel\s*:\s*\{([^{}]*)\}/s', $config, $panel);
     $estiloCampos = $campos[1] ?? '';
-    $estiloBoton = $boton[1] ?? '';
     $coloresPanel = $panel[1] ?? '';
 
     expect($estiloCampos)->toContain('bg-pa-campo-fondo')
         ->toContain('text-pa-tinta-suave')
         ->not->toContain('bg-white')
-        ->not->toContain('text-gray-500');
+        ->not->toContain('text-gray-500')
+        ->not->toContain('panel-form-submit');
 
     if (str_contains($estiloCampos, 'border-panel-border')) {
         expect($coloresPanel)->toMatch('/border\s*:\s*[\'"][^\'"]*--pa-/');
     } else {
         expect($estiloCampos)->toContain('border-pa-');
-    }
-
-    if (str_contains($estiloBoton, 'bg-panel-accent')) {
-        expect($coloresPanel)->toMatch('/accent\s*:\s*[\'"][^\'"]*--pa-/');
-    } else {
-        expect($estiloBoton)->toContain('bg-pa-');
     }
 });
 

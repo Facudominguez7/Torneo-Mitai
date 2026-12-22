@@ -1,8 +1,4 @@
 <x-guest-layout compacto>
-    <x-slot:sobre>Último paso</x-slot:sobre>
-    <x-slot:titular><span class="acceso-corto">Verificá tu correo.</span><span class="acceso-largo">Un código y ya estás en la cancha.</span></x-slot:titular>
-    <x-slot:bajada>Con el correo verificado recibís los resultados, los partidos programados y los anuncios del torneo.</x-slot:bajada>
-
     <div class="flex flex-col gap-1.5">
         <h1 class="text-[1.625rem] font-extrabold leading-tight sm:text-[2rem]">Verificá tu correo</h1>
         <p class="text-[0.9375rem] text-brand-navy-deep/75">

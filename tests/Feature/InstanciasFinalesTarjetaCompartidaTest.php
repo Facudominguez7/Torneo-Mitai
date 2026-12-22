@@ -1,19 +1,18 @@
 <?php
 
-// T2.D: layouts/instancias-finales.blade.php duplicaba a mano la tarjeta de
-// partido (~line 180) en vez de reusar x-tarjeta-partido. Este test prueba
-// que, tras deduplicarla via props adicionales del componente, el resultado
-// renderizado sigue mostrando el equipo, el marcador, "Finalizado" (a pesar
-// de que instancias_finales no tiene columna `jugado`), penales, resultado
-// global y el link de planilla publica con tipoPartido=instancia_final.
+// Finales: reutiliza la fila de partido compartida x-ce.partido para mostrar
+// equipos, marcador, penales, resultado global y el enlace de planilla pública
+// con tipoPartido=instancia_final.
 
 use App\Models\Categoria;
+use App\Models\Copa;
 use App\Models\Edicion;
 use App\Models\Equipo;
 use App\Models\Fase;
 use App\Models\InstanciaFinal;
+use Illuminate\Support\Facades\DB;
 
-it('renderiza una instancia final finalizada con marcador, penales y resultado global via x-tarjeta-partido', function () {
+it('renderiza una instancia final finalizada con marcador, penales y resultado global', function () {
     $edicion = Edicion::create(['nombre' => 'Edicion Instancias Compartidas']);
     $categoria = Categoria::create(['idEdicion' => $edicion->id, 'nombreCategoria' => 'Sub 16']);
     $fase = Fase::create(['nombre' => 'Final']);
@@ -46,29 +45,20 @@ it('renderiza una instancia final finalizada con marcador, penales y resultado g
     $instancia->resultadoGlobal = '4 - 3';
     $instancia->save();
 
-    $response = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]));
+    $respuesta = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]));
 
-    $response->assertOk();
+    $respuesta->assertOk()
+        ->assertSee('Mitai Rojo')
+        ->assertSee('Mitai Negro')
+        ->assertSee('2 - 2')
+        ->assertSee('Pen. 5 - 4')
+        ->assertSee('Global 4 - 3')
+        ->assertSee('id="partido-'.$instancia->id.'"', false);
 
-    // Equipos y marcador, sin necesidad de columna `jugado`.
-    $response->assertSee('Mitai Rojo');
-    $response->assertSee('Mitai Negro');
-    $response->assertSeeInOrder(['Mitai Rojo', '<strong>2</strong>', 'Mitai Negro', '<strong>2</strong>'], false);
-    $response->assertDontSee('Resultado: 2 - 2');
-    $response->assertSee('Finalizado');
-
-    // Penales y resultado global, propios de instancias finales.
-    $response->assertSee('Penales: 5 - 4');
-    $response->assertSee('Global: 4 - 3');
-    $response->assertSee('Ganador del partido: Mitai Rojo');
-    $response->assertSee('Sin copa');
-    $response->assertSee('Camino a la copa');
-
-    // Link de planilla publica con tipoPartido=instancia_final, no "partido"
-    // (el atributo x-on:click JSON-encodea la URL, por eso se verifican sus
-    // partes en vez del string exacto).
-    $response->assertSee('planillas-publicas\/instancia_final', false);
-    $response->assertSee($instancia->public_token, false);
+    // El enlace de planilla pública apunta a instancia_final, no a partido
+    // (el atributo x-on:click JSON-encodea la URL, por eso se verifican sus partes).
+    $respuesta->assertSee('planillas-publicas\/instancia_final', false)
+        ->assertSee($instancia->public_token, false);
 });
 
 it('muestra un estado vacío real y filtros utilizables sin javascript', function () {
@@ -76,9 +66,9 @@ it('muestra un estado vacío real y filtros utilizables sin javascript', functio
 
     $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]))
         ->assertOk()
-        ->assertSee('No hay partidos de finales para esta edición.')
+        ->assertSee('No hay partidos de finales para esta selección.')
         ->assertDontSee('Limpiar filtros')
-        ->assertSee('Aplicar filtros')
+        ->assertSee('Aplicar')
         ->assertSee('Edición sin finales')
         ->assertSee('type="hidden" name="idEdicion"', false)
         ->assertDontSee('<select name="idEdicion"', false);
@@ -86,18 +76,18 @@ it('muestra un estado vacío real y filtros utilizables sin javascript', functio
 
 it('ofrece limpiar únicamente cuando el resultado vacío tiene filtros activos', function () {
     $edicion = Edicion::create(['nombre' => 'Edición filtrada']);
-    $categoria = Categoria::create(['idEdicion' => $edicion->id, 'nombreCategoria' => 'Sub 16']);
+    $copa = Copa::create(['idEdicion' => $edicion->id, 'nombre' => 'Copa de Oro']);
 
-    $response = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id, 'categoria' => $categoria->id]))
+    $response = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id, 'copa' => $copa->id]))
         ->assertOk()
-        ->assertSee('No hay partidos de finales para los filtros seleccionados.')
+        ->assertSee('No hay partidos de finales para esta selección.')
         ->assertSee('Limpiar filtros');
 
     expect(html_entity_decode($response->getContent(), ENT_QUOTES))
         ->toContain(route('instancias-finales', ['idEdicion' => $edicion->id]));
 });
 
-it('indica un ganador individual únicamente cuando el resultado lo determina', function (?int $local, ?int $visitante, ?int $penalLocal, ?int $penalVisitante, ?string $ganador) {
+it('indica un perdedor individual únicamente cuando el resultado lo determina', function (?int $local, ?int $visitante, ?int $penalLocal, ?int $penalVisitante, ?string $ganador) {
     $edicion = Edicion::create(['nombre' => 'Edición ganadores']);
     $categoria = Categoria::create(['idEdicion' => $edicion->id, 'nombreCategoria' => 'Sub 16']);
     $fase = Fase::create(['nombre' => 'Final']);
@@ -110,11 +100,19 @@ it('indica un ganador individual únicamente cuando el resultado lo determina', 
         'penalesEquipoLocal' => $penalLocal, 'penalesEquipoVisitante' => $penalVisitante,
         'horario' => now()->subDay(), 'cancha' => '1',
     ]);
-    $response = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]))->assertOk();
+    $html = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]))->assertOk()->getContent();
+
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<?xml encoding="UTF-8">'.$html);
+    $xpath = new DOMXPath($dom);
+    $perdedores = $xpath->query('//li[contains(concat(" ", normalize-space(@class), " "), " partido-card ")]//span[contains(concat(" ", normalize-space(@class), " "), " ce-pierde ")]');
+
     if ($ganador === null) {
-        $response->assertDontSee('Ganador del partido:');
+        expect($perdedores->length)->toBe(0);
     } else {
-        $response->assertSee('Ganador del partido: '.$ganador);
+        $perdedor = $ganador === 'Mitai Rojo' ? 'Mitai Negro' : 'Mitai Rojo';
+        expect($perdedores->length)->toBe(1)
+            ->and($perdedores->item(0)->textContent)->toContain($perdedor);
     }
 })->with([
     'goles local' => [2, 1, null, null, 'Mitai Rojo'],
@@ -128,25 +126,33 @@ it('indica un ganador individual únicamente cuando el resultado lo determina', 
     'gol local ausente' => [null, 1, 5, 4, null],
 ]);
 
-it('ordena las etapas de cada categoría con las finales al final', function () {
+it('agrupa las finales en copas y el camino en etapas desplegables por categoría', function () {
     $edicion = Edicion::create(['nombre' => 'Edición etapas']);
     $categoria = Categoria::create(['idEdicion' => $edicion->id, 'nombreCategoria' => 'Sub 16']);
     $local = Equipo::create(['idCategoria' => $categoria->id, 'idEdicion' => $edicion->id, 'nombre' => 'Local', 'foto' => 'local.png']);
     $visitante = Equipo::create(['idCategoria' => $categoria->id, 'idEdicion' => $edicion->id, 'nombre' => 'Visitante', 'foto' => 'visita.png']);
-    foreach (['Final', 'Gran Final', 'Semifinal', 'Tumbada - Ida'] as $nombre) {
+    foreach (['Final' => 30, 'Gran Final' => 31, 'Semifinal' => 20, 'Tumbada - Ida' => 10] as $nombre => $secuencia) {
         $fase = Fase::create(['nombre' => $nombre]);
+        DB::table('fases')->where('id', $fase->id)->update(['secuencia' => $secuencia]);
         InstanciaFinal::create(['idCategoria' => $categoria->id, 'idEdicion' => $edicion->id, 'idFase' => $fase->id, 'idEquipoLocal' => $local->id, 'idEquipoVisitante' => $visitante->id, 'horario' => now(), 'cancha' => '1']);
     }
 
-    $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]))
+    $html = $this->get(route('instancias-finales', ['idEdicion' => $edicion->id]))
         ->assertOk()
-        ->assertSeeInOrder(['Rondas anteriores', 'Tumbada - Ida', 'Semifinales', 'Semifinal', 'Finales', 'Final'])
-        ->assertSeeInOrder(['data-etapa="final"', 'Gran Final'], false);
-});
+        ->assertSee('Sub 16')
+        ->assertSeeInOrder(['Tumbada - Ida', 'Semifinal'])
+        ->getContent();
 
-it('no deja el markup de tarjeta duplicado a mano en instancias-finales.blade.php', function () {
-    $contenido = file_get_contents(resource_path('views/layouts/instancias-finales.blade.php'));
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<?xml encoding="UTF-8">'.$html);
+    $xpath = new DOMXPath($dom);
+    $copas = $xpath->query('//section[contains(concat(" ", normalize-space(@class), " "), " ce-copa ")]');
+    $etapas = $xpath->query('//details[contains(concat(" ", normalize-space(@class), " "), " ce-fase ")]');
 
-    expect($contenido)->toContain('<x-tarjeta-partido')
-        ->and($contenido)->not->toContain('partido-card rounded-3xl border border-brand-gold/30 bg-gradient-to-br from-brand-navy via-brand-teal to-brand-navy');
+    expect($copas->length)->toBe(1)
+        ->and($copas->item(0)->textContent)->toContain('Final')
+        ->and($xpath->query('.//li[contains(concat(" ", normalize-space(@class), " "), " partido-card ")]', $copas->item(0))->length)->toBe(2)
+        ->and($etapas->length)->toBe(2)
+        ->and($etapas->item(0)->textContent)->toContain('Tumbada - Ida')
+        ->and($etapas->item(1)->textContent)->toContain('Semifinal');
 });

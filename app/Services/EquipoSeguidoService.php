@@ -31,7 +31,7 @@ class EquipoSeguidoService
      * categoría de la edición; sin ella se conserva el primer match por id
      * (retrocompatible).
      *
-     * Con detalle suma lo que muestra el inicio del tema color-del-equipo:
+     * Con detalle suma lo que muestra el inicio del sitio:
      * últimos partidos (finales incluidas), tabla y goleadores.
      */
     public function resolver(string $nombre, int $idEdicion, ?int $idCategoria = null, bool $conDetalle = false): array

@@ -49,23 +49,22 @@ it('muestra arqueros premiados con escudos y goles de sus equipos en orden desce
 
     $respuesta = $this->get(route('vallas', ['idEdicion' => $edicion->id]))->assertOk();
     $xpath = xpathVallasPremiadasDiseno($respuesta->getContent());
-    $articulos = $xpath->query('//main//article');
+    $filas = $xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ")]');
 
-    expect($articulos->length)->toBe(3)
-        ->and($articulos->item(0)->textContent)->toContain('Mateo Arco')->toContain('Sub 16')->toContain('Club Tala')
-        ->and($articulos->item(1)->textContent)->toContain('Alma Arco')->toContain('Sub 12')->toContain('Club Cedro')
-        ->and($articulos->item(2)->textContent)->toContain('Luz Arco')->toContain('Sub 10')->toContain('Club Sauce');
+    expect($filas->length)->toBe(3)
+        ->and($filas->item(0)->textContent)->toContain('Mateo Arco')->toContain('Sub 16')->toContain('Club Tala')
+        ->and($filas->item(1)->textContent)->toContain('Alma Arco')->toContain('Sub 12')->toContain('Club Cedro')
+        ->and($filas->item(2)->textContent)->toContain('Luz Arco')->toContain('Sub 10')->toContain('Club Sauce');
 
     foreach ([['Mateo Arco', 'Club Tala', 'tala-valla.png', 0], ['Alma Arco', 'Club Cedro', 'cedro-valla.png', 0], ['Luz Arco', 'Club Sauce', 'sauce-valla.png', 7]] as [$arquero, $equipo, $foto, $goles]) {
-        $articulo = $xpath->query('//main//article[.//h3[normalize-space()="'.$arquero.'"]]')->item(0);
-        expect($articulo)->not->toBeNull()
-            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/'.$foto).'" and @alt="'.$equipo.'"]', $articulo)->length)->toBe(1)
-            ->and(preg_replace('/\s+/u', ' ', $articulo->textContent))->toMatch('/\b'.$goles.'\s+goles recibidos\b/iu');
+        $fila = $xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ") and @data-ce-equipo="'.$equipo.'"]')->item(0);
+        expect($fila)->not->toBeNull()
+            ->and($xpath->query('.//strong[normalize-space()="'.$arquero.'"]', $fila)->length)->toBe(1)
+            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/chicos/'.$foto.'.webp').'"]', $fila)->length)->toBe(1)
+            ->and(preg_replace('/\s+/u', ' ', $fila->textContent))->toMatch('/\b'.$goles.'\s+goles recibidos\b/iu');
     }
 
-    expect($xpath->query('//main//*[contains(concat(" ", normalize-space(@class), " "), " premios-tablero ")]')->length)->toBeGreaterThan(0)
-        ->and($xpath->query('//main//article[contains(concat(" ", normalize-space(@class), " "), " premios-tarjeta ")]')->length)->toBe(3)
-        ->and($respuesta->getContent())->not->toContain('blur-3xl');
+    expect($respuesta->getContent())->not->toContain('blur-3xl');
 });
 
 it('filtra los arqueros premiados por edición y mantiene distinta la tabla de vallas', function () {
@@ -87,29 +86,24 @@ it('conserva el estado vacío sin edición y en una edición sin arqueros premia
 
     foreach ([route('vallas'), route('vallas', ['idEdicion' => $edicion->id])] as $url) {
         $respuesta = $this->get($url)->assertOk()->assertSee('Sin registros para la edición seleccionada.');
-        expect(xpathVallasPremiadasDiseno($respuesta->getContent())->query('//main//article')->length)->toBe(0);
+        expect(xpathVallasPremiadasDiseno($respuesta->getContent())->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ")]')->length)->toBe(0);
     }
 });
 
-it('ofrece menú de ediciones accesible y selector GET alternativo para vallas premiadas', function () {
+it('ofrece menú de ediciones accesible con la edición activa marcada para vallas premiadas', function () {
     $primera = Edicion::create(['nombre' => 'Edición Menú Vallas Primera']);
     $segunda = Edicion::create(['nombre' => 'Edición Menú Vallas Segunda']);
 
     foreach ([$primera, $segunda] as $seleccionada) {
         $respuesta = $this->get(route('vallas', ['idEdicion' => $seleccionada->id]))->assertOk();
         $xpath = xpathVallasPremiadasDiseno($respuesta->getContent());
-        $menu = '//main//details[contains(concat(" ", normalize-space(@class), " "), " premios-selector ")]';
-        $formulario = '//main//form[translate(@method, "get", "GET")="GET" and @action="'.route('vallas').'"]';
-        $selector = $formulario.'//select[@name="idEdicion" and @id="idEdicion"]';
+        $menu = '//header[@id="nav-principal"]//details[@data-ce-menu]';
+        $enlace = $menu.'//a[@href="'.route('vallas', ['idEdicion' => $seleccionada->id]).'"]';
 
         expect($xpath->query($menu.'/summary[contains(., "'.$seleccionada->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('vallas', ['idEdicion' => $primera->id]).'" and contains(., "'.$primera->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('vallas', ['idEdicion' => $segunda->id]).'" and contains(., "'.$segunda->nombre.'")]')->length)->toBe(1)
-            ->and($xpath->query($menu.'//a[@href="'.route('vallas', ['idEdicion' => $seleccionada->id]).'" and @aria-current="page"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$seleccionada->id.'" and @selected]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$primera->id.'"]')->length)->toBe(1)
-            ->and($xpath->query($selector.'/option[@value="'.$segunda->id.'"]')->length)->toBe(1)
-            ->and($xpath->query('//main//label[@for="idEdicion"]')->length)->toBe(1)
-            ->and($xpath->query($formulario.'//button[not(@type) or @type="submit"] | '.$formulario.'//input[@type="submit"]')->length)->toBeGreaterThan(0);
+            ->and($xpath->query($menu.'//a[@href="'.route('vallas', ['idEdicion' => $primera->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($menu.'//a[@href="'.route('vallas', ['idEdicion' => $segunda->id]).'"]')->length)->toBe(1)
+            ->and($xpath->query($enlace.'[@aria-current="true"]')->length)->toBe(1)
+            ->and($xpath->query('//main//form//select[@name="idEdicion"]')->length)->toBe(0);
     }
 });
