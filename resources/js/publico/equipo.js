@@ -21,7 +21,7 @@ const leer = (clave) => {
     }
 }
 
-export const rutaEscudo = (foto) => foto ? `/fotos/equipos/${encodeURIComponent(foto)}` : '/logo-mitai.webp'
+export const rutaEscudo = (foto) => foto ? `/fotos/equipos/chicos/${encodeURIComponent(foto)}.webp` : '/logo-mitai.webp'
 
 export function leerEquipo() {
     try {

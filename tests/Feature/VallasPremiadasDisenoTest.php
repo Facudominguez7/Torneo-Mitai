@@ -60,7 +60,7 @@ it('muestra arqueros premiados con escudos y goles de sus equipos en orden desce
         $fila = $xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ") and @data-ce-equipo="'.$equipo.'"]')->item(0);
         expect($fila)->not->toBeNull()
             ->and($xpath->query('.//strong[normalize-space()="'.$arquero.'"]', $fila)->length)->toBe(1)
-            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/'.$foto).'"]', $fila)->length)->toBe(1)
+            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/chicos/'.$foto.'.webp').'"]', $fila)->length)->toBe(1)
             ->and(preg_replace('/\s+/u', ' ', $fila->textContent))->toMatch('/\b'.$goles.'\s+goles recibidos\b/iu');
     }
 

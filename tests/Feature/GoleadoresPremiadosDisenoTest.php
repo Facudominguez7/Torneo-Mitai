@@ -49,7 +49,7 @@ it('muestra los premiados con sus datos y escudos en orden descendente de catego
         $fila = $xpath->query('//main//div[contains(concat(" ", normalize-space(@class), " "), " ce-premio ") and @data-ce-equipo="'.$equipo.'"]')->item(0);
         expect($fila)->not->toBeNull()
             ->and($xpath->query('.//strong[normalize-space()="'.$jugador.'"]', $fila)->length)->toBe(1)
-            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/'.$foto).'"]', $fila)->length)->toBe(1);
+            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/chicos/'.$foto.'.webp').'"]', $fila)->length)->toBe(1);
     }
 
     expect($respuesta->getContent())->not->toContain('blur-3xl');

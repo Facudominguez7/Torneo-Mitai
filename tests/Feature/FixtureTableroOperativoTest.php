@@ -25,8 +25,8 @@ it('presenta los partidos con fechas, escudos y datos reales del partido', funct
     $respuesta->assertOk()->assertSee('Partidos')
         ->assertSee('Leones')->assertSee('Tigres')
         ->assertSee('2 - 1')
-        ->assertSee('fotos/equipos/leones.png', false)
-        ->assertSee('fotos/equipos/tigres.png', false)
+        ->assertSee('fotos/equipos/chicos/leones.png.webp', false)
+        ->assertSee('fotos/equipos/chicos/tigres.png.webp', false)
         ->assertSee('id="partido-'.$partido->id.'"', false)
         ->assertSee('Ver planilla')
         ->assertSee('id="fecha-'.$fecha->id.'"', false);
@@ -78,8 +78,8 @@ it('renderiza el partido pendiente con equipos, escudos y datos de cancha', func
         ->assertSee('vs')
         ->assertSee('Pumas')->assertSee('Halcones')
         ->assertSee('C2')
-        ->assertSee('fotos/equipos/pumas.png', false)
-        ->assertSee('fotos/equipos/halcones.png', false)
+        ->assertSee('fotos/equipos/chicos/pumas.png.webp', false)
+        ->assertSee('fotos/equipos/chicos/halcones.png.webp', false)
         ->assertSee('Ver planilla');
 });
 

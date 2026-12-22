@@ -60,7 +60,7 @@ it('presenta las cuatro copas de subcampeones con sus categorías equipos y escu
         expect($filas->length)->toBe(1);
         $fila = $filas->item(0);
         expect($fila->textContent)->toContain($categoria)->toContain($equipo)
-            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/'.$foto).'"]', $fila)->length)->toBe(1);
+            ->and($xpath->query('.//img[@src="'.asset('fotos/equipos/chicos/'.$foto.'.webp').'"]', $fila)->length)->toBe(1);
     }
 
     expect($respuesta->getContent())->not->toContain('blur-3xl');
