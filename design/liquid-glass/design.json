@@ -1,0 +1,9 @@
+{
+  "title": "Liquid Glass para el sitio público",
+  "brief": "Adecuar el sitio público a Liquid Glass según la guía de Apple: el vidrio va solo en la navegación y los controles que flotan, y el contenido queda en superficies sólidas. Tres prototipos navegables y adaptables con datos reales de la 20° Edición (los nombres de jugadores son inventados), paletas y tipografías de la identidad de Mitai, tema claro y oscuro, y vidrio transparente o más opaco.",
+  "artboards": [
+    { "file": "01-portada-viva.html", "title": "Portada viva", "tradeoff": "Paleta Mitai y Barlow. El vidrio luce sobre la portada; en las páginas de datos queda discreto", "width": 390, "height": 844 },
+    { "file": "02-noche-de-estadio.html", "title": "Noche de estadio", "tradeoff": "Paleta Mita'í Cup y titulares condensados sobre foto. El vidrio más llamativo; carga una foto y exige cuidar el contraste", "width": 390, "height": 844 },
+    { "file": "03-color-del-equipo.html", "title": "Color del equipo", "tradeoff": "La más parecida a una app de iPhone. El fondo toma los colores del escudo elegido; la marca Mitai pesa menos", "width": 390, "height": 844 }
+  ]
+}
