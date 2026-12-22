@@ -9,7 +9,7 @@
         $busquedaServidor = filled($buscarDni ?? '');
 
         // Shared mobile-card label: each cell shows its column name above the value below md.
-        $etiquetaMovil = 'max-md:before:mb-0.5 max-md:before:block max-md:before:text-[11px] max-md:before:font-semibold max-md:before:uppercase max-md:before:tracking-wide max-md:before:text-pa-tinta-suave max-md:before:content-[attr(data-label)]';
+        $etiquetaMovil = 'max-md:before:mb-0.5 max-md:before:block max-md:before:text-[0.6875rem] max-md:before:font-semibold max-md:before:uppercase max-md:before:tracking-wide max-md:before:text-pa-tinta-suave max-md:before:content-[attr(data-label)]';
     @endphp
 
     <div class="mx-auto w-full max-w-5xl px-3 py-4 sm:px-4 sm:py-6">
@@ -371,8 +371,8 @@
         @endif
 
         <div id="modal-editar-jugador" role="dialog" aria-modal="true" aria-labelledby="modal-editar-titulo"
-            class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 p-4 backdrop-blur-sm">
-            <div class="w-full max-w-3xl rounded-2xl bg-pa-superficie shadow-2xl">
+            class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-sm">
+            <div class="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-pa-superficie shadow-2xl">
                 <div class="flex items-start justify-between border-b border-pa-linea px-5 py-4">
                     <div>
                         <h2 id="modal-editar-titulo" class="text-lg font-semibold text-pa-tinta">Editar jugador</h2>
@@ -443,8 +443,8 @@
 
         <div id="modal-baja-jugador" role="dialog" aria-modal="true" aria-labelledby="modal-baja-titulo"
             aria-describedby="modal-baja-descripcion"
-            class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 p-4 backdrop-blur-sm">
-            <div class="w-full max-w-md rounded-2xl bg-pa-superficie shadow-2xl">
+            class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-sm">
+            <div class="max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-pa-superficie shadow-2xl">
                 <form method="POST" id="formBajaJugador" class="flex flex-col gap-4 p-5">
                     @csrf
                     @method('PUT')

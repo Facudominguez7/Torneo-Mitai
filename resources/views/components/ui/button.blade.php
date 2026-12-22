@@ -70,6 +70,7 @@
         $resolvedShape,
         $resolvedSize,
         $resolvedVariant,
+        '[@media(pointer:coarse)]:min-h-11',
     ])->implode(' ');
 
     // A disabled <a> is not a real disabled control: removing href leaves a

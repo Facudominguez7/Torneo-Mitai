@@ -181,8 +181,8 @@
     }
 @endphp
 
-<div class="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b border-pa-linea px-4">
-    <a href="{{ route('admin', $parametrosEdicionActual) }}" class="flex min-w-0 items-center gap-3">
+<div class="flex min-h-[72px] shrink-0 items-center justify-between gap-3 border-b border-pa-linea px-4">
+    <a href="{{ route('admin', $parametrosEdicionActual) }}" class="flex min-w-0 items-center gap-3 [@media(pointer:coarse)]:min-h-11">
         <img src="{{ asset('fotos/Logo_Mitai_SinFondo.png') }}" alt="" class="h-10 w-10 shrink-0 rounded-full object-contain">
         <span class="min-w-0">
             <span class="block truncate text-sm font-bold text-pa-tinta">Torneos Mita'í</span>
@@ -205,11 +205,11 @@
                 x-data="{ open: $el.dataset.grupoAbierto === 'true' }">
                 <button type="button" @click="open = !open" :aria-expanded="open.toString()"
                     aria-controls="grupo-nav-{{ $grupoNav['id'] }}"
-                    class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-[11px] font-bold uppercase tracking-wider text-pa-tinta-suave hover:text-pa-tinta-media focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40">
+                    class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-pa-tinta-suave hover:text-pa-tinta-media focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40 [@media(pointer:coarse)]:min-h-11">
                     <span>{{ $grupoNav['label'] }}</span>
                     <span class="flex items-center gap-1.5">
                         <span x-show="!open" @if ($grupoNav['abierto']) x-cloak @endif
-                            class="rounded-full bg-pa-linea px-1.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-pa-tinta-cuerpo">
+                            class="rounded-full bg-pa-linea px-1.5 py-0.5 text-[0.6875rem] font-bold normal-case tracking-normal text-pa-tinta-cuerpo">
                             {{ count($grupoNav['items']) }}
                         </span>
                         <svg class="h-3 w-3 shrink-0 text-pa-tinta-suave transition-transform duration-150" :class="{ '-rotate-90': !open }"
@@ -224,7 +224,7 @@
                         <li>
                             <a href="{{ $item['route'] }}" @click="sidebarAbierto = false"
                                 @if ($item['activo']) aria-current="page" @endif
-                                class="flex h-9 items-center rounded-lg px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40 {{ $item['activo'] ? 'bg-pa-resaltado/10 font-semibold text-pa-resaltado' : 'text-pa-tinta-media hover:bg-pa-fila-hover' }}">
+                                class="flex min-h-9 items-center rounded-lg px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40 [@media(pointer:coarse)]:min-h-11 {{ $item['activo'] ? 'bg-pa-resaltado/10 font-semibold text-pa-resaltado' : 'text-pa-tinta-media hover:bg-pa-fila-hover' }}">
                                 {{ $item['label'] }}
                             </a>
                         </li>
@@ -246,12 +246,12 @@
         </span>
     </div>
     <div class="mt-3 flex items-center justify-between gap-2">
-        <a href="{{ route('home') }}" class="text-xs font-semibold text-pa-tinta-suave hover:text-pa-resaltado focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40">
+        <a href="{{ route('home') }}" class="text-xs font-semibold text-pa-tinta-suave hover:text-pa-resaltado focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40 [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:items-center">
             Inicio
         </a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="text-xs font-semibold text-pa-tinta-suave hover:text-pa-resaltado focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40">
+            <button type="submit" class="text-xs font-semibold text-pa-tinta-suave hover:text-pa-resaltado focus:outline-none focus-visible:ring-2 focus-visible:ring-pa-resaltado/40 [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:items-center">
                 Cerrar sesión
             </button>
         </form>
