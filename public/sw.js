@@ -37,8 +37,9 @@ const desdeCache = async (request) => {
 
     const response = await fetch(request);
     if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
+        const copia = response.clone();
+        // Sin lugar en el teléfono no se guarda, pero el archivo descargado sirve igual.
+        await caches.open(CACHE_NAME).then((cache) => cache.put(request, copia)).catch(() => { });
     }
     return response;
 };
