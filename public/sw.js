@@ -47,19 +47,26 @@ const desdeCache = async (request) => {
  * un formulario o salir del menú, porque pudo cambiar la sesión.
  */
 let tandaMenu = 0;
+let pausaMenu = 0;
+
+// Guardar y descartar van de a uno: una página de la sesión anterior no puede escribirse después del descarte.
+let colaMenu = Promise.resolve();
+const enCola = (tarea) => (colaMenu = colaMenu.then(tarea, tarea));
 
 const olvidarMenu = () => {
     tandaMenu++;
-    return caches.delete(MENU_CACHE);
+    return enCola(() => caches.delete(MENU_CACHE));
 };
 
 const menuVigente = async (url) => {
+    await colaMenu.catch(() => { });
     const guardada = await caches.match(url, { cacheName: MENU_CACHE });
     const vigente = guardada && Date.now() - Number(guardada.headers.get('x-guardada')) < MENU_VIGENCIA;
     return vigente ? guardada : null;
 };
 
 const adelantarMenu = async (urls) => {
+    if (Date.now() < pausaMenu) return;
     const tanda = tandaMenu;
     for (const url of urls) {
         const { origin, pathname } = new URL(url);
@@ -70,9 +77,12 @@ const adelantarMenu = async (urls) => {
         const headers = new Headers(response.headers);
         headers.set('x-guardada', String(Date.now()));
         const pagina = new Response(await response.blob(), { headers });
+        await enCola(async () => {
+            if (tanda !== tandaMenu) return;
+            const cache = await caches.open(MENU_CACHE);
+            await cache.put(url, pagina);
+        });
         if (tanda !== tandaMenu) return;
-        const cache = await caches.open(MENU_CACHE);
-        await cache.put(url, pagina);
     }
 };
 
@@ -87,6 +97,8 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
     if (event.request.method !== 'GET') {
+        // Mientras el envío está en curso la sesión todavía puede ser la anterior.
+        pausaMenu = Date.now() + 5000;
         event.waitUntil(olvidarMenu());
         return;
     }
