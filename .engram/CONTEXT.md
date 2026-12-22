@@ -4,6 +4,13 @@ Trabajá siempre en `feat/panel-admin-redesign`, tanto para implementar como par
 
 Resumen del rediseño al 2026-10-04; checkpoint de cobros actualizado al 2026-10-12; cobros desde la planilla e identidad visual al 2026-10-24; alta con fecha nueva y planilla al 2026-11-08. Este archivo viaja con Git; la memoria viva de Engram y la configuración global de cada agente son independientes.
 
+## Visitas simultáneas (rama `fix/resistir-visitas-simultaneas`, 2026-12-22)
+
+- Hostinger rechaza conexiones a MySQL cuando llegan varias juntas (`[2002] Operation not permitted`, con `DB_HOST=localhost`): desde 8 visitas a la vez, 1 de cada 6 pedidos daba 500. Pasaba también en noviembre.
+- `GuardarPaginaPublica` guarda 60 s las páginas públicas para quien no inició sesión; si la base falla muestra la última buena, hasta un día. El encabezado `X-Pagina` dice `guardada` o `vencida`. `PAGINAS_SEGUNDOS=0` lo apaga.
+- Necesita `SESSION_DRIVER=file` en producción: con la sesión en la base, cada visita se conecta igual. `CACHE_STORE=file` por el mismo motivo.
+- `ConectorMysqlConReintento` reintenta la conexión rechazada hasta 3 veces.
+
 ## Un solo diseño público (rama `refactor/diseno-unico`, 2026-12-22)
 
 - «Color del equipo» (Liquid Glass) es el único diseño del sitio público, para todas las ediciones. Se borraron el diseño base, el tema `mitai-cup-2027` y el mecanismo de temas por edición. La columna `ediciones.tema` queda sin uso; no se borró para no tocar datos.
