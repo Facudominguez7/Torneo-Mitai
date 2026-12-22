@@ -8,8 +8,7 @@ Sincronizado desde las fuentes del proyecto (read-only). Cada valor listado prov
 | --- | --- |
 | `resources/css/app.css` | Tokens `:root`, tema dual `--tm-*`, tokens `--pa-*`, patrones de componente y movimiento |
 | `resources/css/admin/admin.css` | Paleta heredada del panel (`:root`) |
-| `resources/css/temas/mitai-cup-2027.css` | Tokens y reglas del tema Mitai Cup |
-| `resources/css/temas/color-del-equipo.css` | Tokens y reglas del tema Color del equipo |
+| `resources/css/publico.css` | Tokens y reglas del sitio público |
 | `tailwind.config.js` | Familias tipográficas, escalas `oro`/`bronce`, colores semánticos, keyframes y animaciones |
 | `resources/views/head.blade.php` | Declaración de la fuente Barlow (pesos 400/500/600/700) |
 
@@ -20,12 +19,6 @@ Sincronizado desde las fuentes del proyecto (read-only). Cada valor listado prov
 | `font-sans` | `Barlow`, fallback `defaultTheme.fontFamily.sans` | Todo el sitio | `tailwind.config.js` (`theme.extend.fontFamily.sans`) |
 | `Barlow` | pesos `400`, `500`, `600`, `700` | Tipografía del proyecto | `resources/views/head.blade.php` |
 | `font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace` | `ui-monospace, 'SF Mono', Menlo, Consolas, monospace` | Datos vivos (horarios, marcadores, posiciones, goles, fechas) | `resources/css/app.css` |
-
-| Token tema Mitai Cup | Valor | Uso | Fuente |
-| --- | --- | --- | --- |
-| `--mc-display` | `"Liberation Sans Narrow", "Arial Narrow", "Roboto Condensed", "Archivo Narrow", "Helvetica Neue Condensed", system-ui, sans-serif` | Titulares de cartel | `resources/css/temas/mitai-cup-2027.css` |
-| `--mc-ui` | `"Barlow", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Interfaz del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `--mc-mono` | `ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace` | Rótulos y datos del tema | `resources/css/temas/mitai-cup-2027.css` |
 
 Nota para artboards: los mockups no cargan fuentes remotas; aproximan Barlow con la pila del sistema (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
 
@@ -57,12 +50,6 @@ Reglas propuestas (no extraídas de código; marcar como convención a acordar):
 - Mantener el logo cuadrado: nunca estirar, rotar ni teñir; el PNG transparente funciona sobre fondo oscuro y claro sin recolorar.
 - Tamaño mínimo en UI: `24px`; tamaño de navegación: `40px`.
 - En los artboards de `design/` se embebe una copia reducida a `128px` en base64 para mantenerlos autocontenidos.
-
-### Marca de agua del portal · convención aprobada
-
-El fondo con el logo es parte durable del sistema de diseño del portal público, incluida la página web de baja de suscripción. No se aplica al panel, login ni emails; se oculta al imprimir. Mantener legibles los textos y controles por encima de la marca.
-
-El componente `resources/views/components/marca-agua-portal.blade.php` usa `fotos/Logo_Mitai_SinFondo.png` como imagen decorativa (`aria-hidden` y `alt` vacío). Según `resources/css/app.css`, la imagen está fija y centrada en la ventana, sin desenfoque (`filter: none`), con ancho `min(760px, 95vw)` y altura automática. El contexto aislado y `z-index: -1` la sitúan detrás del contenido; `pointer-events: none` evita interferir con las interacciones. La opacidad `--tm-marca-agua` es `.17` en oscuro y `.08` en claro, siguiendo el tema del sistema o el override manual.
 
 ## Colores de marca (portal)
 
@@ -103,33 +90,25 @@ Sin atributo, claro es el valor base. `data-tema="claro"` fuerza claro y `data-t
 | `--tm-superficie-bg` | `rgba(14, 75, 94, .055)` | `rgba(0, 0, 0, .35)` | Fondo de superficie / `tema.superficie-bg` | `resources/css/app.css` |
 | `--tm-fila-bg` | `rgba(14, 75, 94, .05)` | `rgba(255, 255, 255, .06)` | Fondo de fila / `tema.fila-bg` | `resources/css/app.css` |
 | `--tm-fila-hover-bg` | `rgba(14, 75, 94, .09)` | `rgba(255, 255, 255, .12)` | Hover de fila | `resources/css/app.css` |
-| `--tm-campo-borde` | `rgba(255, 255, 255, .4)` | `rgba(18, 38, 63, .3)` | Borde de campo | `resources/css/app.css` |
 | `--tm-acento` | `42 109 129` | `155 211 226` | Acento / `tema.acento` | `resources/css/app.css` |
 | `--tm-panel-borde` | `8 47 59` | `255 204 51` | Borde del panel / `tema.panel-borde` | `resources/css/app.css` |
 | `--tm-panel-bg` | `#FFFFFF` | `rgba(255, 255, 255, .06)` | Superficie del panel | `resources/css/app.css` |
-| `--tm-panel-brillo` | `rgba(14, 75, 94, .03)` | `rgba(255, 255, 255, .10)` | Brillo del panel | `resources/css/app.css` |
 | `--tm-campo-fondo` | `8 47 59` | `255 255 255` | Fondo del campo / `tema.campo-fondo` | `resources/css/app.css` |
 | `--tm-campo-tinta` | `255 255 255` | `18 38 63` | Texto del campo / `tema.campo-tinta` | `resources/css/app.css` |
 | `--tm-velo` | `255 255 255` | `8 47 59` | Velo / `tema.velo` | `resources/css/app.css` |
-| `--tm-brillo` | `rgba(255, 191, 0, .28)` | `rgba(255, 255, 255, .16)` | Brillo interactivo | `resources/css/app.css` |
-| `--tm-marca-agua` | `.08` | `.17` | Opacidad de marca de agua | `resources/css/app.css` |
-| `--tm-sombra-panel` | `5px 5px 0 rgba(8, 47, 59, .1)` | `none` | Sombra de panel | `resources/css/app.css` |
-| `--tm-metal-borde` | `conic-gradient(from 0deg, #1f2d38, #c9d3dc, #3d4f5c, rgb(var(--brand-gold)), #e6ecf1, #2a3a46, #8a9aa8, #1f2d38)` | `conic-gradient(from 0deg, rgb(var(--brand-gold)), #2a6d81, #fff3c4, #5c7a89, rgb(var(--brand-gold)), #0e4b5e, #9bd3e2, rgb(var(--brand-gold)))` | Borde metálico | `resources/css/app.css` |
-| `--fx-destacado` | `#997300` | `#FFCC33` | Dorado de texto en fixture | `resources/css/app.css` (`.fixture-tablero`) |
 | `--perfil-error` | `180 35 24` | `252 165 165` | Error en perfil | `resources/css/app.css` (`.perfil`) |
 | `--suscripcion-error` | `180 35 24` | `252 165 165` | Error en suscripción | `resources/css/app.css` (`.suscripcion-avisos`) |
-| `--nav-capsula-ancho` | `min(60rem, calc(100% - 2rem))` | `min(60rem, calc(100% - 2rem))` | Ancho de la cápsula de navegación (móvil: `calc(100% - 1.5rem)`) | `resources/css/app.css` |
 | `--legal-mono` | `ui-monospace, 'SF Mono', Menlo, Consolas, monospace` | `ui-monospace, 'SF Mono', Menlo, Consolas, monospace` | Pila mono de legales | `resources/css/app.css` (`.legal`) |
 
 ## Guías de layout
 
-Fuente: `resources/css/app.css` (`:root` de guías, `.nav-fila`, `.nav-secciones` y bloque `pointer: coarse`). Aplica la guía de *layout* de Apple (https://developer.apple.com/design/human-interface-guidelines/layout) a la web.
+Fuente: `resources/css/app.css` (`:root` de guías y bloque `pointer: coarse`) y `resources/css/publico.css`. Aplica la guía de *layout* de Apple (https://developer.apple.com/design/human-interface-guidelines/layout) a la web.
 
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `--guia-margen` | `min(1rem, 5vw)`; `1.5rem` desde 640 px | Margen lateral de todas las páginas públicas |
 | `--guia-izq` / `--guia-der` | `max(var(--guia-margen), env(safe-area-inset-*))` | Margen que además libra la muesca o la isla |
-| `--guia-util` | `72rem`; `70.75rem` en el tema Mitai Cup | Ancho útil del contenido y de la barra |
+| `--guia-util` | `64rem` en el sitio público (`publico.css`); `72rem` de base | Ancho útil del contenido y de la barra |
 | `--guia-ancho` | `--guia-util` más los dos márgenes | `max-width` de los contenedores |
 | `--guia-pie` | `5rem` | Espacio al final del contenido |
 
@@ -138,7 +117,7 @@ Reglas:
 - Una página pública nueva usa estos tokens; no fija márgenes ni anchos propios.
 - Los tamaños de texto van en `rem` y nunca por debajo de `.6875rem` (11 px). El texto de las barras fijas puede tener un tope en `vw`.
 - Los fondos llegan al borde de la pantalla; el texto y los controles quedan dentro del área segura.
-- Con `max-height: 500px` (teléfono apaisado) la navegación pública usa una sola fila y el acceso pasa a dos columnas.
+- En teléfono apaisado (`max-height: 31.25em`) las pestañas usan una sola fila, con el ícono al lado del texto.
 - En pantallas táctiles los controles miden 44 px de alto (`2.75rem`). Con mouse se conserva la densidad compacta.
 - `tests/Feature/LayoutGuiaTest.php` y `tests/Feature/Panel/LayoutPanelTest.php` fijan estas reglas.
 
@@ -153,70 +132,9 @@ Valores restantes de las escalas (`tailwind.config.js`): `oro` 200 `#FFE699`, 40
 
 Uso histórico: campeones → oro; subcampeones → plata/gris; tercer puesto Mitai → bronce (convención de `resources/views/layouts/campeones.blade.php`).
 
-## Tema Mitai Cup (`resources/css/temas/mitai-cup-2027.css`)
+## Sitio público: Color del equipo (`resources/css/publico.css`)
 
-Fuente de todas las filas de esta sección: `resources/css/temas/mitai-cup-2027.css` (`:root, :root[data-tema="claro"]` y `:root[data-tema="oscuro"]`). El tema remapea los tokens vivos del sitio (`--tm-*` y `--brand-*`) mientras está cargado.
-
-| Token | Claro | Oscuro | Uso |
-| --- | --- | --- | --- |
-| `--turquesa` | `#00B4D8` | `#00B4D8` | Paleta del tema (acento en oscuro) |
-| `--oceano` | `#0A6FB8` | `#0A6FB8` | Acento principal en claro |
-| `--sol` | `#FFD60A` | `#FFD60A` | Amarillo de la paleta |
-| `--naranja` | `#FF7A1A` | `#FF7A1A` | Naranja de la paleta |
-| `--noche` | `#10192E` | `#10192E` | Azul noche de la paleta |
-| `--fondo` | `#FFFFFF` | `var(--noche)` | Fondo de página |
-| `--lienzo` | `#F7F9FB` | `#0C1526` | Fondo de lienzo |
-| `--superficie` | `#FFFFFF` | `rgba(255, 255, 255, .045)` | Superficies |
-| `--tinta` | `var(--noche)` | `#FFFFFF` | Texto principal |
-| `--tinta-2` | `rgba(16, 25, 46, .74)` | `rgba(255, 255, 255, .84)` | Texto secundario |
-| `--tinta-3` | `rgba(16, 25, 46, .7)` | `rgba(255, 255, 255, .86)` | Texto terciario |
-| `--linea` | `rgba(16, 25, 46, .12)` | `rgba(255, 255, 255, .14)` | Bordes sutiles |
-| `--linea-fuerte` | `rgba(16, 25, 46, .24)` | `rgba(255, 255, 255, .3)` | Bordes fuertes |
-| `--acento` | `var(--oceano)` | `var(--turquesa)` | Acento |
-| `--realce` | `rgba(16, 25, 46, .035)` | `rgba(255, 255, 255, .06)` | Realce de filas |
-| `--campo-fondo` | `#FFFFFF` | `#FFFFFF` | Fondo de campo |
-| `--campo-tinta` | `var(--noche)` | `var(--noche)` | Texto de campo |
-| `--cristal` | `linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .7))` | `linear-gradient(180deg, rgba(30, 42, 68, .9), rgba(16, 25, 46, .76))` | Superficie de vidrio (fallback CSS) |
-| `--cristal-borde` | `rgba(16, 25, 46, .14)` | `rgba(255, 255, 255, .24)` | Borde de vidrio |
-| `--cristal-luz` | `rgba(255, 255, 255, .95)` | `rgba(255, 255, 255, .34)` | Luz superior de vidrio |
-| `--cristal-sombra` | `0 20px 44px -28px rgba(16, 25, 46, .6)` | `0 22px 48px -28px #000` | Sombra de vidrio |
-| `--tab-fondo` | `rgba(255, 255, 255, .96)` | `rgba(16, 25, 46, .96)` | Fondo de tab bar |
-| `--resorte` | `cubic-bezier(.34, 1.56, .64, 1)` | `cubic-bezier(.34, 1.56, .64, 1)` | Curva de resorte |
-| `--resorte-suave` | `cubic-bezier(.22, 1, .36, 1)` | `cubic-bezier(.22, 1, .36, 1)` | Curva de resorte suave |
-| `--collage-opacidad` | `.22` | `.30` | Opacidad del collage |
-| `--tm-fondo` | `255 255 255` | `16 25 46` | Remapeo del token vivo |
-| `--tm-tinta` | `16 25 46` | `255 255 255` | Remapeo del token vivo |
-| `--tm-dim` | `16 25 46` | `255 255 255` | Remapeo del token vivo |
-| `--tm-linea` | `16 25 46` | `255 255 255` | Remapeo del token vivo |
-| `--tm-fila` | `10 111 184` | `0 180 216` | Remapeo del token vivo |
-| `--tm-superficie` | `16 25 46` | `255 255 255` | Remapeo del token vivo |
-| `--tm-superficie-bg` | `rgba(16, 25, 46, .035)` | `rgba(255, 255, 255, .045)` | Remapeo del token vivo |
-| `--tm-fila-bg` | `rgba(16, 25, 46, .035)` | `rgba(255, 255, 255, .06)` | Remapeo del token vivo |
-| `--tm-fila-hover-bg` | `rgba(16, 25, 46, .06)` | `rgba(255, 255, 255, .12)` | Remapeo del token vivo |
-| `--tm-campo-borde` | `rgba(16, 25, 46, .14)` | `rgba(255, 255, 255, .24)` | Remapeo del token vivo |
-| `--tm-acento` | `10 111 184` | `0 180 216` | Remapeo del token vivo |
-| `--tm-panel-borde` | `16 25 46` | `255 255 255` | Remapeo del token vivo |
-| `--tm-panel-bg` | `#FFFFFF` | `rgba(24, 36, 60, .86)` | Remapeo del token vivo |
-| `--tm-panel-brillo` | `rgba(16, 25, 46, .03)` | `rgba(255, 255, 255, .06)` | Remapeo del token vivo |
-| `--tm-campo-fondo` | `255 255 255` | `255 255 255` | Remapeo del token vivo |
-| `--tm-campo-tinta` | `16 25 46` | `16 25 46` | Remapeo del token vivo |
-| `--tm-metal-borde` | `conic-gradient(from 0deg, #1f2d38, #c9d3dc, #3d4f5c, #FFD60A, #e6ecf1, #2a3a46, #8a9aa8, #1f2d38)` | `conic-gradient(from 0deg, #FFD60A, #2a6d81, #fff3c4, #5c7a89, #FFD60A, #0e4b5e, #9bd3e2, #FFD60A)` | Remapeo del token vivo |
-| `--tm-velo` | `255 255 255` | `16 25 46` | Remapeo del token vivo |
-| `--tm-brillo` | `rgba(255, 214, 10, .28)` | `rgba(255, 255, 255, .16)` | Remapeo del token vivo |
-| `--tm-marca-agua` | `.22` | `.30` | Remapeo del token vivo |
-| `--tm-sombra-panel` | `0 20px 44px -28px rgba(16, 25, 46, .6)` | `none` | Remapeo del token vivo |
-| `--brand-navy` | `16 25 46` | `16 25 46` | Marca remapeada |
-| `--brand-teal` | `10 111 184` | `0 180 216` | Marca remapeada |
-| `--brand-gold` | `255 214 10` | `255 214 10` | Marca remapeada |
-| `--brand-navy-deep` | `16 25 46` | `16 25 46` | Marca remapeada |
-| `--brand-teal-light` | `10 111 184` | `0 180 216` | Marca remapeada |
-| `--vidrio-tinta` | `rgb(255, 214, 10)` (selector de edición) | `rgb(255, 214, 10)` | Tinte de vidrio por componente (fallbacks: `rgba(255, 255, 255, .66)` a `.9`, oscuro `rgba(16, 25, 46, .8–.88)`) |
-| `--rc-u` | `calc((100vh - 190px) / 860)` | `calc((100vh - 190px) / 860)` | Unidad de escala del collage |
-| `--vidrio-tono` (`data-vidrio-tono="light"` / `"dark"`) | n/a | n/a | Atributo que escribe el motor de vidrio para ajustar el contraste del texto |
-
-## Tema Color del equipo (`resources/css/temas/color-del-equipo.css`)
-
-Liquid Glass según Apple. Se elige por edición en el panel; las vistas están en `resources/views/temas/color-del-equipo/` y el comportamiento en `resources/js/temas/color-del-equipo/`.
+Liquid Glass según Apple. Es el único diseño del sitio público, para todas las ediciones. `publico.css` se carga después de `app.css` y nunca en `/Panel`; el comportamiento está en `resources/js/publico/`.
 
 | Token | Claro | Oscuro | Uso |
 | --- | --- | --- | --- |
@@ -236,7 +154,9 @@ Reglas:
 - `.ce-vidrio` va solo en lo que flota: barra, pestañas, botones de la portada, menús y hojas. El contenido usa `--ce-sup`. No se apila vidrio sobre vidrio.
 - El color sale del escudo: una miniatura de 24 px, desenfocada detrás de la portada (`#ce-fondo`). Sin equipo elegido se usan los celestes de la marca.
 - Navegación: pestañas flotantes que se achican al bajar; desde `56.25em` (900 px) pasan a barra lateral. Los cortes van en `em` para que el texto muy grande use el diseño móvil.
-- La refracción del borde (`--lente`) solo funciona en Chromium; en Safari y Firefox quedan el desenfoque y el filo de luz.
+- La refracción del borde (`--lente`) solo funciona en Chromium con mouse; en el teléfono, Safari y Firefox quedan el desenfoque y el filo de luz.
+- El desenfoque se calcula en cada cuadro: va solo en controles fijos, menús y hojas, no en lo que se desplaza.
+- Los escudos se piden en versión chica (`x-ce.escudo` y `rutaEscudo()`), nunca el original.
 - Con `prefers-reduced-transparency` o `prefers-contrast: more` los controles son opacos y con borde. Con `prefers-reduced-motion` no hay animaciones.
 
 ## Panel de administración
@@ -309,15 +229,9 @@ No hay una escala de espaciado personalizada en `tailwind.config.js`; se usa la 
 
 | Token / medida | Valor | Uso | Fuente |
 | --- | --- | --- | --- |
-| `gap` selector de edición | `6px` | Separación rótulo/control | `resources/css/app.css` (`.tm-selector-edicion`) |
-| `gap` barra de finales | `.75rem` | Filtros de finales | `resources/css/app.css` (`.finales-filtros form`) |
 | `gap` fixture | `.5rem` | Chips de fixture | `resources/css/app.css` |
 | `padding` fixture compacto | `1.125rem 1.25rem` | Tarjeta compacta | `resources/css/app.css` |
 | `--tg-ancho` / `--tg-alto` / `--tg-perilla` / `--tg-recorrido` | `58px` / `30px` / `24px` / `calc(var(--tg-ancho) - var(--tg-perilla) - 6px)` | Toggle de tema | `resources/css/app.css` |
-| Padding contenedor interior | `20px 24px 56px` | Páginas interiores del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `padding` cartel | `34px 56px 96px` | Home del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `padding` buscador home | `0 18px`, alto `60px` | Buscador del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `padding` banda interior | `30px 260px 32px 44px` | Cabecera de páginas interiores del tema | `resources/css/temas/mitai-cup-2027.css` |
 
 ## Radios
 
@@ -327,11 +241,7 @@ No hay una escala de espaciado personalizada en `tailwind.config.js`; se usa la 
 | `rounded-3xl` | `1.5rem` | Cards destacadas | `resources/views/welcome.blade.php` |
 | `rounded-full` | `9999px` | Pills/CTAs | `resources/views/welcome.blade.php` |
 | `rounded-md` | `.375rem` | Inputs/botones del panel (`@apply`) | `resources/css/app.css` |
-| `.tm-selector-disparador` | `999px` | Selector de edición | `resources/css/app.css` |
-| `.tm-selector-lista` | `14px` | Lista del selector | `resources/css/app.css` |
 | `.planilla-publica__hoja` | `1rem` (no definido; usa borde recto) | Hoja de planilla | `resources/css/app.css` |
-| `.card` tema | `22px` | Cartel de home y banda | `resources/css/temas/mitai-cup-2027.css` |
-| `.fila` (legales) | `8px` (foco) | Foco visible | `resources/css/temas/mitai-cup-2027.css` |
 
 ## Sombras
 
@@ -341,12 +251,6 @@ No hay una escala de espaciado personalizada en `tailwind.config.js`; se usa la 
 | `shadow` CTA hover | `0 32px 70px -28px rgba(16,185,129,0.5)` | `safelist` de `tailwind.config.js` | `tailwind.config.js` |
 | `--tm-sombra-panel` (claro) | `5px 5px 0 rgba(8, 47, 59, .1)` | Panel de home | `resources/css/app.css` |
 | `--tm-sombra-panel` (oscuro) | `none` | Panel de home | `resources/css/app.css` |
-| `.tm-selector-lista` | `0 24px 50px -18px rgba(8, 47, 59, .55)` | Lista del selector | `resources/css/app.css` |
-| `.nav-condensada .nav-capsula` | `0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -16px rgb(var(--brand-navy-deep) / .45)` | Navegación condensada | `resources/css/app.css` |
-| `--cristal-sombra` (claro) | `0 20px 44px -28px rgba(16, 25, 46, .6)` | Vidrio del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `--cristal-sombra` (oscuro) | `0 22px 48px -28px #000` | Vidrio del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `.cartel` | `0 30px 60px -40px rgba(16, 25, 46, .6), inset 0 0 0 1px rgba(255, 255, 255, .1)` | Cartel de home | `resources/css/temas/mitai-cup-2027.css` |
-| `.banda` | `0 26px 54px -40px rgba(16, 25, 46, .65), inset 0 0 0 1px rgba(255, 255, 255, .1)` | Banda interior | `resources/css/temas/mitai-cup-2027.css` |
 
 ## Movimiento
 
@@ -354,43 +258,12 @@ No hay una escala de espaciado personalizada en `tailwind.config.js`; se usa la 
 | --- | --- | --- | --- |
 | `metal-girar` | `4s linear infinite` | Borde metálico del login | `tailwind.config.js` |
 | `metal-brillo` | `4.5s ease-in-out infinite` | Brillo del login | `tailwind.config.js` |
-| `--resorte` | `cubic-bezier(.34, 1.56, .64, 1)` | Resortes del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `--resorte-suave` | `cubic-bezier(.22, 1, .36, 1)` | Resortes del tema | `resources/css/temas/mitai-cup-2027.css` |
 | `--tg-ancho` transición | `background .25s ease`, `transform .25s ease, box-shadow .25s ease` | Toggle de tema | `resources/css/app.css` |
-| `mc-aparecer` | `.6s var(--resorte-suave) both` (delays `.08s`, `.16s`, `.24s`, `.36s`) | Entrada de home del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `mc-brotar` | `.85s var(--resorte-suave) both`, delay `.3s` | Decoración del cartel | `resources/css/temas/mitai-cup-2027.css` |
-| `mc-desplegar` | `.34s var(--resorte) both` / `.32s var(--resorte) both` | Desplegables y sugerencias | `resources/css/temas/mitai-cup-2027.css` |
-| `tm-aparecer3d` | `.7s cubic-bezier(.22, .68, .3, 1) both` | Entrada 3D de home | `resources/css/app.css` |
-| `tm-baja3d` | `.4s cubic-bezier(.2, .7, .3, 1.1) both` | Cascada de sugerencias | `resources/css/app.css` |
-| `goleadores-entrada` | `.4s ease-out both` (delays `.06s`, `.12s`) | Filas y podio de goleadores | `resources/css/app.css` |
-| `posiciones-entrada` | `.42s ease-out both` (delays `.06s`, `.12s`, `.18s`) | Filas de posiciones | `resources/css/app.css` |
-| `acceso-bote` / `acceso-rueda` / `acceso-sacude` / `acceso-sube` / `acceso-trazo` | `.7s cubic-bezier(.3, .7, .4, 1)` / `1.3s .35s cubic-bezier(.2, .8, .2, 1) backwards` / `.4s .3s both` / `.55s cubic-bezier(.2, .8, .2, 1) backwards` / `1.6s cubic-bezier(.6, 0, .2, 1) forwards` | Acceso | `resources/css/app.css` |
-| `legal-entra` / `legal-sube` / `legal-trazo` | `.45s ease-out backwards` / `.6s cubic-bezier(.2, .7, .2, 1) backwards` / `1.4s ease-out backwards` | Legales | `resources/css/app.css` |
+| `acceso-bote` / `acceso-sacude` / `acceso-sube` | `.7s cubic-bezier(.3, .7, .4, 1)` / `.4s .3s both` / `.55s cubic-bezier(.2, .8, .2, 1) backwards` | Acceso | `resources/css/app.css` |
+| `legal-entra` / `legal-sube` | `.45s ease-out backwards` / `.6s cubic-bezier(.2, .7, .2, 1) backwards` | Legales | `resources/css/app.css` |
 | `perfil-bote` / `perfil-rueda` | `.5s ease` / `.8s cubic-bezier(.2, .7, .2, 1) backwards` | Perfil | `resources/css/app.css` |
-| `prefers-reduced-motion: reduce` | `animation: none !important; transition: none !important` en `.tm-home *` | Movimiento reducido del tema | `resources/css/temas/mitai-cup-2027.css` |
-| `prefers-reduced-motion: no-preference` | Condiciona entradas y transiciones de goleadores, posiciones, fixture y home | Movimiento opcional | `resources/css/app.css`, `resources/css/temas/mitai-cup-2027.css` |
 
 ## Componentes
-
-### Patrones implementados para home y fixture
-
-Fuente: `resources/css/app.css`. Selector de edición: `gap` `6px`, padding `10px 44px 10px 18px`, radio `999px`, foco de `3px`; lista con radio `14px` y sombra `0 24px 50px -18px rgba(8, 47, 59, .55)`. En fixture, chips con altura mínima `2.25rem`, gap `.5rem`, radio `999px`; tarjeta compacta con padding `1.125rem 1.25rem`, radio `1rem` y separación `.875rem`. El estado activo usa `brand-teal-light` sobre `brand-navy-deep`; el buscador usa `--tm-fila-bg`, `--tm-acento` y `--tm-tinta`. Datos de fixture usan `ui-monospace, 'SF Mono', Menlo, Consolas, monospace`. Son ejemplos reales de espaciado y forma, no una escala global personalizada.
-
-En el fixture, la barra compacta visible se fija debajo de la navegación con fondo `--tm-fondo`; sus botones tienen altura mínima `2.75rem`, separación `.5rem`, radio `999px` y foco `3px` con `--tm-acento`. Desde `640px` los botones de texto tienen ancho mínimo `10rem`; desde `1024px` el fixture usa columna de fechas `13.75rem`, separación `2rem` y dos columnas de partidos. En móvil (`max-width: 639px`), chips de `2.75rem` y buscador de `3rem`. La acción de planilla usa altura mínima `2rem`, radio `999px` y una variante no disponible con borde discontinuo. Fuente: `resources/css/app.css`.
-
-### Ranking público de goleadores
-
-Fuente: `resources/css/app.css`, selectores `.goleadores-*`. El fondo combina `--tm-fondo` con líneas de cancha `brand-teal` a baja opacidad. El podio usa `brand-navy-deep`, `brand-navy`, `brand-gold` y `brand-teal-light`, con borde redondeado de `1rem`; las cifras usan la pila monoespaciada del proyecto. Los filtros usan `--tm-fila-bg`, radio `1rem`, foco de `3px` y flecha con `--tm-acento`. En móvil hay barra compacta desde el inicio; en escritorio y tablet aparece al desplazar. Los botones compactos tienen altura mínima `2.75rem` y radio `999px`. Entrada y realce por mouse respetan movimiento reducido.
-
-### Goleadores premiados
-
-Fuente: `resources/css/app.css`, selectores `.premios-*`. Es un patrón implementado, no tokens nuevos ni una escala global. La sección tiene margen superior `2.625rem`; su título usa `clamp(1.375rem, 3vw, 1.625rem)` y borde `--tm-linea` al `.22`. El tablero dispone tres columnas con gap `1rem`. Las tarjetas alineadas a izquierda usan padding `1.375rem`, radio `1rem`, borde `--tm-linea` al `.22`, fondo `--tm-fila-bg` y tinta `--tm-tinta`. La categoría usa `--tm-acento`, `.75rem`/`700` y tracking `.08em`; el nombre usa `1.3125rem`/`700` y el detalle `.8125rem`.
-
-El escudo circular mide `4.5rem`, con padding `.25rem`, fondo blanco y borde `2px` de `--brand-teal-light`. El estado vacío conserva borde, radio y fondo de la tarjeta, con padding `1.5rem`. Hasta `700px`, el tablero pasa a una columna y cada tarjeta organiza el escudo a la izquierda y el texto a la derecha, con gap `1rem`. En dispositivos con hover y sin preferencia de movimiento reducido, la tarjeta se eleva `4px` y el borde pasa a `--tm-acento` mediante transición de `.2s`.
-
-### Tabla pública de posiciones
-
-Fuente: `resources/css/app.css`, selectores `.posiciones-*`. El tablero usa fondo `--tm-fondo` con cuadrícula de `brand-teal` al `8%` cada `44px`, texto `--tm-tinta`, encabezado `brand-navy`, bordes `--tm-linea` al `22%` y filas `--tm-fila-bg`. Los filtros tienen altura mínima `2.75rem`, radio `999px` y acento `brand-teal-light`; el tablero usa datos monoespaciados. Los escudos se muestran sobre fondo blanco circular, con `2px` de padding, para conservar contraste. En móvil (hasta `700px`) quedan visibles puesto, equipo, puntos, jugados y diferencia; el resto se conserva accesible. Las filas se animan solo si no se solicita movimiento reducido.
 
 ### Planilla pública compartida
 
@@ -403,38 +276,6 @@ Fuente: `resources/css/app.css`, reglas `.planilla-publica` (fixture y finales).
 | Contenido y equipos | Contenido con scroll vertical y padding `1.25rem 1.5rem 1.875rem`; equipos en dos columnas con gap `1.75rem`; rótulos y subtítulos `.75rem`/`700`, mayúsculas y tracking `.1em`. |
 | Datos y estados | Tabla con padding de celda `.5625rem .3125rem`, borde inferior `1px`, primera y última columna en `ui-monospace, 'SF Mono', Menlo, Consolas, monospace` y última alineada a derecha. Aviso y reporte usan `--tm-fila-bg` y borde izquierdo de acento `4px` y `3px`, respectivamente; estado con alto mínimo `12.5rem`. |
 | Móvil | Hasta `700px`, hoja alineada abajo, sin padding exterior y alto máximo `94dvh`; cabecera y contenido con padding `1rem`, equipos en una columna con gap `1.25rem` y metadatos en columna. |
-
-### Ranking público de vallas
-
-Fuente: `resources/css/app.css`, selectores `.vallas-*`. Usa los tokens semánticos de fondo, tinta, acento, borde y filas existentes; no añade colores. El contenido mide hasta `72rem`; filtros de altura mínima `2.75rem`, radio `999px` y foco `3px`. El podio usa tres columnas con gap `.875rem` y tarjetas de radio `1rem`; escudos de `2.5rem` sobre blanco. La tabla usa borde y radio `1rem`, datos monoespaciados y cabecera sobre `--tm-fila-bg`. Hasta `700px` el podio pasa a una columna y la categoría se presenta dentro de la celda del equipo. Las transiciones y desplazamientos de hover requieren `prefers-reduced-motion: no-preference`.
-
-### Historial público de campeones
-
-Fuente: `resources/css/app.css`, selectores `.campeones-*`. El contenido ocupa hasta `72rem`; la introducción separa título y selector con gap `1.5rem`. El selector usa alto mínimo `2.75rem`, radio `999px` y foco `3px`. Su menú tiene gap de flecha `1rem`, lista sólida con radio `14px` y opciones de alto mínimo `2.75rem` con gap `.75rem`.
-
-Las copas mantienen jerarquía propia: Oro usa tarjeta navy profundo, borde superior de `4px` y escudo de `6.25rem` con borde dorado; Plata usa tarjeta navy y borde blanco de `3px`; Bronce usa borde `#cd7f32` de `2px`; Mita'í usa superficie y tinta semánticas. Las tarjetas se distribuyen en tres columnas con gap `1rem`; escudos normales de `5.25rem`. Hasta `700px` se pasa a una columna con escudos de `4.5rem`. El hover solo se anima sin preferencia de movimiento reducido. Las copas son divisiones independientes, no posiciones dentro de una sola copa.
-
-### Barra pública, tab bar y legales
-
-Fuente: `resources/css/app.css` (`.nav-capsula`, `.nav-condensada`, `.toggle-tema`, `.tabbar-movil`) y `resources/css/temas/mitai-cup-2027.css`.
-
-| Elemento | Valores | Fuente |
-| --- | --- | --- |
-| `.nav-capsula` | fondo `rgb(var(--nav-fondo) / .94)`, borde `rgb(var(--nav-linea) / .14)`, radio `1rem` al condensarse, `backdrop-filter: blur(24px)` | `resources/css/app.css` |
-| `.nav-condensada .nav-capsula` | ancho máximo `--nav-capsula-ancho`, `transform: translateY(.75rem)` | `resources/css/app.css` |
-| `.nav-capsula` móvil (`max-width: 639px`) | fondo opaco `rgb(var(--nav-fondo))`, sin `backdrop-filter` | `resources/css/app.css` |
-| `.toggle-tema` | pista `58px×30px`, perilla `24px`, radio `9999px` | `resources/css/app.css` |
-| `.tabbar-movil a[aria-current="page"]` | claro `#8C6A00`, oscuro `#FFCC33` | `resources/css/temas/mitai-cup-2027.css` |
-| `.cartel` | gradiente `#10192E 2%, #0C2545 44%, #0A6FB8 100%`, radio `22px` | `resources/css/temas/mitai-cup-2027.css` |
-| `.banda` | gradiente `#10192E 2%, #0C2545 48%, #0A6FB8 100%`, radio `22px`, padding `30px 260px 32px 44px` | `resources/css/temas/mitai-cup-2027.css` |
-| `.cristal` | `backdrop-filter: blur(20px) saturate(1.8)`, borde `1px solid var(--cristal-borde)` | `resources/css/temas/mitai-cup-2027.css` |
-| Foco visible | `outline: 3px solid var(--turquesa); outline-offset: 2px; border-radius: 8px` | `resources/css/temas/mitai-cup-2027.css` |
-| `.tm-selector-disparador` tema | fondo dorado `linear-gradient(180deg, rgba(255, 228, 92, .97), rgba(255, 214, 10, .94) 55%, rgba(242, 184, 0, .96))`, tinta `var(--noche)` | `resources/css/temas/mitai-cup-2027.css` |
-| `.buscador` tema | alto `60px`, radio `14px`, fondo `linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(255, 255, 255, .86))` | `resources/css/temas/mitai-cup-2027.css` |
-
-## Desviación conocida (a sistematizar)
-
-La home actual (`resources/views/welcome.blade.php`) usa acentos directos de la paleta default de Tailwind — `yellow-300`, `emerald-400`, `sky-400`, `rose-500` — en lugar de los tokens de marca. El amarillo de CTA (`#FDE047`) se aproxima a `oro-300/400` de la escala del sistema. Nuevos diseños deben usar los tokens declarados (`brand-*`, `oro-*`, `bronce-*`, `--mc-*`, `--turquesa`, `--oceano`, `--sol`, `--naranja`, `--noche`) y no introducir colores fuera del sistema.
 
 ## Propuesta de lenguaje visual — dirección de arte (oct 2026)
 

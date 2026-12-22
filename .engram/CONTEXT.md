@@ -4,16 +4,17 @@ Trabajá siempre en `feat/panel-admin-redesign`, tanto para implementar como par
 
 Resumen del rediseño al 2026-10-04; checkpoint de cobros actualizado al 2026-10-12; cobros desde la planilla e identidad visual al 2026-10-24; alta con fecha nueva y planilla al 2026-11-08. Este archivo viaja con Git; la memoria viva de Engram y la configuración global de cada agente son independientes.
 
-## Tema «Color del equipo», Liquid Glass (rama `feat/tema-color-del-equipo`, sale de `feat/layout-hig`)
+## Un solo diseño público (rama `refactor/diseno-unico`, 2026-12-22)
 
-- Tema nuevo `color-del-equipo`, que se activa por edición desde el panel; no cambia el diseño base ni `mitai-cup-2027`. Se eligió entre tres prototipos (`design/liquid-glass/`). Reglas en `design/system.md`.
-- El inicio gira en torno al equipo elegido (`mitai_equipo_seguido`, la misma clave de siempre): escudo, posición, últimos partidos, tabla y goleadores. Los datos salen de `/equipo-seguido?detalle=1`; sin ese parámetro la respuesta no cambia.
-- El vidrio va solo en la navegación, los menús y las hojas. El menú de la persona suma «Vidrio más opaco» (`mitai_vidrio`).
-- La refracción solo existe en Chromium. Falta mirarlo en un iPhone real.
+- «Color del equipo» (Liquid Glass) es el único diseño del sitio público, para todas las ediciones. Se borraron el diseño base, el tema `mitai-cup-2027` y el mecanismo de temas por edición. La columna `ediciones.tema` queda sin uso; no se borró para no tocar datos.
+- `resources/css/publico.css` y `resources/js/publico.js` se cargan solo fuera de `/Panel`. `app.css` conserva panel, impresiones, acceso, legales y perfil. Reglas en `design/system.md`.
+- App instalada: `resources/js/publico/menu.js` pide por adelantado las secciones del menú y `public/sw.js` las guarda un minuto. Se descartan al enviar un formulario o salir del menú (cambio de sesión). En una prueba con red lenta, cambiar de sección bajó de 450 a 180 ms.
+- Escudos chicos: `/fotos/equipos/chicos/{foto}.webp` se crea al primer pedido (`EscudoChicoService`) y después lo sirve el servidor web. Si PHP no puede (GD sin WebP), redirige al original. El Docker local necesita `docker compose build app` para tener GD con JPEG y WebP.
+- Falta mirarlo en un iPhone real.
 
 ## Layout según la guía de Apple (rama `feat/layout-hig`, 2026-12-22)
 
-- Todo el sitio público usa guías comunes (`--guia-*` en `app.css`, documentadas en `design/system.md`): mismo margen, ancho útil y pie, y respeto del área segura. El tema Mita'í Cup solo redefine `--guia-util`.
+- Todo el sitio público usa guías comunes (`--guia-*` en `app.css`, documentadas en `design/system.md`): mismo margen, ancho útil y pie, y respeto del área segura.
 - En teléfono apaisado la barra pública pasa de 149 a 58 px en una sola fila y el acceso usa dos columnas. Con texto al 200% en 390 px no hay desborde. El texto va en `rem`, con mínimo de 11 px, y los controles táctiles miden 44 px (`pointer: coarse`).
 - Al medir con emulación móvil de Playwright, comparar contra `documentElement.clientWidth`: `innerWidth` crece con el desborde y lo oculta.
 - Se corrigió la fecha de registro del perfil, que mostraba la zona horaria.

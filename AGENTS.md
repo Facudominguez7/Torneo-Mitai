@@ -422,4 +422,4 @@ Fuente del concepto: https://www.operativaia.com/post/el-prompt-que-evita-que-tu
 - **Deuda detectada (2026-10-24):**
   - Resuelto: la tipografía es Barlow, cargada en `head.blade.php` (`tests/Feature/TipografiaTest.php`).
   - Resuelto: no quedan clases `indigo-*` en las vistas Blade (`tests/Feature/PaletaMarcaTest.php`). Las pantallas de importar equipos de otra edición pasaron a los componentes `x-ui.*`.
-  - Pendiente: hay resplandores `blur-3xl` decorativos en vistas públicas (`welcome`, `layouts/campeones`, `layouts/goleadores`, `layouts/vallas`, `layouts/fixture`).
+  - Resuelto: no quedan resplandores `blur-3xl` decorativos en las vistas públicas.
