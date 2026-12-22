@@ -742,7 +742,7 @@ class ControladorHome extends Controller
             ->join('equipos as e', 'tabla_goleadores.idEquipo', '=', 'e.id')
             ->join('categorias as cat', 'tabla_goleadores.idCategoria', '=', 'cat.id')
             ->join('jugadores as j', 'tabla_goleadores.dni_jugador', '=', 'j.dni')
-            ->select('tabla_goleadores.*', 'e.nombre as nombreEquipo', 'cat.nombreCategoria as nombreCategoria', 'e.id as idEquipo', DB::raw("CONCAT(j.apellido, ' ', j.nombre) as nombreJugador"))
+            ->select('tabla_goleadores.*', 'e.nombre as nombreEquipo', 'e.foto as fotoEquipo', 'cat.nombreCategoria as nombreCategoria', 'e.id as idEquipo', DB::raw("CONCAT(j.apellido, ' ', j.nombre) as nombreJugador"))
             ->where('tabla_goleadores.idEdicion', $idEdicion);
 
         if ($searchValue !== '') {

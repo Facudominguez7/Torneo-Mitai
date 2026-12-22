@@ -4,9 +4,13 @@ use App\Models\Categoria;
 use App\Models\Edicion;
 use App\Models\Equipo;
 use App\Models\EquipoEdicion;
+use App\Models\Fase;
 use App\Models\Fecha;
 use App\Models\Grupo;
+use App\Models\InstanciaFinal;
+use App\Models\Jugador;
 use App\Models\Partido;
+use App\Models\TablaGoleador;
 use App\Models\TablaPosicion;
 use App\Services\EquiposDeEdicionService;
 
@@ -416,4 +420,64 @@ it('responde 422 con un idCategoria inexistente', function () {
         'idEdicion' => $contexto['edicion']->id,
         'idCategoria' => 99999,
     ]))->assertStatus(422);
+});
+
+it('sin pedir detalle no agrega datos al payload', function () {
+    $contexto = seguirEquipoBase();
+    equipoSeguido($contexto, 'Sin Detalle');
+
+    $this->getJson(seguirEquipoUrl(['nombre' => 'Sin Detalle', 'idEdicion' => $contexto['edicion']->id]))
+        ->assertOk()
+        ->assertJsonMissingPath('detalle');
+});
+
+it('con detalle devuelve últimos partidos con finales, tabla con el equipo y goleadores de la categoría', function () {
+    $contexto = seguirEquipoBase();
+    $propio = equipoSeguido($contexto, 'Equipo Propio');
+    $rivales = collect(range(1, 5))->map(fn (int $n) => equipoSeguido($contexto, "Rival {$n}"));
+    $rivales->push($propio)->each(fn (Equipo $equipo, int $indice) => EquipoEdicion::create([
+        'idEquipo' => $equipo->id, 'idEdicion' => $contexto['edicion']->id, 'idCategoria' => $contexto['categoria']->id,
+    ]));
+    foreach ($rivales as $indice => $equipo) {
+        TablaPosicion::create([
+            'idGrupo' => $contexto['grupo']->id, 'idEquipo' => $equipo->id, 'idEdicion' => $contexto['edicion']->id,
+            'puntos' => 30 - $indice * 3, 'golesFavor' => 5, 'golesContra' => 5, 'diferenciaGoles' => 0,
+            'jugado' => 5, 'ganado' => 1, 'perdido' => 1, 'empatado' => 1,
+        ]);
+    }
+
+    $fecha = fechaSeguido($contexto, 'Fecha 1');
+    foreach (range(1, 5) as $dia) {
+        partidoSeguido($contexto, $fecha, $propio, $rivales[0], "2026-05-0{$dia} 15:00:00", 1, $dia, 0);
+    }
+    partidoSeguido($contexto, $fecha, $propio, $rivales[0], '2099-01-01 15:00:00');
+    InstanciaFinal::create([
+        'idEquipoLocal' => $rivales[1]->id, 'idEquipoVisitante' => $propio->id,
+        'idCategoria' => $contexto['categoria']->id, 'idEdicion' => $contexto['edicion']->id,
+        'idFase' => Fase::create(['nombre' => 'Final', 'secuencia' => 1])->id,
+        'horario' => '2026-07-12 20:00:00', 'cancha' => '2', 'golesEquipoLocal' => 1, 'golesEquipoVisitante' => 2,
+    ]);
+
+    Jugador::create(['dni' => 40111222, 'nombre' => 'Lucas', 'apellido' => 'Prueba', 'goles_totales' => 9, 'partidos_totales' => 6, 'tarjetas_rojas_totales' => 0]);
+    TablaGoleador::create([
+        'idEdicion' => $contexto['edicion']->id, 'idCategoria' => $contexto['categoria']->id,
+        'idEquipo' => $propio->id, 'dni_jugador' => 40111222, 'cantidadGoles' => 9,
+    ]);
+
+    $detalle = $this->getJson(seguirEquipoUrl([
+        'nombre' => 'Equipo Propio', 'idEdicion' => $contexto['edicion']->id, 'detalle' => 1,
+    ]))->assertOk()->json('detalle');
+
+    expect($detalle['ultimos'])->toHaveCount(5)
+        ->and($detalle['ultimos'][0])->toMatchArray([
+            'local' => 'Rival 2', 'visitante' => 'Equipo Propio', 'goles_local' => 1, 'goles_visitante' => 2,
+            'resultado' => 'G', 'dia' => '12/07', 'instancia' => 'Final',
+        ])
+        ->and($detalle['ultimos'][0]['planilla'])->toContain('/planillas-publicas/instancia_final/')
+        ->and($detalle['ultimos'][1]['goles_local'])->toBe(5)
+        ->and(array_column($detalle['tabla'], 'posicion'))->toBe([1, 2, 3, 6])
+        ->and($detalle['tabla'][3])->toMatchArray(['equipo' => 'Equipo Propio', 'propio' => true, 'puntos' => 15])
+        ->and($detalle['goleadores'])->toBe([
+            ['jugador' => 'Prueba Lucas', 'equipo' => 'Equipo Propio', 'foto' => 'equipo.png', 'goles' => 9],
+        ]);
 });

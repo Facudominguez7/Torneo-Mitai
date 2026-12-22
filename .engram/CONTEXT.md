@@ -4,6 +4,13 @@ Trabajá siempre en `feat/panel-admin-redesign`, tanto para implementar como par
 
 Resumen del rediseño al 2026-10-04; checkpoint de cobros actualizado al 2026-10-12; cobros desde la planilla e identidad visual al 2026-10-24; alta con fecha nueva y planilla al 2026-11-08. Este archivo viaja con Git; la memoria viva de Engram y la configuración global de cada agente son independientes.
 
+## Tema «Color del equipo», Liquid Glass (rama `feat/tema-color-del-equipo`, sale de `feat/layout-hig`)
+
+- Tema nuevo `color-del-equipo`, que se activa por edición desde el panel; no cambia el diseño base ni `mitai-cup-2027`. Se eligió entre tres prototipos (`design/liquid-glass/`). Reglas en `design/system.md`.
+- El inicio gira en torno al equipo elegido (`mitai_equipo_seguido`, la misma clave de siempre): escudo, posición, últimos partidos, tabla y goleadores. Los datos salen de `/equipo-seguido?detalle=1`; sin ese parámetro la respuesta no cambia.
+- El vidrio va solo en la navegación, los menús y las hojas. El menú de la persona suma «Vidrio más opaco» (`mitai_vidrio`).
+- La refracción solo existe en Chromium. Falta mirarlo en un iPhone real.
+
 ## Layout según la guía de Apple (rama `feat/layout-hig`, 2026-12-22)
 
 - Todo el sitio público usa guías comunes (`--guia-*` en `app.css`, documentadas en `design/system.md`): mismo margen, ancho útil y pie, y respeto del área segura. El tema Mita'í Cup solo redefine `--guia-util`.

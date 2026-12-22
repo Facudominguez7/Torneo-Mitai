@@ -9,6 +9,7 @@ Sincronizado desde las fuentes del proyecto (read-only). Cada valor listado prov
 | `resources/css/app.css` | Tokens `:root`, tema dual `--tm-*`, tokens `--pa-*`, patrones de componente y movimiento |
 | `resources/css/admin/admin.css` | Paleta heredada del panel (`:root`) |
 | `resources/css/temas/mitai-cup-2027.css` | Tokens y reglas del tema Mitai Cup |
+| `resources/css/temas/color-del-equipo.css` | Tokens y reglas del tema Color del equipo |
 | `tailwind.config.js` | Familias tipográficas, escalas `oro`/`bronce`, colores semánticos, keyframes y animaciones |
 | `resources/views/head.blade.php` | Declaración de la fuente Barlow (pesos 400/500/600/700) |
 
@@ -212,6 +213,31 @@ Fuente de todas las filas de esta sección: `resources/css/temas/mitai-cup-2027.
 | `--vidrio-tinta` | `rgb(255, 214, 10)` (selector de edición) | `rgb(255, 214, 10)` | Tinte de vidrio por componente (fallbacks: `rgba(255, 255, 255, .66)` a `.9`, oscuro `rgba(16, 25, 46, .8–.88)`) |
 | `--rc-u` | `calc((100vh - 190px) / 860)` | `calc((100vh - 190px) / 860)` | Unidad de escala del collage |
 | `--vidrio-tono` (`data-vidrio-tono="light"` / `"dark"`) | n/a | n/a | Atributo que escribe el motor de vidrio para ajustar el contraste del texto |
+
+## Tema Color del equipo (`resources/css/temas/color-del-equipo.css`)
+
+Liquid Glass según Apple. Se elige por edición en el panel; las vistas están en `resources/views/temas/color-del-equipo/` y el comportamiento en `resources/js/temas/color-del-equipo/`.
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--ce-lienzo` | `#F2F5F9` | `#0B1222` | Fondo de la página |
+| `--ce-sup` | `#FFFFFF` | `#19233A` | Listas, tablas y tarjetas (siempre opacas) |
+| `--ce-tinta` / `--ce-tinta2` | `#10192E` / `#5A6375` | `#FFFFFF` / `#B4BDCD` | Texto principal / secundario |
+| `--ce-enlace` | `#084A7E` | `#5CC8E8` | Enlaces |
+| `--ce-acento` | `#0A6FB8` | `#0A6FB8` | Acción principal, con texto blanco |
+| `--ce-propio` | `rgb(10 111 184 / .1)` | `rgb(0 180 216 / .17)` | Fila del equipo elegido |
+| `--ce-r` | `1.625rem` | `1.625rem` | Radio de las superficies |
+| `--vidrio-fondo` | `rgb(255 255 255 / .42)` | `rgb(30 42 68 / .42)` | Relleno del vidrio |
+| `--vidrio-opaco` | `rgb(255 255 255 / .84)` | `rgb(27 38 62 / .88)` | Menús y opción «Vidrio más opaco» |
+| `--vidrio-hoja` | `rgb(242 245 249 / .9)` | `rgb(11 18 34 / .9)` | Hojas (elegir equipo, planilla) |
+
+Reglas:
+
+- `.ce-vidrio` va solo en lo que flota: barra, pestañas, botones de la portada, menús y hojas. El contenido usa `--ce-sup`. No se apila vidrio sobre vidrio.
+- El color sale del escudo: una miniatura de 24 px, desenfocada detrás de la portada (`#ce-fondo`). Sin equipo elegido se usan los celestes de la marca.
+- Navegación: pestañas flotantes que se achican al bajar; desde `56.25em` (900 px) pasan a barra lateral. Los cortes van en `em` para que el texto muy grande use el diseño móvil.
+- La refracción del borde (`--lente`) solo funciona en Chromium; en Safari y Firefox quedan el desenfoque y el filo de luz.
+- Con `prefers-reduced-transparency` o `prefers-contrast: more` los controles son opacos y con borde. Con `prefers-reduced-motion` no hay animaciones.
 
 ## Panel de administración
 

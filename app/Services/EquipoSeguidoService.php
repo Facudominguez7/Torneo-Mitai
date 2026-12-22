@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\Equipo;
+use App\Models\InstanciaFinal;
 use App\Models\Partido;
+use App\Models\TablaGoleador;
 use App\Models\TablaPosicion;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -28,8 +30,11 @@ class EquipoSeguidoService
      * Enmienda #100: si llega idCategoria, la resolución se restringe a esa
      * categoría de la edición; sin ella se conserva el primer match por id
      * (retrocompatible).
+     *
+     * Con detalle suma lo que muestra el inicio del tema color-del-equipo:
+     * últimos partidos (finales incluidas), tabla y goleadores.
      */
-    public function resolver(string $nombre, int $idEdicion, ?int $idCategoria = null): array
+    public function resolver(string $nombre, int $idEdicion, ?int $idCategoria = null, bool $conDetalle = false): array
     {
         $participante = $this->resolverParticipante($nombre, $idEdicion, $idCategoria);
 
@@ -48,7 +53,9 @@ class EquipoSeguidoService
             $idGrupo = $equipo->grupos()->first()?->id;
         }
 
-        return [
+        $filas = $this->filasDelGrupo($idEdicion, $idGrupo);
+
+        $payload = [
             'disponible' => true,
             'equipo' => [
                 'nombre' => $equipo->nombre,
@@ -57,10 +64,20 @@ class EquipoSeguidoService
             ],
             'proximo' => $proximo !== null ? $this->armarProximo($proximo, $equipo, $rivales) : null,
             'ultimo' => $ultimo !== null ? $this->armarUltimo($ultimo, $equipo, $rivales) : null,
-            'posicion' => $this->armarPosicion($equipo, $idEdicion, $idGrupo),
+            'posicion' => $this->armarPosicion($equipo, $filas),
             'forma' => $this->armarForma($equipo, $idEdicion),
             'links' => $this->armarLinks($equipo, $idEdicion, $idCategoriaEdicion, $idGrupo),
         ];
+
+        if ($conDetalle) {
+            $payload['detalle'] = [
+                'ultimos' => $this->armarUltimos($equipo, $idEdicion),
+                'tabla' => $this->armarTabla($equipo, $filas),
+                'goleadores' => $this->armarGoleadores($idEdicion, $idCategoriaEdicion),
+            ];
+        }
+
+        return $payload;
     }
 
     /**
@@ -187,17 +204,19 @@ class EquipoSeguidoService
     }
 
     /**
-     * Ubicación del equipo dentro de su grupo usando el mismo criterio de
-     * orden de la tabla pública de posiciones (puntos, actividad, diferencia,
-     * goles a favor y nombre), para que ambos lugares coincidan siempre.
+     * Tabla del grupo con el mismo criterio de orden de la tabla pública de
+     * posiciones (puntos, actividad, diferencia, goles a favor y nombre), para
+     * que ambos lugares coincidan siempre.
+     *
+     * @return Collection<int, TablaPosicion>
      */
-    private function armarPosicion(Equipo $equipo, int $idEdicion, ?int $idGrupo): ?array
+    private function filasDelGrupo(int $idEdicion, ?int $idGrupo): Collection
     {
         if ($idGrupo === null) {
-            return null;
+            return collect();
         }
 
-        $filas = TablaPosicion::query()
+        return TablaPosicion::query()
             ->join('equipos', 'tabla_posiciones.idEquipo', '=', 'equipos.id')
             ->where('tabla_posiciones.idGrupo', $idGrupo)
             ->where(function ($query) use ($idEdicion) {
@@ -215,8 +234,12 @@ class EquipoSeguidoService
             ->orderBy('tabla_posiciones.diferenciaGoles', 'DESC')
             ->orderBy('tabla_posiciones.golesFavor', 'DESC')
             ->orderBy('equipos.nombre', 'ASC')
-            ->get('tabla_posiciones.*');
+            ->get(['tabla_posiciones.*', 'equipos.nombre as nombreEquipo', 'equipos.foto as fotoEquipo']);
+    }
 
+    /** Ubicación del equipo dentro de su grupo. */
+    private function armarPosicion(Equipo $equipo, Collection $filas): ?array
+    {
         $fila = $filas->firstWhere('idEquipo', $equipo->id);
         if ($fila === null) {
             return null;
@@ -260,6 +283,111 @@ class EquipoSeguidoService
                 };
             })
             ->values()
+            ->all();
+    }
+
+    /**
+     * Últimos cinco partidos jugados, del más reciente al más viejo, con las
+     * instancias finales incluidas.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function armarUltimos(Equipo $equipo, int $idEdicion): array
+    {
+        $jugados = fn (string $modelo, string $horario) => $modelo::query()
+            ->where('idEdicion', $idEdicion)
+            ->where(fn ($query) => $query
+                ->where('idEquipoLocal', $equipo->id)
+                ->orWhere('idEquipoVisitante', $equipo->id))
+            ->whereNotNull(['golesEquipoLocal', 'golesEquipoVisitante', $horario])
+            ->orderByDesc($horario)
+            ->limit(5)
+            ->with(['equipoLocal:id,nombre,foto', 'equipoVisitante:id,nombre,foto']);
+
+        $regulares = $jugados(Partido::class, 'horario_datetime')->where('jugado', 1)->with('fecha')->get()
+            ->map(fn (Partido $partido) => [$partido, $partido->horario_datetime, 'partido', $partido->fecha?->nombre]);
+        $finales = $jugados(InstanciaFinal::class, 'horario')->with(['fase', 'copa'])->get()
+            ->map(fn (InstanciaFinal $final) => [$final, $final->horario, 'instancia_final', $final->copa?->nombre ?? $final->fase?->nombre]);
+
+        return $regulares->concat($finales)
+            ->sortByDesc(fn (array $fila) => Carbon::parse($fila[1])->timestamp)
+            ->take(5)
+            ->map(fn (array $fila) => $this->armarResultado($equipo, ...$fila))
+            ->values()
+            ->all();
+    }
+
+    /** @return array<string, mixed> */
+    private function armarResultado(Equipo $equipo, Partido|InstanciaFinal $partido, mixed $horario, string $tipo, ?string $instancia): array
+    {
+        $signo = $partido->golesEquipoLocal <=> $partido->golesEquipoVisitante;
+        $conPenales = $signo === 0 && isset($partido->penalesEquipoLocal, $partido->penalesEquipoVisitante);
+        if ($conPenales) {
+            $signo = $partido->penalesEquipoLocal <=> $partido->penalesEquipoVisitante;
+        }
+        if ((int) $partido->idEquipoLocal !== $equipo->id) {
+            $signo = -$signo;
+        }
+
+        return [
+            'local' => $partido->equipoLocal?->nombre,
+            'foto_local' => $partido->equipoLocal?->foto,
+            'visitante' => $partido->equipoVisitante?->nombre,
+            'foto_visitante' => $partido->equipoVisitante?->foto,
+            'goles_local' => (int) $partido->golesEquipoLocal,
+            'goles_visitante' => (int) $partido->golesEquipoVisitante,
+            'penales' => $conPenales ? $partido->penalesEquipoLocal.' - '.$partido->penalesEquipoVisitante : null,
+            'resultado' => ['P', 'E', 'G'][$signo + 1],
+            'dia' => Carbon::parse($horario)->format('d/m'),
+            'instancia' => $instancia,
+            'planilla' => filled($partido->public_token)
+                ? route('planillas-publicas.show', ['tipoPartido' => $tipo, 'publicToken' => $partido->public_token])
+                : null,
+        ];
+    }
+
+    /**
+     * Primeros cuatro puestos; si el equipo está más abajo ocupa el último lugar.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function armarTabla(Equipo $equipo, Collection $filas): array
+    {
+        $puestos = $filas->values()->map(fn (TablaPosicion $fila, int $indice) => [
+            'posicion' => $indice + 1,
+            'equipo' => $fila->nombreEquipo,
+            'foto' => $fila->fotoEquipo,
+            'puntos' => (int) $fila->puntos,
+            'jugados' => (int) $fila->jugado,
+            'diferencia' => (int) $fila->diferenciaGoles,
+            'propio' => (int) $fila->idEquipo === (int) $equipo->id,
+        ]);
+        $primeros = $puestos->take(4);
+        $propio = $puestos->firstWhere('propio', true);
+
+        return $propio === null || $propio['posicion'] <= 4
+            ? $primeros->all()
+            : $primeros->take(3)->push($propio)->all();
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function armarGoleadores(int $idEdicion, ?int $idCategoria): array
+    {
+        return TablaGoleador::query()
+            ->join('equipos', 'tabla_goleadores.idEquipo', '=', 'equipos.id')
+            ->join('jugadores', 'tabla_goleadores.dni_jugador', '=', 'jugadores.dni')
+            ->where('tabla_goleadores.idEdicion', $idEdicion)
+            ->when($idCategoria !== null, fn ($query) => $query->where('tabla_goleadores.idCategoria', $idCategoria))
+            ->orderByDesc('tabla_goleadores.cantidadGoles')
+            ->orderBy('jugadores.apellido')
+            ->limit(3)
+            ->get(['jugadores.apellido', 'jugadores.nombre', 'equipos.nombre as nombreEquipo', 'equipos.foto', 'tabla_goleadores.cantidadGoles'])
+            ->map(fn (TablaGoleador $fila) => [
+                'jugador' => $fila->apellido.' '.$fila->nombre,
+                'equipo' => $fila->nombreEquipo,
+                'foto' => $fila->foto,
+                'goles' => (int) $fila->cantidadGoles,
+            ])
             ->all();
     }
 
