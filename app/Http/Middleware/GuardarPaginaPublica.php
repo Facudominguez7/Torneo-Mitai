@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Sleep;
 use Symfony\Component\HttpFoundation\Response as RespuestaBase;
 
 /**
@@ -19,6 +20,9 @@ class GuardarPaginaPublica
 {
     /** Después del minuto la copia queda como respaldo por si la base no responde. */
     private const RESPALDO_SEGUNDOS = 86400;
+
+    /** Páginas distintas que se suman por hora: evita que alguien llene el disco inventando parámetros. */
+    private const NUEVAS_POR_HORA = 500;
 
     private const MARCA_TOKEN = '%%token-del-visitante%%';
 
@@ -44,6 +48,15 @@ class GuardarPaginaPublica
         $esMiTurno = $turno->get();
         if (! $esMiTurno && $guardada !== null) {
             return $this->mostrar($request, $guardada, 'vencida');
+        }
+
+        // Todavía no hay nada guardado y otra visita la está armando: conviene esperarla antes que competir por la base.
+        for ($espera = 0; ! $esMiTurno && $espera < 15; $espera++) {
+            Sleep::for(100)->milliseconds();
+            $guardada = $paginas->get($clave);
+            if ($guardada !== null) {
+                return $this->mostrar($request, $guardada, 'guardada');
+            }
         }
 
         try {
@@ -100,11 +113,23 @@ class GuardarPaginaPublica
             return;
         }
 
+        if (! $paginas->has($clave) && ! $this->hayLugar($paginas)) {
+            return;
+        }
+
         $paginas->put($clave, [
             'html' => str_replace($request->session()->token(), self::MARCA_TOKEN, (string) $respuesta->getContent()),
             'tipo' => $respuesta->headers->get('Content-Type', 'text/html; charset=UTF-8'),
             'hora' => now()->getTimestamp(),
         ], self::RESPALDO_SEGUNDOS);
+    }
+
+    private function hayLugar(Repository $paginas): bool
+    {
+        $contador = 'nuevas:'.now()->format('YmdH');
+        $paginas->add($contador, 0, 3600);
+
+        return $paginas->increment($contador) <= self::NUEVAS_POR_HORA;
     }
 
     /** @param array{html: string, tipo: string, hora: int} $guardada */

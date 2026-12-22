@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Sleep;
 
 beforeEach(function () {
     config(['cache.stores.paginas.driver' => 'array', 'cache.paginas_segundos' => 60]);
@@ -118,6 +119,29 @@ it('no guarda páginas con avisos, búsquedas libres ni parámetros desconocidos
         $this->get($url);
         $this->get($url)->assertHeaderMissing('X-Pagina');
     }
+});
+
+it('limita cuántas páginas distintas se suman por hora, sin dejar de atender', function () {
+    Cache::store('paginas')->put('nuevas:'.now()->format('YmdH'), 500, 3600);
+    $url = route('home', ['idEdicion' => $this->edicion->id]);
+
+    $this->get($url)->assertOk();
+    $this->get($url)->assertOk()->assertHeaderMissing('X-Pagina');
+
+    $this->travel(1)->hours();
+    $this->get($url);
+    $this->get($url)->assertHeader('X-Pagina', 'guardada');
+});
+
+it('sin nada guardado espera a la visita que está armando la página', function () {
+    $url = route('home', ['idEdicion' => $this->edicion->id]);
+    $clave = GuardarPaginaPublica::clave(Request::create($url));
+    Cache::store('paginas')->lock($clave.':armando', 30)->get();
+    Sleep::fake();
+    Sleep::whenFakingSleep(fn () => Cache::store('paginas')->put($clave, ['html' => 'armada por otra visita', 'tipo' => 'text/html', 'hora' => now()->getTimestamp()], 60));
+
+    $this->get($url)->assertOk()->assertSee('armada por otra visita');
+    Sleep::assertSleptTimes(1);
 });
 
 it('se puede apagar por configuración', function () {
