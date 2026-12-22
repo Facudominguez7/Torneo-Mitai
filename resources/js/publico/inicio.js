@@ -2,6 +2,8 @@
 import { guardarEquipo, leerEquipo, pedirEquipo, pintarColor, rutaEscudo } from './equipo'
 import { normalizar, ponerCategoria } from './listados'
 
+const CLAVE_DETALLE = 'mitai_equipo_detalle'
+
 function nodo(etiqueta, atributos = {}, ...hijos) {
     const elemento = document.createElement(etiqueta)
     for (const [clave, valor] of Object.entries(atributos)) {
@@ -113,19 +115,24 @@ export function iniciarInicio() {
             return ficha(equipo, conocido?.foto, ['No pudimos cargar sus datos. Revisá tu conexión.'], [boton('Reintentar', cargar, 'ce-destacado'), cambiar()])
         }
         if (!mismo(equipo, leerEquipo())) return
-        if (!datos.disponible) return ficha(equipo, conocido?.foto, ['No participa en esta edición.'], [cambiar()])
+        if (!datos.disponible) {
+            recordar(equipo, null)
+            detalle.replaceChildren()
+            return ficha(equipo, conocido?.foto, ['No participa en esta edición.'], [cambiar()])
+        }
 
         if (JSON.stringify(datos) === JSON.stringify(guardado)) return
         recordar(equipo, datos)
         mostrar(equipo, datos)
     }
 
-    /** Última respuesta del equipo en esta visita: se muestra mientras llega la nueva. */
+    /** Última respuesta del equipo elegido: al abrir la app se muestra enseguida, mientras llega la nueva. */
     function recordar(equipo, datos) {
-        const clave = `mitai_equipo_detalle:${edicion}:${equipo.idCategoria ?? ''}:${equipo.nombre}`
+        const clave = [edicion, equipo.idCategoria ?? '', equipo.nombre].join(':')
         try {
-            if (datos) sessionStorage.setItem(clave, JSON.stringify(datos))
-            return JSON.parse(sessionStorage.getItem(clave) ?? 'null')
+            if (datos !== undefined) localStorage.setItem(CLAVE_DETALLE, JSON.stringify({ clave, datos }))
+            const guardado = JSON.parse(localStorage.getItem(CLAVE_DETALLE) ?? 'null')
+            return guardado?.clave === clave ? guardado.datos : null
         } catch {
             return null
         }
