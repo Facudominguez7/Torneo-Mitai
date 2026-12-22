@@ -31,6 +31,9 @@ return [
     |
     */
 
+    // Segundos que una página pública se sirve sin volver a armarla; 0 lo apaga.
+    'paginas_segundos' => (int) env('PAGINAS_SEGUNDOS', 60),
+
     'stores' => [
 
         'array' => [
@@ -50,6 +53,12 @@ return [
             'driver' => 'file',
             'path' => storage_path('framework/cache/data'),
             'lock_path' => storage_path('framework/cache/data'),
+        ],
+
+        // Páginas públicas armadas (App\Http\Middleware\GuardarPaginaPublica): en archivos para no depender de la base.
+        'paginas' => [
+            'driver' => 'file',
+            'path' => storage_path('framework/cache/paginas'),
         ],
 
         'memcached' => [
