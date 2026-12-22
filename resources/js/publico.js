@@ -3,6 +3,7 @@
 import { iniciarColor, leerEquipo } from './publico/equipo'
 import { iniciarInicio } from './publico/inicio'
 import { iniciarListados } from './publico/listados'
+import { iniciarMenu } from './publico/menu'
 import { iniciarVidrio } from './publico/vidrio'
 
 function iniciar() {
@@ -10,6 +11,7 @@ function iniciar() {
     iniciarColor()
     iniciarListados(leerEquipo())
     iniciarInicio()
+    iniciarMenu()
 }
 
 if (document.readyState === 'loading') {

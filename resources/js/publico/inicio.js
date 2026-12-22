@@ -97,18 +97,41 @@ export function iniciarInicio() {
         if (!equipo || !edicion) return preguntar()
 
         const conocido = equipos.find((item) => mismo(item, equipo))
-        ficha(equipo, conocido?.foto, ['Cargando sus partidos…'], [cambiar()])
-        detalle.replaceChildren()
+        const guardado = recordar(equipo)
+        if (guardado) {
+            mostrar(equipo, guardado)
+        } else {
+            ficha(equipo, conocido?.foto, ['Cargando sus partidos…'], [cambiar()])
+            detalle.replaceChildren()
+        }
 
         let datos
         try {
             datos = await pedirEquipo(equipo, edicion, true)
         } catch {
+            if (guardado) return
             return ficha(equipo, conocido?.foto, ['No pudimos cargar sus datos. Revisá tu conexión.'], [boton('Reintentar', cargar, 'ce-destacado'), cambiar()])
         }
         if (!mismo(equipo, leerEquipo())) return
         if (!datos.disponible) return ficha(equipo, conocido?.foto, ['No participa en esta edición.'], [cambiar()])
 
+        if (JSON.stringify(datos) === JSON.stringify(guardado)) return
+        recordar(equipo, datos)
+        mostrar(equipo, datos)
+    }
+
+    /** Última respuesta del equipo en esta visita: se muestra mientras llega la nueva. */
+    function recordar(equipo, datos) {
+        const clave = `mitai_equipo_detalle:${edicion}:${equipo.idCategoria ?? ''}:${equipo.nombre}`
+        try {
+            if (datos) sessionStorage.setItem(clave, JSON.stringify(datos))
+            return JSON.parse(sessionStorage.getItem(clave) ?? 'null')
+        } catch {
+            return null
+        }
+    }
+
+    function mostrar(equipo, datos) {
         const { idCategoria, foto } = datos.equipo
         pintarColor(foto)
         ponerCategoria(idCategoria)
