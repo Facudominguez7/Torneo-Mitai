@@ -4,7 +4,7 @@ use App\Models\User;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as UsuarioGoogle;
 
-function ingresarConGoogle(string $id, string $email): void
+function ingresarConGoogle(?string $id, string $email): void
 {
     $usuario = (new UsuarioGoogle)->map(['id' => $id, 'name' => 'Socio Google', 'email' => $email, 'avatar' => 'https://example.org/avatar.png']);
     // Sin stateless(): Socialite tiene que comprobar que el ingreso empezó en este mismo navegador.
@@ -37,6 +37,15 @@ it('no vincula Google a una cuenta creada con contraseña', function (): void {
     ingresarConGoogle('google-otro', 'clave@gmail.com');
 
     $this->get('/auth/google/callback')->assertRedirect('login')->assertSessionHasErrors('email');
+
+    $this->assertGuest();
+});
+
+it('una respuesta de Google sin identificador no entra a ninguna cuenta', function (): void {
+    User::factory()->create(['email' => 'clave@gmail.com', 'google_id' => null]);
+    ingresarConGoogle(null, 'clave@gmail.com');
+
+    $this->get('/auth/google/callback')->assertRedirect('login');
 
     $this->assertGuest();
 });

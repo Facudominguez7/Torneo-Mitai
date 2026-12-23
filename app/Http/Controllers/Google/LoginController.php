@@ -24,7 +24,7 @@ class LoginController extends Controller
             }
 
             // La cuenta se reconoce por el identificador de Google: el email se puede cambiar desde el perfil.
-            $existingUser = User::where('google_id', $user_google->id)->first();
+            $existingUser = User::where('google_id', (string) $user_google->id)->first();
 
             if ($existingUser) {
                 Auth::login($existingUser);
