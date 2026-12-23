@@ -175,6 +175,16 @@ it('preserva solo los filtros de regreso al cargar resultado de instancia final'
         ->assertSee('name="retorno_horario" value="10:00"', false)
         ->assertSee('name="retorno_idCategoria" value=""', false);
 
+    // Abrir un enlace nunca guarda: solo el envío del formulario.
+    $this->actingAs($admin)
+        ->get(route('cargar-resultado-instancia', array_merge($filtros, [
+            'idPartido' => $contexto['partido']->id,
+            'golesEquipoLocal' => 9,
+            'golesEquipoVisitante' => 0,
+        ])))
+        ->assertOk();
+    expect($contexto['partido']->fresh()->golesEquipoLocal)->toBeNull();
+
     $response = $this->actingAs($admin)
         ->withSession(['_token' => 'resultado-token'])
         ->post(route('cargar-resultado-instancia', array_merge($filtros, [

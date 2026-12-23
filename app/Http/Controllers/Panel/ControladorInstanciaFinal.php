@@ -236,7 +236,7 @@ class ControladorInstanciaFinal extends Controller
         $penalesEquipoVisitante = $request->input('penalesEquipoVisitante');
         $resultadoGlobal = $request->input('resultadoGlobal');
 
-        if (! is_null($golesEquipoLocal) && ! is_null($golesEquipoVisitante)) {
+        if ($request->isMethod('post') && ! is_null($golesEquipoLocal) && ! is_null($golesEquipoVisitante)) {
             try {
                 DB::transaction(function () use ($partido, $golesEquipoLocal, $golesEquipoVisitante, $penalesEquipoLocal, $penalesEquipoVisitante, $resultadoGlobal): void {
                     $bloqueada = InstanciaFinal::query()->whereKey($partido->id)->lockForUpdate()->firstOrFail();
