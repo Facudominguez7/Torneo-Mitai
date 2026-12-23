@@ -26,7 +26,7 @@ function datosRegistro(array $extra = []): array
 function simularGoogle(string $email): void
 {
     $usuario = (new UsuarioGoogle)->map(['id' => 'google-123', 'name' => 'Socio Google', 'email' => $email, 'avatar' => 'https://example.org/avatar.png']);
-    Socialite::shouldReceive('driver->stateless->user')->andReturn($usuario);
+    Socialite::shouldReceive('driver->user')->andReturn($usuario);
 }
 
 it('no registra la cuenta si no se aceptan los terminos', function (): void {

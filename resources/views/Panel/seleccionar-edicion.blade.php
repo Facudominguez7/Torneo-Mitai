@@ -59,8 +59,9 @@
                     const row = document.createElement('button');
                     row.type = 'button';
                     row.className = 'w-full text-left px-3 py-2 hover:bg-brand-teal/10 focus:bg-brand-teal/10 focus:outline-none';
-                    row.innerHTML = `<div class="font-medium text-pa-tinta">${it.nombreEquipo}</div>
-                                     <div class="text-xs text-pa-tinta-cuerpo">Edición: ${it.nombreEdicion} (ID ${it.idEdicion}) • Categoría: ${it.nombreCategoria}</div>`;
+                    row.innerHTML = '<div class="font-medium text-pa-tinta"></div><div class="text-xs text-pa-tinta-cuerpo"></div>';
+                    row.firstChild.textContent = it.nombreEquipo;
+                    row.lastChild.textContent = `Edición: ${it.nombreEdicion} (ID ${it.idEdicion}) • Categoría: ${it.nombreCategoria}`;
                     row.addEventListener('click', () => {
                         // Completar selects con la edición y categoría origen
                         edicionSelect.value = it.idEdicion;

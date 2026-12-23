@@ -89,7 +89,7 @@ class ControladorEquipo extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
-            $filename = time().'.'.$request->file('foto')->getClientOriginalExtension();
+            $filename = time().'.'.$request->file('foto')->extension();
             $request->file('foto')->move(public_path('../public_html/fotos/equipos'), $filename);
             $data['foto'] = $filename; // Solo guarda el nombre del archivo con su extensión
         }
@@ -156,7 +156,7 @@ class ControladorEquipo extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
-            $filename = time().'.'.$request->file('foto')->getClientOriginalExtension();
+            $filename = time().'.'.$request->file('foto')->extension();
             $request->file('foto')->move(public_path('../public_html/fotos/equipos'), $filename);
             $data['foto'] = $filename; // Solo guarda el nombre del archivo con su extensión
         }

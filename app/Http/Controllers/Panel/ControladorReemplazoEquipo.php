@@ -143,7 +143,7 @@ class ControladorReemplazoEquipo extends Controller
         }
 
         // Sufijo aleatorio: dos subidas en el mismo segundo no se pisan ni se borran entre sí.
-        $nombreArchivo = time().'_'.Str::random(8).'.'.$request->file('foto')->getClientOriginalExtension();
+        $nombreArchivo = time().'_'.Str::random(8).'.'.$request->file('foto')->extension();
         $request->file('foto')->move(public_path('../public_html/fotos/equipos'), $nombreArchivo);
 
         return $nombreArchivo;
