@@ -104,11 +104,11 @@
     </script>
 
     @if (! $esRutaPanel)
-        <!-- Service Worker Registration -->
+        {{-- La versión en la dirección evita copias viejas guardadas por la red de distribución. --}}
         <script>
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => { });
+                    navigator.serviceWorker.register('/sw.js?v={{ substr(md5_file(public_path('sw.js')), 0, 8) }}', { scope: '/' }).catch(() => { });
                 });
             }
         </script>
