@@ -66,6 +66,11 @@
         Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>
     
+    # The service worker updates the installed app: a stored copy would keep phones on the old version
+    <FilesMatch "^sw\.js$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+
     # Don't cache HTML (dynamic pages)
     <FilesMatch "\.(html|php)$">
         Header set Cache-Control "no-cache, no-store, must-revalidate"
