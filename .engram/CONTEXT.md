@@ -10,6 +10,7 @@ Resumen del rediseño al 2026-10-04; checkpoint de cobros actualizado al 2026-10
 - El último detalle del equipo elegido se recuerda en el teléfono (`mitai_equipo_detalle`) y se muestra al abrir, mientras llega el nuevo. Un pedido trabado se corta a los 3 s y se repite, sin caché del navegador (si no, el segundo espera al primero).
 - `public/sw.js`: las páginas del menú vistas quedan de respaldo un día; si la red tarda más de 2 s o falla, se muestra la última. Los escudos chicos salen del teléfono. Las reglas de sesión no cambian.
 - `sw.js` va con `no-store` y se registra con `?v=<hash>`: la CDN de Hostinger lo guardaba un año y la mitad de los pedidos recibía la versión vieja.
+- El sitio no confía en `X-Forwarded-Prefix`: Hostinger lo deja pasar y alteraba los enlaces de las páginas guardadas. Para revisar dependencias, correr `composer audit` y `npm audit`: GitHub no muestra todo.
 
 ## Visitas simultáneas (rama `fix/resistir-visitas-simultaneas`, 2026-12-22)
 
