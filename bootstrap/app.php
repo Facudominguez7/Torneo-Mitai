@@ -25,7 +25,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         // Confiar en todos los proxies (necesario para Hostinger y otros hostings compartidos)
         // Esto permite que Laravel detecte correctamente HTTPS y valide las URLs firmadas
-        $middleware->trustProxies(at: '*');
+        // X-Forwarded-Prefix queda afuera: Hostinger lo deja pasar y un visitante podría alterar los enlaces de las páginas.
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR
+                | Request::HEADER_X_FORWARDED_HOST
+                | Request::HEADER_X_FORWARDED_PORT
+                | Request::HEADER_X_FORWARDED_PROTO,
+        );
 
         // Excluir la ruta POST /email/baja de CSRF.
         // Gmail/Outlook envian un POST automatico para one-click unsubscribe (RFC 8058)

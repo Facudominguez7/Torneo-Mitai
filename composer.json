@@ -16,7 +16,7 @@
         "fakerphp/faker": "^1.23",
         "kitloong/laravel-migrations-generator": "^7.0",
         "laravel-lang/common": "^6.4",
-        "laravel/boost": "2.7.0",
+        "laravel/boost": "2.11.2",
         "laravel/breeze": "^2.1",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.26",
